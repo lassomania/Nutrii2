@@ -195,6 +195,12 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}legend{font:680 21px/
 .comio{display:grid;grid-template-columns:64px minmax(0,1fr) 44px;gap:4px 12px;align-items:center;padding:14px 0;border-bottom:1.3px dashed var(--linea)}.comio:last-child{border:0}.comio .arte{position:relative;width:64px}.comio .txt{text-align:left}.comio .mano{font-size:19px}.comio h3{font-size:17px;margin:0 0 2px}.comio small{display:block;line-height:1.35}
 .parte{grid-column:2/4;display:grid;grid-template-columns:auto minmax(0,1fr) 42px;gap:10px;align-items:center;margin-top:6px;font-size:14.5px}.parte .barra{height:9px}.parte span{text-align:right;color:var(--gris)}
 .nt>.entre+.barra{margin-top:9px}
+.vasos button svg{transition:transform .14s}.vasos button:active svg{transform:translateY(3px) scale(.92)}.tazas button{width:50px}.tazas svg{width:38px}.tazas .ic{width:22px}
+.dosc.verdia{gap:10px}.dosc.verdia .bt{padding-inline:10px;min-width:0}
+.inf0{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center}.inf0 .nutri-cara{width:84px}.inf0 h3{font-size:23px;line-height:1.15;margin:0}.inf0 .mano{font-size:20px}
+.inf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.inf>div{display:grid;grid-template-columns:24px minmax(0,1fr);gap:1px 9px;align-items:center;padding:9px 0;border-bottom:1.3px dashed var(--linea)}.inf i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--linea);display:grid;place-items:center;background:var(--carta)}.inf i .ic{width:13px;height:13px;stroke-width:3.2}.inf .e2 i{background:var(--turq);border-color:var(--tinta)}.inf .e1 i{background:linear-gradient(90deg,var(--turq) 50%,var(--carta) 50%);border-color:var(--tinta)}.inf .e0 i{border-color:var(--tinta)}.inf b{display:block;font-weight:620;font-size:15px;line-height:1.2}.inf small{display:block}.inf em{grid-column:2;font-style:normal;font-size:13px;color:var(--turq2);font-weight:620}.inf .e0 em,.inf .e1 em,.inf .ex em{color:var(--gris)}.inf em:empty{display:none}
+.infc{background:var(--turq3);border-radius:18px 14px 19px 15px;padding:14px 16px}.infc.b{background:#FAE9DA}.infc h3{margin:0 0 3px;font-size:17px}.infc p{margin:0}.infc .bt{margin-top:10px}
+@media(min-width:620px){.inf{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -2881,7 +2887,7 @@ function verHoy() {
         <div class="cuentas nt"><div><span>Comido</span><b>${N(t.k)}</b></div><div><span>Tu meta</span><b>${N(m.base)}</b></div><div><span>Movimiento</span><b>${m.ent ? '+' + N(m.ent) : '0'}</b></div></div>${f > V.hoy ? '</div>' : '</button>'}
       <div class="macros nt">${[['Proteína', 'p', '--cP'], ['Carbos', 'c', '--cC'], ['Grasas', 'g', '--cG']].map(([n, q, c]) => `${tocaDia(f, q, '', `Ver de dónde salen: ${n.toLowerCase()}`)}<span>${n}</span><small>${N(t[q])} / ${N(m[q])} g</small>${barra(t[q], m[q], `var(${c})`, n)}${f > V.hoy ? '</div>' : '</button>'}`).join('')}</div>
       <hr><div class="dosc nt" style="font-size:14.5px">${[['Fruta y verdura', 'fv', 400], ['Fibra', 'f', m.f]].map(([n, q, w]) => `${tocaDia(f, q, '', `Ver de dónde sale: ${n.toLowerCase()}`)}<b>${n}</b><br><span class="gris">${N(t[q])} de ${N(w)} g</span>${f > V.hoy ? '</div>' : '</button>'}`).join('')}</div>
-      ${f > V.hoy ? '' : `<button class="bt todo verdia" data-a="verDia" data-q="k">${ico('lapiz')}Ver y editar lo que ${f === V.hoy ? 'comí hoy' : 'comí ese día'}</button>`}
+      ${f > V.hoy ? '' : d.comidas.length ? `<div class="dosc verdia"><button class="bt" data-a="verDia" data-q="k">${ico('lapiz')}Ver y editar</button><button class="bt" data-a="informe">${ico('hoja')}Mi informe</button></div>` : `<button class="bt todo verdia" data-a="verDia" data-q="k">${ico('lapiz')}Ver y editar lo que ${f === V.hoy ? 'comí hoy' : 'comí ese día'}</button>`}
     </section>
     ${notaNutri(f, d, m, t, pend, fin)}
     ${sig ? tarjetaSigue(f, sig) : ''}
@@ -2909,7 +2915,7 @@ function notaNutri(f, d, m, t, pend, fin) {
   else if (pend.length && fin.fv < 380) txt = `Hoy cerrarías con ${N(fin.fv)} g de fruta y verdura. Una fruta entera más te acerca a los 400 g.`;
   else if (d.sueno && d.sueno < 6.5) txt = 'Dormiste poco. Hoy el cuerpo pide más dulce: apóyate en proteína y fibra, y respeta el corte de café.';
   else if (pend.length) txt = `Con lo que falta del plan cierras en ${N(fin.k)} kcal y ${N(fin.p)} g de proteína. Vas en meta.`;
-  else txt = `Cerraste con ${N(t.k)} kcal y ${N(t.p)} g de proteína. Buen trabajo.`;
+  else { txt = `Cerraste con ${N(t.k)} kcal y ${N(t.p)} g de proteína. Te dejé el informe del día.`; bt = `<button class="bt mini" data-a="informe">Ver mi informe</button>`; }
   return `<section class="carta fila dice">${nutriaCara(bt ? 'bien' : d.sueno && d.sueno < 6.5 ? 'sueno' : 'feliz')}<div class="crece"><span class="mano">Nutri dice</span><p style="margin:2px 0 ${bt ? 10 : 0}px">${esc(txt)}</p>${bt}</div></section>`;
 }
 
@@ -2929,9 +2935,12 @@ function filaMomento(f, m, d) {
 function tarjetaAgua(f, d, m) {
   const n = Math.round(m.agua / 250), h = Math.round(d.agua / 250), corte = perfil().corte || 11;
   const vaso = l => `<svg viewBox="0 0 30 36" aria-hidden="true"><path d="M5 4h20l-3 28q-7 2.500-14 0Z" fill="#fff"/>${l ? '<path d="M6 12q5-2.500 9.500 0t9 0l-2.200 20q-7 2.500-14 0Z" fill="#8DBBBE"/>' : ''}<path d="M5 4h20l-3 28q-7 2.500-14 0Z" fill="none" stroke="#2E3A59" stroke-width="1.700" stroke-linejoin="round" ${l ? '' : 'stroke-opacity=".45"'}/></svg>`;
+  /* Pocillo: lleno de café y con vapor si ya se tomó; vacío y suave si no. */
+  const tz = Math.round(d.cafe / 200), taza = l => { const o = l ? '' : 'stroke-opacity=".45"'; return `<svg viewBox="0 0 40 40" aria-hidden="true">${l ? '<path d="M13 9q-2.500-2.500 0-5M20 9q-2.500-2.500 0-5" fill="none" stroke="#B9A08C" stroke-width="1.500" stroke-linecap="round"/>' : ''}<path d="M29 16.500q7-1 6.500 4.500-.5 5-8 5" fill="none" stroke="#2E3A59" stroke-width="1.700" stroke-linecap="round" ${o}/><path d="M5 13h24q0 18-8 19h-8q-8-1-8-19Z" fill="#fff"/>${l ? '<path d="M6 16.500q5.500-2 11 0t11 0q-1 14-7.500 14.500h-7q-6.500-.5-7.500-14.500Z" fill="#A87450"/><path d="M8.500 18.500q4-1.300 8 0" fill="none" stroke="#D6AE88" stroke-width="1.500" stroke-linecap="round"/>' : ''}<path d="M5 13h24q0 18-8 19h-8q-8-1-8-19Z" fill="none" stroke="#2E3A59" stroke-width="1.700" stroke-linejoin="round" ${o}/><path d="M5 35.500h24" stroke="#2E3A59" stroke-width="1.700" stroke-linecap="round" ${o}/></svg>`; };
   return `<section class="carta"><div class="entre" style="margin-bottom:4px"><h2>Agua</h2><span class="nt gris">${N(d.agua)} de ${N(m.agua)} ml</span></div>
     <div class="vasos">${[...Array(Math.max(n, h))].map((_, i) => `<button data-a="agua" data-n="${i + 1}" aria-label="Vaso ${i + 1}" aria-pressed="${i < h}">${vaso(i < h)}</button>`).join('')}<button data-a="aguaMas" aria-label="Un vaso más">${ico('mas')}</button></div>
-    <hr style="margin:12px 0"><div class="entre"><div class="fila">${ico('cafe')}<div><b>Café</b> <span class="gris nt">${plural(Math.round(d.cafe / 200), 'pocillo', 'pocillos')}</span></div></div><div class="fila" style="gap:4px"><button class="icb" data-a="cafe" data-n="-1" aria-label="Quitar un pocillo" ${d.cafe ? '' : 'disabled style="opacity:.3"'}>${ico('menos')}</button><button class="icb" data-a="cafe" data-n="1" aria-label="Sumar un pocillo">${ico('mas')}</button></div></div>
+    <hr style="margin:12px 0"><div class="entre" style="margin-bottom:4px"><h2>Café</h2><span class="nt gris">${plural(tz, 'pocillo', 'pocillos')}</span></div>
+    <div class="vasos tazas">${[...Array(Math.max(4, tz))].map((_, i) => `<button data-a="cafe" data-n="${i + 1}" aria-label="Pocillo ${i + 1}" aria-pressed="${i < tz}">${taza(i < tz)}</button>`).join('')}<button data-a="cafeMas" aria-label="Un pocillo más">${ico('mas')}</button></div>
     <label class="entre" style="font-size:15px;margin-top:4px"><span class="gris">Último café</span><select class="en" style="width:auto;min-height:44px" data-c="corte" id="corte">${[10, 11, 12, 14, 16].map(h2 => `<option value="${h2}" ${h2 === corte ? 'selected' : ''}>${h2 > 12 ? h2 - 12 : h2}:00 ${h2 < 12 ? 'a. m.' : 'p. m.'}</option>`).join('')}</select></label>
     ${f === V.hoy && d.cafe >= 1000 ? `<p class="aviso" style="margin-top:10px">${ico('alerta')}Ya vas cerca de 400 mg de cafeína, el tope sugerido para adultos sanos.</p>` : ''}</section>`;
 }
@@ -3185,6 +3194,64 @@ let _av; function avisar(t, deshacer) {
 }
 
 /* ==========================================================================
+   6b · INFORME DEL DÍA
+   Un resumen corto, hecho con lo que la persona anotó. Sin notas ni regaños:
+   lo que salió bien, y una sola idea para mañana.
+   ========================================================================== */
+function informeDe(f) {
+  const d = dia(f), m = metas(f), { t, pend, fin } = proyeccion(f), va = f === V.hoy && pend.length > 0 && ahora() < 21;
+  const min = d.entrenos.reduce((s, e) => s + num(e.min), 0), hs = habitos(), hh = hs.filter(h => d.habitos[h.id]).length, rk = t.k / m.k;
+  /* e: 2 logrado, 1 casi, 0 por sumar, null sin dato o todavía en camino */
+  const nivel = r => r >= .9 ? 2 : va ? null : r >= .7 ? 1 : 0;
+  const filas = [
+    { q: 'k', n: 'Calorías', v: `${N(t.k)} de ${N(m.k)}`, r: rk, e: rk > 1.1 ? (rk > 1.25 ? 0 : 1) : nivel(rk) },
+    { q: 'p', n: 'Proteína', v: `${N(t.p)} de ${N(m.p)} g`, r: t.p / m.p, e: nivel(t.p / m.p) },
+    { q: 'fv', n: 'Fruta y verdura', v: `${N(t.fv)} de 400 g`, r: t.fv / 400, e: nivel(t.fv / 400) },
+    { q: 'f', n: 'Fibra', v: `${N(t.f)} de ${N(m.f)} g`, r: t.f / m.f, e: nivel(t.f / m.f) },
+    { q: 'agua', n: 'Agua', v: d.agua ? `${N(d.agua)} de ${N(m.agua)} ml` : 'sin anotar', r: d.agua / m.agua, e: d.agua ? nivel(d.agua / m.agua) : null },
+    { q: 'mov', n: 'Movimiento', v: min ? `${N(min)} min` : 'sin anotar', e: min ? 2 : null },
+    { q: 'sueno', n: 'Sueño', v: d.sueno == null ? 'sin anotar' : `${N(d.sueno, 1)} h`, e: d.sueno == null ? null : d.sueno >= 7 ? 2 : d.sueno >= 6 ? 1 : 0 },
+    ...(hs.length && hh ? [{ q: 'hab', n: 'Hábitos', v: `${hh} de ${hs.length}`, e: hh / hs.length >= .6 ? 2 : 1 }] : []),
+  ];
+  const de = q => filas.find(x => x.q === q), con = filas.filter(x => x.e !== null), ok = con.filter(x => x.e === 2);
+  const BIEN = { p: `llegaste a tu proteína (${N(t.p)} g)`, fv: `comiste ${N(t.fv)} g de fruta y verdura`, k: 'comiste lo que tu cuerpo necesitaba', f: `sumaste ${N(t.f)} g de fibra`, agua: 'tomaste tu agua completa', mov: `te moviste ${N(min)} minutos`, sueno: `dormiste ${N(d.sueno, 1)} horas`, hab: `cumpliste ${hh} de tus hábitos` };
+  const buenas = ['p', 'fv', 'k', 'f', 'mov', 'agua', 'sueno', 'hab'].filter(q => de(q)?.e === 2).slice(0, 2).map(q => BIEN[q]);
+  const lista = buenas.join(' y '), bien = lista ? lista[0].toUpperCase() + lista.slice(1) + '.' : va ? 'Ya empezaste a anotar, y eso ayuda a conocerte.' : 'Anotaste lo que comiste, y eso ya ayuda a conocerte.';
+  /* Una sola idea: primero la energía si faltó mucha; si no, lo que quedó más corto. */
+  let idea, plato = null; const falta = ['p', 'fv', 'f'].map(de).filter(x => x.e !== null && x.e < 2).sort((a, b) => a.r - b.r)[0];
+  if (va) idea = `Si sigues tu plan, cierras en ${N(fin.k)} kcal, con ${N(fin.p)} g de proteína y ${N(fin.fv)} g de fruta y verdura.`;
+  else if (rk < .7) idea = 'Anotaste bastante menos de tu meta. Si comiste algo más, agrégalo. Si no, no te saltes comidas: tu cuerpo necesita esa energía.';
+  else if (rk > 1.25) idea = 'Un día no cambia la semana. Sigue tu plan normal, sin saltarte nada para compensar.';
+  else if (falta) {
+    const q = falta.q, o = [...new Set([...opciones(platos(), 'mt', perfil(), mios().no), ...opciones(platos(), 'des', perfil(), mios().no)])].map(p => ({ p, t: tot1(p) })).filter(z => z.t.k <= 420).sort((a, b) => b.t[q] - a.t[q])[0];
+    idea = { p: `Faltaron ${N(m.p - t.p)} g de proteína.`, fv: `Faltaron ${N(400 - t.fv)} g de fruta y verdura.`, f: `Faltaron ${N(m.f - t.f)} g de fibra.` }[q]; if (o) { idea += ` ${o.p.n} suma ${N(o.t[q])} g.`; plato = o.p; }
+  }
+  else if (rk > 1.1) idea = 'Pasaste un poco la meta y no pasa nada. Sigue tu plan normal, sin compensar.';
+  else if (de('agua').e !== null && de('agua').e < 2) idea = 'Empieza el día con un vaso de agua y ten otro a la vista.';
+  else if (de('sueno').e !== null && de('sueno').e < 2) idea = 'Intenta acostarte media hora antes: dormir bien también cuida el hambre.';
+  else idea = 'Repite lo de hoy. Vas muy bien.';
+  let casa = 0, fuera = 0; for (const c of d.comidas) { const p = c.d && !c.ing && buscarPlato(c.d); if (!p || paraPedir(p)) continue; casa += costoDe(p.i, c.x || 1).t; fuera += fueraDe(p, c.m, c.x || 1); }
+  const r = con.length ? ok.length / con.length : 0;
+  return { d, t, va, filas, bien, idea, plato, casa, ahorro: fuera - casa, animo: d.sueno && d.sueno < 6 ? 'sueno' : r >= .5 || va ? 'feliz' : 'bien',
+    titulo: va ? 'Vas bien, todavía queda día' : rk > 1.25 ? 'Un día más cargado, y no pasa nada' : r >= .7 ? 'Un día bien nutrido' : r >= .4 ? 'Un buen día, con algo por sumar' : 'Un día tranquilo, seguimos sumando' };
+}
+const fechaDe = f => fechaTxt(f, { weekday: 'long', day: 'numeric', month: 'long' });
+/* x = {f} */
+function hojaInforme(x) {
+  const q = informeDe(x.f), dice = { 2: 'Logrado', 1: 'Casi', 0: 'Por sumar' };
+  return { t: q.va ? 'Así va tu día' : 'Así cerró tu día', c: `<div class="inf0">${nutriaCara(q.animo)}<div><span class="mano">${fechaDe(x.f)}</span><h3>${q.titulo}</h3></div></div>
+    <div class="inf nt">${q.filas.map(z => `<div class="e${z.e ?? 'x'}"><i aria-hidden="true">${z.e === 2 ? ico('ok') : ''}</i><span><b>${z.n}</b><small>${z.v}</small></span><em>${z.e === null ? (q.va && z.r > 0 ? 'En camino' : '') : z.q === 'k' && z.r > 1.1 ? (z.e ? 'Un poco más' : 'De más') : dice[z.e]}</em></div>`).join('')}</div>
+    <div class="infc"><h3>Lo mejor</h3><p>${esc(q.bien)}</p></div>
+    <div class="infc b"><h3>${q.va ? 'Lo que queda' : x.f === V.hoy ? 'Para mañana' : 'Para la próxima'}</h3><p>${esc(q.idea)}</p>${q.plato ? `<button class="bt mini" data-a="plato" data-id="${esc(q.plato.id)}">Ver el plato</button>` : ''}</div>
+    ${q.ahorro > 0 ? `<p class="gris nt">Tus platos en casa costaron cerca de ${pesos$(q.casa)}. Por fuera serían unos ${pesos$(q.casa + q.ahorro)}.</p>` : ''}`,
+    p: `<button class="bt" data-a="infDia">${ico('lapiz')}Lo que comí</button><button class="bt t" data-a="infCompartir">${ico('subir')}Compartir</button>` };
+}
+function textoInforme(f) {
+  const q = informeDe(f), v = k => q.filas.find(z => z.q === k).v;
+  return `🦦 ${q.va ? 'Así va mi día' : 'Mi día'} con Nutri, ${fechaDe(f)}\n\nCalorías: ${v('k')}\nProteína: ${v('p')}\nFruta y verdura: ${v('fv')}\n${q.d.agua ? `Agua: ${v('agua')}\n` : ''}\nLo mejor: ${q.bien}\n${q.va ? '' : `Para mañana: ${q.idea}\n`}\nNutrii2 · Nutri y tú, nutridos`;
+}
+
+/* ==========================================================================
    7 · HOJAS  (paneles que suben desde abajo)
    Una pila: cada hoja es una función que devuelve {t, c, p} título, cuerpo, pie.
    ========================================================================== */
@@ -3433,6 +3500,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { Re
 const editarCostos = fn => editarMios(m => { m.costos = { pre: {}, ...(m.costos || {}) }; fn(m.costos); });
 const editarMios = fn => { const m = JSON.parse(JSON.stringify(mios())); fn(m); guardarDoc('mios', m); };
 const ponerPlan = (f, m, d, x) => { const P = { ...(doc('plan')?.d || {}) }; P[f] = { ...P[f], [m]: { d, x } }; guardarDoc('plan', { d: P }); };
+const tomarCafe = fn => { const antes = dia(V.dia).cafe; editarDia(V.dia, q => { q.cafe = fn(q.cafe); }); if (dia(V.dia).cafe > antes && V.dia === V.hoy && ahora() >= (perfil().corte || 11)) avisar('Anotado. Ya pasó tu corte de café.'); };
 const diaReg = () => V.ruta === 'hoy' && V.dia < V.hoy ? V.dia : V.hoy;
 const preguntar = (t, txt, si, fn) => abrir(hojaPregunta, { t, txt, si, fn });
 function ir(r) { V.ruta = VISTAS[r] ? r : 'hoy'; if (r !== 'hoy') V.dia = V.hoy; if (location.hash.slice(1) !== V.ruta) { try { history.replaceState(null, '', '#' + V.ruta); } catch {} } pintar(); scrollTo(0, 0); }
@@ -3443,6 +3511,8 @@ const A = {
   dia: d => { V.dia = d.n === '0' ? V.hoy : masDias(V.dia, +d.n); if (V.dia > V.hoy) asegurarPlan(V.hoy); pintar(); scrollTo(0, 0); },
   check: d => { const f = V.dia, e = planDe(f)?.[d.m], p = e && buscarPlato(e.d); if (!p) return; const c = registroDe(p, e.x, d.m, { o: 'plan' }); editarDia(f, q => q.comidas.push(c)); avisar(`${MOMENTOS[d.m]} registrado`, () => editarDia(f, q => { q.comidas = q.comidas.filter(z => z.id !== c.id); })); },
   quitarReg: d => { const f = tope()?.f || V.dia, c = dia(f).comidas.find(q => q.id === d.id); terminar(); if (!c) return; editarDia(f, q => { q.comidas = q.comidas.filter(z => z.id !== d.id); }); let vuelve = false; avisar('Comida quitada', () => { vuelve = true; editarDia(f, q => q.comidas.push(c)); }); if (c.foto) setTimeout(() => { if (!vuelve) Memoria.quitarFoto(c.foto); }, 6000); },
+  informe: () => abrir(hojaInforme, { f: V.dia }), infDia: () => { const { f } = tope(); Hojas.length = 0; abrir(hojaDia, { f, q: 'k' }); },
+  infCompartir: async () => { const text = textoInforme(tope().f); if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e?.name === 'AbortError') return; } } try { await navigator.clipboard.writeText(text); avisar('Informe copiado. Pégalo donde quieras.'); } catch { avisar('No pude compartirlo desde aquí.'); } },
   verDia: d => abrir(hojaDia, { f: V.dia, q: d.q || 'k' }),
   mirar: d => { tope().q = d.q; const s = $('#hoja .chips').scrollLeft; pintarHoja(); $('#hoja .chips').scrollLeft = s; },
   agregarDia: () => abrir(hojaRegistrar, { q: '', m: momentoAhora() }),
@@ -3451,7 +3521,8 @@ const A = {
   editarReg: d => { const f = tope().f, id = d.id || tope().id, c = dia(f).comidas.find(q => q.id === id), p = c.d && buscarPlato(c.d); if (c.ing || p) abrir(hojaEditor, { t: 'Editar comida', n: c.n, ing: (c.ing || p.i.map(([r, g]) => [r, Math.round(g * (c.x || 1))])).map(q => [...q]), m: c.m, reg: { f, id }, foto: c.foto, dib: c.dib, d: c.d }); else abrir(hojaMano, { ...c, reg: { f, id } }); },
   ajustarUltima: () => { const { pend, fin } = proyeccion(V.hoy), m = metas(V.hoy), [mm, e] = pend.at(-1), p = buscarPlato(e.d), t = sumar(p.i), x = PORCIONES.filter(v => v >= .75).reduce((a, v) => Math.abs(fin.k - t.k * (e.x - v) - m.k) < Math.abs(fin.k - t.k * (e.x - a) - m.k) ? v : a, e.x); ponerPlan(V.hoy, mm, e.d, x); pintar(); avisar(`${MOMENTOS[mm]}: ${porTxt(x)}`); },
   agua: d => editarDia(V.dia, q => { const n = +d.n * 250; q.agua = q.agua === n ? n - 250 : n; }), aguaMas: () => editarDia(V.dia, q => { q.agua += 250; }),
-  cafe: d => { editarDia(V.dia, q => { q.cafe = Math.max(0, q.cafe + d.n * 200); }); if (d.n > 0 && V.dia === V.hoy && ahora() >= (perfil().corte || 11)) avisar('Anotado. Ya pasó tu corte de café.'); },
+  /* Como los vasos: tocar un pocillo llena hasta ahí; tocar el último lleno lo vacía. */
+  cafe: d => tomarCafe(ml => ml === +d.n * 200 ? ml - 200 : +d.n * 200), cafeMas: () => tomarCafe(ml => ml + 200),
   energia: d => editarDia(V.dia, q => { q.energia = +d.n; }), habito: d => editarDia(V.dia, q => { q.habitos[d.id] = !q.habitos[d.id]; }),
   quitarHab: d => { const antes = habitos(); guardarDoc('perfil', { ...perfil(), habitos: antes.filter(h => h.id !== d.id) }); pintar(); avisar('Hábito quitado', () => { guardarDoc('perfil', { ...perfil(), habitos: antes }); pintar(); }); },
   entreno: () => { cerrar(); abrir(hojaEntreno, { tipo: 'Caminata', min: 30 }); }, quitarEnt: d => { const f = V.dia, e = dia(f).entrenos.find(q => q.id === d.id); editarDia(f, q => { q.entrenos = q.entrenos.filter(z => z.id !== d.id); }); avisar('Quitado', () => editarDia(f, q => q.entrenos.push(e))); },

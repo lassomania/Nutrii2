@@ -201,6 +201,13 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}legend{font:680 21px/
 .inf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.inf>div{display:grid;grid-template-columns:24px minmax(0,1fr);gap:1px 9px;align-items:center;padding:9px 0;border-bottom:1.3px dashed var(--linea)}.inf i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--linea);display:grid;place-items:center;background:var(--carta)}.inf i .ic{width:13px;height:13px;stroke-width:3.2}.inf .e2 i{background:var(--turq);border-color:var(--tinta)}.inf .e1 i{background:linear-gradient(90deg,var(--turq) 50%,var(--carta) 50%);border-color:var(--tinta)}.inf .e0 i{border-color:var(--tinta)}.inf b{display:block;font-weight:620;font-size:15px;line-height:1.2}.inf small{display:block}.inf em{grid-column:2;font-style:normal;font-size:13px;color:var(--turq2);font-weight:620}.inf .e0 em,.inf .e1 em,.inf .ex em{color:var(--gris)}.inf em:empty{display:none}
 .infc{background:var(--turq3);border-radius:18px 14px 19px 15px;padding:14px 16px}.infc.b{background:#FAE9DA}.infc h3{margin:0 0 3px;font-size:17px}.infc p{margin:0}.infc .bt{margin-top:10px}
 @media(min-width:620px){.inf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bolsa{width:46px;height:46px;border-radius:50%;background:var(--turq3);display:grid;place-items:center;flex:none}.bolsa.g{width:54px;height:54px;border:1.5px solid var(--tinta)}.bolsa .ic{width:23px;height:23px}
+.fotosf{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px}.fotosf span{flex:none;background:#fff;border:1.4px solid var(--tinta);border-radius:6px;padding:6px 6px 16px;box-shadow:2px 3px 0 var(--suave)}.fotosf img{display:block;height:210px;width:auto;max-width:230px;object-fit:contain}
+.facab{display:flex;justify-content:space-between;align-items:center;gap:14px}.facab .mano{display:block;font-size:20px}.facab small{display:block}.nadaste{text-align:center;background:var(--turq3);border:1.4px solid var(--tinta);border-radius:20px 16px 21px 17px;padding:9px 16px;flex:none}.nadaste .olas{width:30px;margin:auto;display:block}.nadaste b{font:700 19px/1.1 var(--tit);white-space:nowrap}
+.nivf{display:inline-flex;align-items:center;gap:4px;margin-left:8px;white-space:nowrap}.nivf .olas{width:16px;margin:0!important}.nivf .signo{font-size:13px}
+.clase{border-bottom:1.3px dashed var(--linea)}.clase summary{list-style:none;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:5px 12px;align-items:center;padding:12px 0;cursor:pointer}.clase summary::-webkit-details-marker{display:none}.clase summary>svg{width:44px}.clase summary .bolsa{width:42px;height:42px}.clase summary b{display:block;font-weight:640;line-height:1.2}.clase summary small{display:flex;align-items:center;flex-wrap:wrap}.clase summary>span:nth-of-type(2),.clase summary>.nt{text-align:right}.clase summary>.nt small{justify-content:flex-end}.clase .barra{grid-column:2/-1;height:9px}.clase .lista{padding:0 0 8px 14px}.clase .lista small{display:flex;flex-wrap:wrap;align-items:center}.solo .clase summary{pointer-events:none}.solo .clase .lista{display:none}
+.infc details{margin-top:10px}.cambios{list-style:none;padding:0;margin:6px 0 0}.cambios li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1.2px dashed var(--linea);font-size:14.5px}.cambios small{display:block}.infc input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--tinta)}
+.clase>summary::before{content:none!important}.clase>summary>span>b::after{content:"";display:inline-block;width:7px;height:7px;border:solid var(--gris);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-3px);margin-left:9px}.clase[open]>summary>span>b::after{transform:rotate(225deg) translateY(-1px)}.solo .clase>summary>span>b::after,.clase>summary>.nt>b::after{display:none!important}.dicta{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}.dicta li{line-height:1.4}
 </style>
 </head>
 <body>
@@ -253,7 +260,7 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}legend{font:680 21px/
 <nav class="pie" aria-label="Secciones"><button data-a="ir" data-r="hoy"><svg class="ic" aria-hidden="true"><use href="#i-sol"/></svg>Hoy</button><button data-a="ir" data-r="plan"><svg class="ic" aria-hidden="true"><use href="#i-plan"/></svg>Plan</button><button class="mas" data-a="registrar" aria-label="Registrar comida"><svg class="ic" aria-hidden="true"><use href="#i-mas"/></svg></button><button data-a="ir" data-r="comidas"><svg class="ic" aria-hidden="true"><use href="#i-libro"/></svg>Comidas</button><button data-a="ir" data-r="avance"><svg class="ic" aria-hidden="true"><use href="#i-avance"/></svg>Avance</button></nav>
 <dialog id="hoja" aria-labelledby="htit"><div class="hin" style="display:contents"></div></dialog>
 <div id="aviso" role="status" aria-live="polite"></div>
-<input id="inFoto" type="file" accept="image/*" hidden><input id="inGarmin" type="file" accept=".csv,.tcx,.json" hidden><input id="inRespaldo" type="file" accept=".json,application/json" hidden>
+<input id="inFoto" type="file" accept="image/*" hidden><input id="inFactura" type="file" accept="image/*" multiple hidden><input id="inGarmin" type="file" accept=".csv,.tcx,.json" hidden><input id="inRespaldo" type="file" accept=".json,application/json" hidden>
 
 <!-- Pinturas de Nutri en acuarela -->
 <script>
@@ -2648,14 +2655,15 @@ const IA = (() => {
 
   async function conClaude(clave, texto, fotos, signal) {
     const { r, j } = await enviar('https://api.anthropic.com/v1/messages', { 'x-api-key': clave, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-      { model: CLAUDE[modo()], max_tokens: 6000, messages: [{ role: 'user', content: [...fotos.map(f => ({ type: 'image', source: { type: 'base64', media_type: f.tipo, data: f.data } })), { type: 'text', text: texto }] }] }, signal);
+      { model: CLAUDE[modo()], max_tokens: 12000, messages: [{ role: 'user', content: [...fotos.map(f => ({ type: 'image', source: { type: 'base64', media_type: f.tipo, data: f.data } })), { type: 'text', text: texto }] }] }, signal);
     if (!r.ok) throw falla(r, j);
     return (j?.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
   }
-  async function conGemini(clave, texto, fotos, signal, json) {
+  async function conGemini(clave, texto, fotos, signal, json, calma) {
     const apiKey = clave || ''; let ult; // Dentro de Canvas queda vacía a propósito
-    for (const [m, piensa] of GEMINI[modo()] || GEMINI.precisa) {
+    for (const [m, base] of GEMINI[modo()] || GEMINI.precisa) {
       if (noHay.has(m)) continue;
+      const piensa = calma && base === 'MINIMAL' ? 'LOW' : base; // una factura pide un poco más de cuidado que un plato
       const pide = config => enviar(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent${CANVAS ? `?key=${apiKey}` : ''}`, CANVAS ? {} : { 'x-goog-api-key': apiKey },
         { contents: [{ role: 'user', parts: [...fotos.map(f => ({ inlineData: { mimeType: f.tipo, data: f.data } })), { text: texto }] }], ...(config ? { generationConfig: config } : {}) }, signal);
       let { r, j } = await pide(piensa && { thinkingConfig: { thinkingLevel: piensa }, ...(json ? { responseMimeType: 'application/json' } : {}) });
@@ -2670,16 +2678,16 @@ const IA = (() => {
     let ult;
     for (const m of OPENAI[modo()]) {
       const { r, j } = await enviar('https://api.openai.com/v1/responses', { authorization: `Bearer ${clave}` },
-        { model: m, store: false, max_output_tokens: 8000, input: [{ role: 'user', content: [...fotos.map(f => ({ type: 'input_image', image_url: `data:${f.tipo};base64,${f.data}` })), { type: 'input_text', text: texto }] }] }, signal);
+        { model: m, store: false, max_output_tokens: 16000, input: [{ role: 'user', content: [...fotos.map(f => ({ type: 'input_image', image_url: `data:${f.tipo};base64,${f.data}` })), { type: 'input_text', text: texto }] }] }, signal);
       if (r.ok) return (j?.output || []).filter(o => o.type === 'message').flatMap(o => o.content || []).filter(c => c.type === 'output_text').map(c => c.text).join('');
       ult = falla(r, j); if (!(j?.error?.code === 'model_not_found' || r.status === 404 || r.status >= 500)) break; // esa cuenta no tiene ese modelo: prueba el siguiente
     }
     throw ult;
   }
   const CON = { claude: conClaude, gemini: conGemini, openai: conOpenAI };
-  async function pedir(q, clave, texto, { images = [], signal } = {}, json = false) {
+  async function pedir(q, clave, texto, { images = [], signal, calma } = {}, json = false) {
     const fotos = []; for (const b of images) fotos.push({ tipo: b.type || 'image/jpeg', data: await aBase64(b) });
-    return (CON[q] || conGemini)(clave, texto, fotos, signal, json);
+    return (CON[q] || conGemini)(clave, texto, fotos, signal, json, calma);
   }
   /* Misma forma que la IA de Claude dentro de la app: json(pregunta, {images, signal}). */
   const motor = { json: async (texto, o) => { const t = await pedir(cual(), g.claves[cual()], texto, o, true), a = t.indexOf('{'), b = t.lastIndexOf('}'); try { return JSON.parse(t.slice(a, b + 1)); } catch { throw { code: 'otro' }; } } };
@@ -2796,6 +2804,83 @@ const Marcas = (() => {
   }
   return { buscar, DICE: { sin_red: 'No pude conectarme. Revisa tu internet e intenta otra vez.', ocupado: 'La base de productos está ocupada. Intenta en un minuto.', otro: 'No pude buscar. Intenta otra vez.' } };
 })();
+
+/* ==========================================================================
+   5c · FACTURAS  (cuentas; no toca la pantalla)
+   La IA solo lee: dice qué es cada renglón, cuánto pesa y cuánto costó.
+   Clasificar, sumar y sacar el nivel lo hace la app con su propia tabla.
+   ========================================================================== */
+const CLASES = { pro: ['Proteína', 'huevo'], car: ['Carbohidratos', 'panfrances'], ver: ['Fruta y verdura', 'brocoli'], lac: ['Lácteos', 'cheddar'], gra: ['Aceites y nueces', 'almendra'], lis: ['Comida lista', 'pizzapep'], dul: ['Dulces, snacks y salsas', 'papaspaq'], beb: ['Bebidas', 'jugonar'], otr: ['Básicos de cocina', 'pimenton'], no: ['No es comida', null] };
+const CLASE_DE = { pro: 'pro', emb: 'pro', leg: 'pro', har: 'car', ver: 'ver', fru: 'ver', lac: 'lac', gra: 'gra', sal: 'dul', sna: 'dul', beb: 'beb', con: 'lis', ant: 'lis' };
+const claseDe = id => id === 'proteina' ? 'pro' : id === 'azucar' ? 'dul' : CLASE_DE[ALIMENTOS[id]?.[6]] || 'otr';
+/* Gramos ya servidos que salen de lo comprado: el arroz crece al cocinarse, la carne encoge, la fruta pierde cáscara. */
+const CASCARA = { fru: 1.25, ver: 1.1 };
+const porPeso = (r, a) => r.g > 0 && !(r.u > 1 && (a.grupo !== 'fru' || r.est)); // lo que se compra por unidad: cuenta unidades si se saben; si no, el peso
+function servidos(r) {
+  const a = r.id && alimento(r.id); if (!a) return null;
+  if (a.compra === 'u') return porPeso(r, a) ? r.g / (CASCARA[a.grupo] || 1) : r.u > 0 ? r.u * a.med[0] : null;
+  return r.g > 0 ? r.g / a.compra : null;
+}
+/* Lo pagado, como lo guarda la app: por kilo o litro, o por unidad. */
+function precioPagado(r) {
+  const a = r.id && alimento(r.id); if (!a || !(r.v > 0)) return null;
+  if (a.compra === 'u') { const s = servidos(r); return s ? r.v / (s / a.med[0]) : null; }
+  return r.g > 0 ? r.v / r.g * 1000 : null;
+}
+/* Nivel de un alimento frente a los de su misma clase: la proteína se compara por 20 g de proteína,
+   la harina por 200 kcal, la comida lista por 400 kcal, la fruta y la verdura por 100 g, y lo demás por porción. */
+const medidaNivel = (cl, a, costo100) => cl === 'pro' ? (a.p > 3 ? costo100 / a.p * 20 : null) : cl === 'car' ? costo100 / Math.max(40, a.k) * 200 : cl === 'ver' ? costo100 : cl === 'lis' ? costo100 / Math.max(40, a.k) * 400 : costo100 * a.med[0] / 100;
+const _cortes = {};
+function cortes(cl) {
+  if (_cortes[cl]) return _cortes[cl];
+  const l = Object.keys(ALIMENTOS).filter(k => claseDe(k) === cl).map(k => medidaNivel(cl, alimento(k), costoIng(k, 100, REFERENCIA))).filter(v => v > 0).sort((a, b) => a - b);
+  return _cortes[cl] = l.length < 5 ? null : [l[Math.floor(l.length * .36)], l[Math.floor(l.length * .72)]];
+}
+function nivelPagado(r) {
+  const s = servidos(r), c = r.id && cortes(claseDe(r.id)); if (!s || !c || !(r.v > 0)) return null;
+  const v = medidaNivel(claseDe(r.id), alimento(r.id), r.v / s * 100); return v === null ? null : v <= c[0] ? 0 : v <= c[1] ? 1 : 2;
+}
+
+const pideFactura = () => `Eres experto en leer facturas de supermercado, plaza y tienda en Colombia. Lee la factura de las fotos; si hay varias, son partes de la misma y no repitas renglones. Copia solo lo que se ve: no inventes renglones ni precios. No copies nombres de personas, cédulas, tarjetas ni direcciones.
+
+Alimentos de la app (id: nombre):
+${Object.entries(ALIMENTOS).map(([k, a]) => `${k}: ${a[0].replace(/ [†≈]$/, '')}`).join('\n')}
+
+Responde solo con JSON: {"es_factura":true,"tienda":"nombre corto","fecha":"AAAA-MM-DD o null","moneda":"COP","total":0,"renglones":[{"n":"nombre claro en español, con la marca","id":"arroz","c":"car","u":1,"g":500,"est":false,"v":2150}]}
+- "v": lo que se pagó por ese renglón, con su descuento ya restado, como número sin puntos (2.150 es 2150). No es el precio por kilo.
+- "id": el alimento de la lista que mejor corresponde, aunque en la lista diga cocido (arroz crudo es "arroz", pechuga cruda es "pechuga"). Si ninguno corresponde de verdad, null.
+- "c": clase. pro = carne, pollo, pescado, huevo, carnes frías, granos como fríjol y lenteja; car = arroz, pasta, pan, arepa, cereal, harina, papa, yuca, plátano; ver = fruta y verdura; lac = lácteos; gra = aceite, mantequilla y nueces; lis = comida preparada o congelada; dul = dulces, snacks y salsas; beb = bebidas, café y licor; otr = sal, especias, caldos y otros básicos de cocina; no = lo que no es comida (aseo, bolsas, mascotas, impuestos aparte).
+- "u": unidades compradas. Si el paquete trae varias, cuenta las de adentro: 30 huevos es 30, un paquete de 5 arepas es 5.
+- "g": gramos o mililitros comprados en total en ese renglón, sumando todas las unidades (2 leches de 1100 ml es 2200; 0,845 kg es 845). Si no se ve y no lo puedes calcular, escribe tu mejor estimación y pon "est":true.
+Junta en un solo renglón los productos repetidos. Si la foto no es una factura o no se alcanza a leer, responde {"es_factura":false}.`;
+
+/* Lo que dijo la IA, revisado campo por campo. */
+function leerFactura(j, hoy) {
+  if (!j || j.es_factura === false || !Array.isArray(j.renglones)) throw { code: 'nofac' };
+  const r = j.renglones.slice(0, 150).map(q => { const id = ALIMENTOS[q.id] ? q.id : null, v = Math.round(num(q.v)); return { n: String(q.n || (id && alimento(id).n) || 'Producto').slice(0, 60), id, c: id ? claseDe(id) : CLASES[q.c] ? q.c : 'otr', u: lim(num(q.u), 0, 500) || null, g: lim(num(q.g), 0, 100000) || null, ...(q.est ? { est: true } : {}), v }; }).filter(q => q.v > 0);
+  if (!r.length) throw { code: 'nofac' };
+  const f = /^\d{4}-\d\d-\d\d$/.test(j.fecha || '') && j.fecha <= hoy && j.fecha > masDias(hoy, -730) ? j.fecha : hoy, suma = r.reduce((s, q) => s + q.v, 0);
+  return { id: 'f' + Date.now().toString(36), f, tienda: String(j.tienda || 'Mercado').slice(0, 40), total: Math.round(num(j.total)) || suma, otra: !!j.moneda && !/^(COP|\$|pesos?)/i.test(String(j.moneda)), r };
+}
+/* Suma por clase, nivel, y lo que trae el mercado en energía y proteína. */
+function resumenFactura(rs) {
+  const cl = {}, t = { k: 0, p: 0, c: 0, g: 0 }; let comida = 0, no = 0, pn = 0, pv = 0, sin = 0, mejor = null;
+  for (const r of rs) {
+    (cl[r.c] ||= { v: 0, n: 0, pn: 0, pv: 0 }).v += r.v; cl[r.c].n++; if (r.c === 'no') { no += r.v; continue; } comida += r.v;
+    const s = servidos(r), a = r.id && alimento(r.id), nv = nivelPagado(r);
+    if (nv !== null) { pn += nv * r.v; pv += r.v; cl[r.c].pn += nv * r.v; cl[r.c].pv += r.v; }
+    if (s) { t.k += a.k * s / 100; t.p += a.p * s / 100; t.c += a.c * s / 100; t.g += a.g * s / 100; } else sin++;
+    if (r.c === 'pro' && s && !r.est && a.p * s / 100 >= 25) { const c20 = r.v / (a.p * s / 100) * 20; if (!mejor || c20 < mejor.c20) mejor = { r, c20 }; }
+  }
+  const niv = (a, b) => b ? Math.round(a / b) : null; for (const q of Object.values(cl)) q.niv = niv(q.pn, q.pv);
+  return { cl, t, comida, no, suma: comida + no, niv: niv(pn, pv), sin, mejor };
+}
+/* Precios que salen de la factura. Los que se alejan demasiado de la referencia no se usan: suele ser un peso mal leído. */
+function preciosDeFactura(rs) {
+  const j = {}; for (const r of rs) { if (!r.id) continue; const a = alimento(r.id); if (r.est && (a.compra !== 'u' || porPeso(r, a))) continue; const p = precioPagado(r); if (!p) continue; const w = r.v / p; (j[r.id] ||= { v: 0, w: 0 }).v += r.v; j[r.id].w += w; }
+  const ok = {}, raro = []; for (const [id, q] of Object.entries(j)) { const z = q.v / q.w, p = z > 2000 ? Math.round(z / 50) * 50 : Math.round(z / 10) * 10 || 1, x = p / PRECIOS[id]; x > .3 && x < 3.5 ? ok[id] = p : raro.push(id); }
+  return { ok, raro };
+}
 
 /* ==========================================================================
    6 · PANTALLAS
@@ -2999,7 +3084,11 @@ function cartaBolsillo(fs) {
   const g = grupo(), w = costoPlan(fs, g), a = w.fuera - w.casa, n = nivelPlan(perfil()); if (!w.n) return '';
   return `<section class="carta"><h2 style="margin-bottom:4px">Lo que cuesta ${g.per > 1 ? 'la semana en familia' : 'tu semana'}</h2><p class="gris" style="margin-bottom:12px">${n === null ? '' : `Nivel <b style="color:var(--tinta)">${NIVELES[n].n}</b>${g.per > 1 ? `, para ${g.per} personas` : ''}. `}${a > 0 ? `Comer en casa ${g.per > 1 ? 'les' : 'te'} ahorra cerca de <b class="nt" style="color:var(--tinta)">${pesos$(a)}</b>.` : ''}</p>
     ${barras$(w.casa, w.fuera, 'En casa', 'Lo mismo por fuera')}<p class="nt" style="margin-top:12px">Son ${pesos$(w.casa / w.n)} por plato servido${g.per > 1 ? ` y ${pesos$(w.casa / g.per)} por persona a la semana` : ''}.</p>
-    <div class="fila envuelve" style="margin-top:8px"><button class="lk" data-a="familia">${g.per > 1 ? 'Cambiar la familia' : 'Cocino para más personas'}</button><button class="lk" data-a="precios">Ajustar precios</button></div><small style="display:block;margin-top:10px">Solo ingredientes, por lo que usas. Sin gas ni condimentos.</small></section>`;
+    <div class="fila envuelve" style="margin-top:8px"><button class="lk" data-a="familia">${g.per > 1 ? 'Cambiar la familia' : 'Cocino para más personas'}</button><button class="lk" data-a="precios">Ajustar precios</button></div><small style="display:block;margin-top:10px">Solo ingredientes, por lo que usas. Sin gas ni condimentos.</small></section>${cartaFacturas()}`;
+}
+function cartaFacturas() {
+  const l = facturas(), mes = V.hoy.slice(0, 7), q = l.length ? resumenFactura(l.filter(z => z.f.startsWith(mes)).flatMap(z => z.r)) : null;
+  return `<section class="carta facta"><div class="fila" style="align-items:flex-start;gap:14px"><span class="bolsa g">${ico('canasta')}</span><div class="crece"><h2 style="margin-bottom:4px">Tu factura de mercado</h2><p class="gris" style="margin:0">${q?.comida ? `Este mes llevas ${pesos$(q.comida)} en comida${q.niv === null ? '' : `, nadando en ${NIVELES[q.niv].n}`}.` : 'Tómale foto y te digo cuánto fue en proteína, carbohidratos, fruta y verdura. Tus platos se calculan con lo que tú pagas.'}</p></div></div><div class="fila envuelve" style="margin-top:14px"><button class="bt t" data-a="factura">${ico('camara')}Leer factura</button>${l.length ? '<button class="bt" data-a="facturas">Mis facturas</button>' : ''}</div></section>`;
 }
 function cartaAhorro() {
   const c = costos(); let casa = 0, fuera = 0, n = 0;
@@ -3147,7 +3236,7 @@ function verPerfil() {
   ${aj ? `<div class="aviso">${ico('alerta')}<span>Tu meta incluye un ajuste de ${aj > 0 ? '+' : ''}${aj} kcal. <button class="lk" style="min-height:0" data-a="ajustar" data-n="0">Quitar</button></span></div>` : ''}
   ${mios().no.length ? `<section class="carta"><h2 style="margin-bottom:8px">No me gustan</h2><div class="chips sueltos">${mios().no.map(id => `<button class="chip" data-a="siGusta" data-id="${esc(id)}">${esc(buscarPlato(id)?.n || id)} ${ico('x')}</button>`).join('')}</div></section>` : ''}
   ${cartaIA()}
-  <section class="carta"><h2 style="margin-bottom:6px">Tus datos</h2><p class="gris">${est === 'nube' ? 'Se guardan en tu cuenta de Claude y en este dispositivo. Los ves igual desde el celular o el computador.' : est === 'local' ? 'Se guardan solo en este dispositivo. Guarda un respaldo de vez en cuando.' : 'Este navegador no permite guardar. Descarga un respaldo antes de salir.'}</p><div class="fila envuelve" style="margin-top:12px"><button class="bt mini" data-a="respaldo">${ico('bajar')}Guardar respaldo</button><button class="bt mini" data-a="restaurar">${ico('subir')}Restaurar</button></div><button class="lk" style="color:var(--durazno2);margin-top:8px" data-a="borrarTodo">${ico('basura')}Borrar todo</button></section>
+  <section class="carta"><h2 style="margin-bottom:6px">Tus datos</h2><p class="gris">${est === 'nube' ? 'Se guardan en tu cuenta de Claude y en este dispositivo. Los ves igual desde el celular o el computador.' : est === 'local' ? 'Se guardan solo en este dispositivo. Guarda un respaldo de vez en cuando.' : 'Este navegador no permite guardar. Descarga un respaldo antes de salir.'}</p><div class="fila envuelve" style="margin-top:12px"><button class="bt mini" data-a="respaldo">${ico('bajar')}Guardar respaldo</button><button class="bt mini" data-a="restaurar">${ico('subir')}Restaurar</button></div><button class="lk" style="color:var(--durazno2);margin-top:8px" data-a="borrarTodo">${ico('basura')}Borrar todo</button><small style="display:block;margin-top:6px">Nutrii2, versión del 28 de diciembre, 14:43</small></section>
   <section class="carta"><details><summary>Cómo se calcula tu plan</summary><div class="pila" style="font-size:15px;padding-top:4px"><p><b>Gasto en reposo.</b> Mifflin-St Jeor con peso, estatura, edad y sexo. Si pones tu porcentaje de grasa, Katch-McArdle, que usa la masa magra. Cualquier fórmula puede fallar cerca de 10 %: por eso manda la tendencia de tu peso.</p><p><b>Ajuste por objetivo.</b> Menos 15 % o 10 % para perder grasa, más 10 % para ganar músculo. Nunca por debajo de tu gasto en reposo.</p><p><b>Proteína.</b> 1,6 g por kilo, o 1,8 al perder grasa. Está dentro del rango de 1,4 a 2,0 g de la Sociedad Internacional de Nutrición Deportiva.</p><p><b>Movimiento.</b> Se suman solo las calorías extra del ejercicio, sin las que gastarías en reposo.</p><p><b>Alimentos.</b> Arroz, arepas, pandebono, almojábana, papa criolla, yuca, plátano, ahuyama y aguacate vienen de la Tabla de Composición de Alimentos Colombianos del ICBF. Los del supermercado, del USDA FoodData Central, tomados de “Food nutrition data from TempoLife (tempolife.app)”, CC-BY-4.0. Unos pocos son aproximados de etiqueta. Una porción servida en casa puede variar bastante.${IA.PROPIA ? ' Los productos de marca salen de Open Food Facts (licencia ODbL).' : ''}</p><p><b>Precios.</b> Son una base de diciembre de 2026 en pesos colombianos, solo de los ingredientes que usas. Frescos, carnes y granos parten del boletín SIPSA del DANE para Cali, con un margen de tienda; huevo, arroz y pechuga, del Índice VISORIA de la Canasta (visoria.com.co); lácteos, panes y paquetes, de folletos de Ara y tiendas en línea. El resto son estimados. Cada plato tiene un nivel según lo que cuesta: Arroyo, Río ($) o Mar ($$). Por fuera se compara con algo del mismo nivel y la misma cantidad. El almuerzo de Río es el promedio nacional del corrientazo en octubre de 2026; los demás son estimados con cartas de cafés y restaurantes. Nunca se cuenta menos del doble de los ingredientes, porque un restaurante también cobra cocina, servicio y local.</p><p><b>En familia.</b> Todos comen el mismo plato y cada quien su porción, según la energía diaria de referencia: 2.000 kcal una mujer adulta, 2.600 un hombre adulto, 2.400 de 14 a 17 años, 1.900 de 9 a 13 y 1.500 de 4 a 8. Tu porción sí sale de tus datos. A niñas y niños no se les recortan calorías.</p><p><b>Límites.</b> Nutrii2 orienta a personas adultas sanas. No reemplaza una consulta con nutrición ni con medicina.</p></div></details></section></div></div>`;
 }
 
@@ -3187,10 +3276,10 @@ function cartaIA() {
     : `<ol class="pasosia"><li>Abre <a href="https://${q.donde}" target="_blank" rel="noopener">${q.donde}</a>. ${q.cuenta}</li><li>Crea una clave (API key) y cópiala.</li><li>Pégala aquí.</li></ol><form class="pila" data-s="ia" data-k="${k}" style="margin-top:12px"><label class="campo">Tu clave de ${q.n}<input class="en" id="iaClave" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required></label><p id="iaErr" role="alert" style="color:var(--durazno2);font-weight:620" hidden></p><button class="bt t">${ico('brillo')}<span>Conectar</span></button></form><small>${q.ojo} La clave queda solo en este dispositivo y no va en los respaldos. No la compartas con nadie.</small>`}</div></section>`;
 }
 function fotos(r) { r.querySelectorAll('img[data-foto]:not([src])').forEach(async i => { const u = await Memoria.urlFoto(JSON.parse(i.dataset.foto)); const no = () => { const q = i.closest('.pola'); q ? q.remove() : i.style.visibility = 'hidden'; }; if (u) { i.onerror = no; i.src = u; } else no(); }); }
-let _av; function avisar(t, deshacer) {
+let _av; function avisar(t, deshacer, boton = 'Deshacer') {
   const a = $('#aviso'), dg = $('#hoja'); if (dg.open) dg.append(a); else document.body.append(a);
-  a.textContent = t; if (deshacer) { const b = document.createElement('button'); b.textContent = 'Deshacer'; b.onclick = () => { a.classList.remove('ve'); deshacer(); }; a.append(b); }
-  requestAnimationFrame(() => a.classList.add('ve')); clearTimeout(_av); _av = setTimeout(() => a.classList.remove('ve'), deshacer ? 5200 : 2800);
+  a.textContent = t; if (deshacer) { const b = document.createElement('button'); b.textContent = boton; b.onclick = () => { a.classList.remove('ve'); deshacer(); }; a.append(b); }
+  requestAnimationFrame(() => a.classList.add('ve')); clearTimeout(_av); _av = setTimeout(() => a.classList.remove('ve'), deshacer ? (boton === 'Deshacer' ? 5200 : 12000) : 2800);
 }
 
 /* ==========================================================================
@@ -3348,7 +3437,7 @@ function resReg(x) {
   if (q) { const a = platos().filter(p => coincide(p, q)).slice(0, 12), b = buscarAlimentos(q, 12); return (a.length + b.length ? `<div class="lista">${b.map(filaAlimento).join('')}${a.map(fp).join('')}</div>` : `<p class="gris">No está en la biblioteca. Usa “Armar plato”${V.sample ? ', “Describirla”' : ''} o “Solo calorías”.</p>`) + botonMarcas(x.q.trim()); }
   const n = {}, ult = {}; for (let i = 0; i < 45; i++) for (const c of dia(masDias(V.hoy, -i)).comidas) if (c.d && buscarPlato(c.d)) { n[c.d] = (n[c.d] || 0) + 1; ult[c.d] ??= i; }
   const fr = Object.keys(n).sort((a, b) => n[b] - n[a] || ult[a] - ult[b]).slice(0, 6), pend = proyeccion(V.dia).pend.map(([, e]) => buscarPlato(e.d)).filter(p => p && !fr.includes(p.id));
-  return (pend.length ? `<h3 style="margin:4px 0">De tu plan</h3><div class="lista">${pend.map(fp).join('')}</div>` : '') + (fr.length ? `<h3 style="margin:14px 0 4px">Lo que más comes</h3><div class="lista">${fr.map(i => fp(buscarPlato(i))).join('')}</div>` : '') + `<h3 style="margin:14px 0 4px">De la calle</h3><div class="lista">${['empanada', 'pandebono', 'cerveza', 'pizza', 'hamburguesa'].map(filaAlimento).join('')}</div>`;
+  return (pend.length ? `<h3 style="margin:4px 0">De tu plan</h3><div class="lista">${pend.map(fp).join('')}</div>` : '') + (fr.length ? `<h3 style="margin:14px 0 4px">Lo que más comes</h3><div class="lista">${fr.map(i => fp(buscarPlato(i))).join('')}</div>` : '') + `<button class="lk" data-a="factura" style="margin-top:12px">${ico('canasta')}¿Vienes de mercar? Lee tu factura</button><h3 style="margin:14px 0 4px">De la calle</h3><div class="lista">${['empanada', 'pandebono', 'cerveza', 'pizza', 'hamburguesa'].map(filaAlimento).join('')}</div>`;
 }
 
 /* Editor de ingredientes. x = {n, ing, m, reg, foto, vista, guardar, aviso, o, q, plato} */
@@ -3406,7 +3495,7 @@ function hojaMercado(x) {
   const m = doc('mercado')?.desde === fs[0] ? doc('mercado') : { desde: fs[0], ok: {} }, g = grupo(); x.fs = fs; x.m = m;
   const l = listaMercado(fs.flatMap(f => Object.values(planDe(f) || {})), buscarPlato, g.eq), n = Object.values(l).flat().length, h = Object.values(l).flat().filter(a => m.ok[a.id]).length; x.l = l;
   return { t: 'Lista de mercado', c: `<p class="gris">Para 7 días, del ${fechaTxt(fs[0], { day: 'numeric', month: 'long' })} al ${fechaTxt(fs[6], { day: 'numeric', month: 'long' })}. Cantidades en crudo.</p><div class="entre nt"><b>Mercado aproximado</b><b style="font:690 22px/1.1 var(--tit)">${pesos$(Object.values(l).flat().reduce((s, a) => s + (costoIng(a.id, a.gr) || 0), 0))}</b></div><div class="entre"><span>${g.per > 1 ? `Para una familia de ${g.per}` : 'Para una persona'}</span><button class="lk" data-a="familia">Cambiar</button></div>
-    ${Object.entries(GRUPOS).filter(([g]) => l[g]).map(([g, t]) => `<div><h3 style="margin-bottom:2px">${t}</h3>${l[g].map(a => `<div class="habito"><button class="marca2" data-a="mercOk" data-id="${a.id}" aria-pressed="${!!m.ok[a.id]}"><span class="caja">${ico('ok')}</span><span class="crece" style="${m.ok[a.id] ? 'text-decoration:line-through;color:var(--gris)' : ''}">${esc(a.n)}</span><span class="nt" style="text-align:right"><b>${a.q}</b>${costoIng(a.id, a.gr) ? `<br><small>${pesos$(Math.max(100, costoIng(a.id, a.gr)))}</small>` : ''}</span></button></div>`).join('')}</div>`).join('')}<small>El valor es por lo que vas a usar: en la caja puede subir, porque algunos productos vienen en paquetes más grandes y te quedan para la otra semana. Suma lo básico de tu cocina: sal, ajo, limón, cilantro, comino y especias.</small>`, p: `<button class="bt t" data-a="copiarMerc">${ico('copiar')}Copiar lista${h ? ` (faltan ${n - h})` : ''}</button>` };
+    ${Object.entries(GRUPOS).filter(([g]) => l[g]).map(([g, t]) => `<div><h3 style="margin-bottom:2px">${t}</h3>${l[g].map(a => `<div class="habito"><button class="marca2" data-a="mercOk" data-id="${a.id}" aria-pressed="${!!m.ok[a.id]}"><span class="caja">${ico('ok')}</span><span class="crece" style="${m.ok[a.id] ? 'text-decoration:line-through;color:var(--gris)' : ''}">${esc(a.n)}</span><span class="nt" style="text-align:right"><b>${a.q}</b>${costoIng(a.id, a.gr) ? `<br><small>${pesos$(Math.max(100, costoIng(a.id, a.gr)))}</small>` : ''}</span></button></div>`).join('')}</div>`).join('')}<small>El valor es por lo que vas a usar: en la caja puede subir, porque algunos productos vienen en paquetes más grandes y te quedan para la otra semana. Suma lo básico de tu cocina: sal, ajo, limón, cilantro, comino y especias.</small>`, p: `<button class="bt" data-a="factura">${ico('camara')}Factura</button><button class="bt t" data-a="copiarMerc">${ico('copiar')}Copiar lista${h ? ` (faltan ${n - h})` : ''}</button>` };
 }
 
 const hojaPeso = x => { const p = perfil(); return { t: 'Anotar medición', c: `<form id="fpeso" data-s="peso" class="pila"><label class="campo">Fecha<input class="en" id="ps-f" type="date" max="${V.hoy}" value="${V.hoy}" required></label><div class="tres"><label class="campo">Peso (kg)<input class="en" id="ps-p" type="number" inputmode="decimal" step=".1" min="30" max="250" value="${esc(p.peso)}" required></label><label class="campo">Grasa (%)<input class="en" id="ps-g" type="number" inputmode="decimal" step=".1" min="4" max="60" placeholder="opcional"></label><label class="campo">Músculo (kg)<input class="en" id="ps-m" type="number" inputmode="decimal" step=".1" min="10" max="120" placeholder="opcional"></label></div></form><p class="gris">El peso sube y baja 1 o 2 kg por agua, sal y sueño. Mira la tendencia, no el día.</p>`, p: `<button class="bt t" form="fpeso">Guardar</button>` }; };
@@ -3494,6 +3583,73 @@ let _luz; async function luzCocina(si) { try { if (si && !_luz) { _luz = await n
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { Reloj.tic(); if (Hojas.at(-1)?.fn === hojaCocina) luzCocina(true); } });
 
 /* ==========================================================================
+   7c · FACTURAS  (pantallas)
+   Foto → leer → revisar → guardar. La foto no se guarda: solo los renglones.
+   ========================================================================== */
+const plata = v => '$' + N(Math.round(v)); // aquí va el valor exacto, sin redondear a cientos
+const sinCocer = n => n.replace(/ (cocid[oa]s?|hidratada|escurrido)$/, '');
+const facturas = () => doc('facturas')?.l || [];
+const nivelTxt = n => n === null || n === undefined ? '' : `<span class="nivf">${olas(n)}${NIVELES[n].n}${NIVELES[n].s ? ` <b class="signo">${NIVELES[n].s}</b>` : ''}</span>`;
+const cantidadTxt = r => { const a = r.id && alimento(r.id), g = r.g ? (r.g >= 1000 ? N(r.g / 1000, 2) + ' ' : N(r.g) + ' ') + (a && (a.grupo === 'beb' || /^(leche|kefir|kumis|soyaleche|aceite)/.test(a.id)) ? (r.g >= 1000 ? 'l' : 'ml') : r.g >= 1000 ? 'kg' : 'g') : ''; return [r.u > 1 ? `${N(r.u)} und.` : '', g && (r.est ? 'cerca de ' : '') + g].filter(Boolean).join(', '); };
+/* Las clases con su barra; al tocar una se ven sus renglones. ver(i) dibuja cada renglón. */
+function clasesFactura(rs, q, abierta) {
+  const tot = q.suma || 1;
+  return Object.entries(CLASES).filter(([k]) => q.cl[k]).sort(([a], [b]) => (a === 'no') - (b === 'no') || q.cl[b].v - q.cl[a].v).map(([k, [n, art]]) => { const z = q.cl[k], pct = Math.round(z.v / tot * 100); return `<details class="clase" ${abierta === k ? 'open' : ''} data-k="${k}"><summary>${art ? arteAlimento(art) : '<span class="bolsa">' + ico('canasta') + '</span>'}<span><b>${n}</b><small>${plural(z.n, 'producto', 'productos')}${nivelTxt(z.niv)}</small></span><span class="nt"><b>${plata(z.v)}</b><small>${pct} %</small></span>${barra(z.v, tot, `var(--${{ pro: 'cP', car: 'cC', gra: 'cG' }[k] || 'turq'})`, n)}</summary><div class="lista">${rs.map((r, i) => r.c !== k ? '' : `<button data-a="facRen" data-n="${i}">${r.id ? arteAlimento(r.id) : '<span class="bolsa">' + ico('canasta') + '</span>'}<span><b>${esc(r.n)}</b><small>${esc(cantidadTxt(r))}${nivelTxt(nivelPagado(r))}</small></span><span class="num nt">${plata(r.v)}</span></button>`).join('')}</div></details>`; }).join('');
+}
+function cuentaFactura(q) {
+  const g = grupo(), v = k => Math.round((q.cl[k]?.v || 0) / (q.comida || 1) * 100), l = [];
+  if (q.comida) l.push(`De cada $100 en comida, $${v('pro')} fueron en proteína, $${v('car')} en carbohidratos y $${v('ver')} en fruta y verdura.`);
+  const dias = q.t.p / (calcularMetas(perfil()).p * g.eq); if (dias >= 1) l.push(`Trae unos ${N(q.t.p)} g de proteína: alcanza para cerca de ${plural(Math.round(dias), 'día', 'días')}${g.per > 1 ? ` de tu familia de ${g.per}` : ''}.`);
+  if (q.mejor) l.push(`Lo que más rindió en proteína: ${sinCocer(alimento(q.mejor.r.id).n).toLowerCase()}, a ${pesos$(q.mejor.c20)} por cada 20 g.`);
+  return `<div class="infc"><h3>Nutri dice</h3><ul class="dicta">${l.map(z => `<li>${esc(z)}</li>`).join('')}</ul></div>`;
+}
+/* x = {fotos, ocupado, err, d, usar, vieja, abierta} */
+function hojaFactura(x) {
+  if (!x.d) return { t: 'Tu factura', c: `<div class="fotosf">${x.fotos.map((f, i) => `<span><img src="${esc(f.vista)}" alt="Foto ${i + 1} de la factura"></span>`).join('')}</div>
+    ${x.ocupado ? `<p class="mano">Leyendo tu factura…</p><p class="gris">Voy renglón por renglón. Si es larga puede tardar un poco.</p>` : V.conFotos ? `<div class="aviso">${ico('alerta')}<span>Si salen tu nombre, tu cédula o tu tarjeta, tápalos antes de tomar la foto. Se envía a ${IA.nombre()} para leerla y la app no la guarda.</span></div>${x.fotos.length < 4 ? `<button class="lk" data-a="factura">${ico('mas')}Es larga: agregar otra foto</button>` : ''}${cambiarIA()}` : `<p>${IA.PROPIA ? 'Para leer facturas, conecta una IA en tu perfil. Gemini se puede usar gratis.</p><button class="lk" data-a="irIA">Conectar la IA</button>' : 'Aquí la app no puede leer fotos.</p>'}`}${x.err ? `<p role="alert" style="color:var(--durazno2);font-weight:620">${esc(x.err)}</p>` : ''}`,
+    p: x.ocupado ? '<button class="bt" data-a="parar">Detener</button>' : V.conFotos ? `<button class="bt t" data-a="facLeer">${ico('brillo')}Leer factura</button>` : '<button class="bt t" data-a="cerrar">Listo</button>' };
+  const d = x.d, q = resumenFactura(d.r), pr = preciosDeFactura(d.r), c = costos(), cam = Object.entries(pr.ok).filter(([id, p]) => Math.abs(p - (precioDe(id, c) || 0)) >= Math.max(20, p * .02)), dif = d.total - q.suma, doble = !x.vieja && facturas().some(z => z.f === d.f && z.total === d.total);
+  return { t: d.tienda, c: `<div class="facab"><div><span class="mano">${fechaTxt(d.f, { weekday: 'long', day: 'numeric', month: 'long' })}</span><b class="grande nt">${plata(q.suma)}</b>${q.no ? `<small class="nt">${plata(q.comida)} en comida</small>` : ''}</div>${q.niv === null ? '' : `<div class="nadaste">${olas(q.niv)}<small>nadaste en</small><b>${NIVELES[q.niv].n} ${NIVELES[q.niv].s}</b></div>`}</div>
+    ${doble ? `<div class="aviso">${ico('alerta')}<span>Ya tienes guardada una factura de esa fecha por el mismo valor.</span></div>` : ''}${Math.abs(dif) > Math.max(200, d.total * .015) ? `<div class="aviso">${ico('alerta')}<span>La factura dice ${plata(d.total)} y los renglones suman ${plata(q.suma)}. Revisa si ${dif > 0 ? 'faltó alguno' : 'alguno quedó con el precio mal'}.</span></div>` : ''}
+    ${cuentaFactura(q)}
+    <div><h3 style="margin-bottom:2px">En qué se fue</h3>${clasesFactura(d.r, q, x.abierta)}</div><small>Toca una clase para ver sus productos, y un producto para corregirlo. El nivel compara lo que pagaste con otros alimentos de la misma clase.${q.sin ? ` ${plural(q.sin, 'producto no entra', 'productos no entran')} en la cuenta de proteína, porque no ${q.sin === 1 ? 'lo tengo' : 'los tengo'} en la tabla.` : ''}</small>
+    ${!x.vieja && Object.keys(pr.ok).length ? `<div class="infc b"><label class="fila" style="align-items:flex-start"><input type="checkbox" id="facUsar" data-c="facUsar" ${x.usar ? 'checked' : ''}><span><b>Usar estos precios en mi app</b><br><small>${cam.length ? `Cambian ${plural(cam.length, 'precio', 'precios')}. El plan, los platos y el mercado se calculan con lo que pagas tú.` : 'Son casi iguales a los que ya tienes.'}</small></span></label>${cam.length ? `<details><summary>Ver los cambios</summary><ul class="cambios nt">${cam.map(([id, p]) => { const a = alimento(id); return `<li><span>${esc(sinCocer(a.n))}<small>por ${unidadPrecio(a)}</small></span><span>${plata(precioDe(id, c) || 0)} → <b>${plata(p)}</b></span></li>`; }).join('')}</ul></details>` : ''}${pr.raro.length ? `<small style="display:block;margin-top:8px">No uso ${pr.raro.map(id => alimento(id).n.toLowerCase()).join(', ')}: el precio da muy distinto y puede ser un peso mal leído.</small>` : ''}</div>` : ''}`,
+    p: x.vieja ? `<button class="bt" data-a="facBorrar" data-id="${d.id}">${ico('basura')}Borrar</button><button class="bt t" data-a="volver">Listo</button>` : `<button class="bt t" data-a="facGuardar">${ico('ok')}Guardar factura</button>` };
+}
+/* Corregir un renglón. x = {fac, i, id, q} */
+function hojaRenglon(x) {
+  const r = x.fac.d.r[x.i], a = x.id && alimento(x.id);
+  return { t: 'Corregir producto', c: `<form id="fren" data-s="renglon" class="pila"><label class="campo">Producto<input class="en" id="rn-n" value="${esc(x.n ?? r.n)}" maxlength="60" required></label><label class="campo">Lo que pagaste, en pesos<input class="en" id="rn-v" type="number" inputmode="numeric" min="1" max="20000000" value="${x.v ?? r.v}" required></label>
+    <div class="dosc"><label class="campo">Unidades<input class="en" id="rn-u" type="number" inputmode="decimal" min="0" max="500" step="any" value="${x.u ?? r.u ?? ''}"></label><label class="campo">Gramos o ml, en total<input class="en" id="rn-g" type="number" inputmode="decimal" min="0" max="100000" step="any" value="${x.g ?? r.g ?? ''}"></label></div>
+    ${a ? '' : `<label class="campo">Clase<select class="en" id="rn-c">${Object.entries(CLASES).map(([k, [n]]) => `<option value="${k}" ${k === (x.c ?? r.c) ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`}</form>
+    <div class="campo">Alimento en la app${a ? `<div class="lista"><div>${arteAlimento(a.id)}<span><b>${esc(a.n)}</b><small>${CLASES[claseDe(a.id)][0]}</small></span><button type="button" class="icb" data-a="renAlim" data-id="" aria-label="Quitar">${ico('x')}</button></div></div>` : ''}<input class="en" id="rnq" type="search" data-i="renBuscar" placeholder="${a ? 'Cambiar por otro' : 'Busca a cuál se parece'}" autocomplete="off"><div id="rns"></div></div>`,
+    p: `<button class="bt" data-a="renQuitar">${ico('basura')}Quitar</button><button class="bt t" form="fren">${ico('ok')}Guardar</button>` };
+}
+/* Todas las facturas, por mes. x = {mes} */
+const nombreMes = m => { const s = fechaTxt(m + '-15', { month: 'long', year: 'numeric' }); return s[0].toUpperCase() + s.slice(1); };
+const otroMes = (m, n) => { const [a, b] = m.split('-').map(Number), d = new Date(a, b - 1 + n, 15); return `${d.getFullYear()}-${dos(d.getMonth() + 1)}`; };
+function hojaFacturas(x) {
+  const l = facturas().filter(z => z.f.startsWith(x.mes)).sort((a, b) => b.f.localeCompare(a.f)), rs = l.flatMap(z => z.r), q = resumenFactura(rs), ant = resumenFactura(facturas().filter(z => z.f.startsWith(otroMes(x.mes, -1))).flatMap(z => z.r));
+  return { t: 'Tus facturas', c: `<div class="dianav" style="margin:0 0 0 -12px"><button class="icb" data-a="facMes" data-n="-1" aria-label="Mes anterior">${ico('izq')}</button><span class="mano">${nombreMes(x.mes)}</span><button class="icb" data-a="facMes" data-n="1" aria-label="Mes siguiente" ${x.mes >= V.hoy.slice(0, 7) ? 'disabled style="opacity:.3"' : ''}>${ico('der')}</button></div>
+    ${l.length ? `<div class="facab"><div><small>En comida</small><b class="grande nt">${plata(q.comida)}</b>${ant.comida ? `<small class="nt">El mes anterior: ${plata(ant.comida)}</small>` : q.no ? `<small class="nt">Y ${plata(q.no)} en otras cosas</small>` : ''}</div>${q.niv === null ? '' : `<div class="nadaste">${olas(q.niv)}<small>nadaste en</small><b>${NIVELES[q.niv].n} ${NIVELES[q.niv].s}</b></div>`}</div>
+    ${cuentaFactura(q)}<div class="solo">${clasesFactura([], q)}</div>
+    <div><h3 style="margin-bottom:2px">${plural(l.length, 'factura', 'facturas')}</h3><div class="lista">${l.map(z => { const w = resumenFactura(z.r); return `<button data-a="facVer" data-id="${z.id}"><span class="bolsa">${ico('canasta')}</span><span><b>${esc(z.tienda)}</b><small>${fechaTxt(z.f, { weekday: 'long', day: 'numeric' })}${nivelTxt(w.niv)}</small></span><span class="num nt">${plata(w.suma)}</span></button>`; }).join('')}</div></div>`
+    : `<div class="vacio">${nutriaCara('bien')}<h3>Sin facturas este mes</h3><p class="gris">Tómale foto a la próxima y te digo en qué se fue: proteína, carbohidratos, fruta y verdura, y en qué nivel nadaste.</p></div>`}`, p: `<button class="bt t" data-a="factura">${ico('camara')}Leer una factura</button>` };
+}
+/* Tacha de la lista de mercado de esta semana lo que ya vino en la factura. */
+function tacharMercado(ids) {
+  if (!perfil() || V.planDesde > V.hoy) return 0; const desde = V.hoy, fs = [...Array(7)].map((_, i) => masDias(desde, i)), m = doc('mercado')?.desde === desde ? doc('mercado') : { desde, ok: {} };
+  const en = Object.values(listaMercado(fs.flatMap(f => Object.values(planDe(f) || {})), buscarPlato, grupo().eq)).flat().map(a => a.id).filter(id => ids.includes(id) && !m.ok[id]);
+  if (en.length) guardarDoc('mercado', { desde, ok: { ...m.ok, ...Object.fromEntries(en.map(id => [id, true])) } }); return en.length;
+}
+async function leerFacturaIA(x) {
+  if (!V.sample) return; const ctl = x.ctl = new AbortController(); x.ocupado = true; x.err = ''; pintarHoja();
+  try { const j = await V.sample.json(pideFactura(), { images: x.fotos.map(f => f.blob), signal: ctl.signal, cache: false, ...(IA.PROPIA ? { calma: true } : {}) }); const d = leerFactura(j, V.hoy); if (d.otra) throw { code: 'moneda' }; x.d = d; x.usar = true; x.fotos.forEach(f => URL.revokeObjectURL(f.vista)); x.fotos = []; }
+  catch (e) { const c = e?.code; x.err = c === 'cancelled' ? '' : c === 'nofac' ? 'No alcancé a leer una factura ahí. Prueba con más luz, sin sombras y con la factura estirada.' : c === 'moneda' ? 'Por ahora solo leo facturas en pesos colombianos.' : IA.PROPIA && IA.dice(c) ? IA.dice(c) : c === 'rate_limited' ? 'Llegaste al límite de uso de Claude por ahora. Intenta más tarde.' : 'No pude leerla. Intenta otra vez, o toma la factura en dos fotos.'; }
+  x.ocupado = false; if (tope() === x) pintarHoja(true);
+}
+
+/* ==========================================================================
    8 · ACCIONES
    Un solo escucha por tipo de evento; data-a dice qué hacer.
    ========================================================================== */
@@ -3532,6 +3688,19 @@ const A = {
   cuadrar: () => { const m = calcularMetas(perfil()), rep = REPARTO[perfil().comidas] || REPARTO[4], f = V.planDia, P = { ...planDe(f) }; const tot = () => Object.values(P).reduce((s, e) => s + sumar(buscarPlato(e.d)?.i, e.x).k, 0); for (const [mm, e] of Object.entries(P)) { const p = buscarPlato(e.d); if (p) P[mm] = { d: e.d, x: porcionPara(sumar(p.i).k, m.k * (rep[mm] || .12)) }; } for (let v = 0; v < 6; v++) { const dif = tot() - m.k; let mejor = null; for (const [mm, e] of Object.entries(P)) { const k = sumar(buscarPlato(e.d)?.i).k, i = PORCIONES.indexOf(e.x), nx = PORCIONES[i + (dif > 0 ? -1 : 1)]; if (!nx || (nx === .5 && k > 260)) continue; const nd = Math.abs(dif + k * (nx - e.x)); if (nd < Math.abs(dif) - 5 && (!mejor || nd < mejor.nd)) mejor = { mm, nx, nd }; } if (!mejor) break; P[mejor.mm] = { ...P[mejor.mm], x: mejor.nx }; } guardarDoc('plan', { d: { ...doc('plan').d, [f]: P } }); pintar(); avisar('Porciones ajustadas'); },
   platoPlan: d => { const e = planDe(d.f)[d.m]; abrir(hojaPlato, { id: e.d, x: e.x, m: d.m, f: d.f, plan: true }); },
   cambiar: d => abrir(hojaCambiar, { f: d.f, m: d.m }), ponerEnPlan: d => { const { f, m } = tope(); ponerPlan(f, m, d.id, +d.x); cerrar(); pintar(); avisar('Plan actualizado'); },
+  // Facturas
+  factura: () => $('#inFactura').click(), facLeer: () => leerFacturaIA(tope()), facturas: () => abrir(hojaFacturas, { mes: V.hoy.slice(0, 7) }),
+  facMes: d => { tope().mes = otroMes(tope().mes, +d.n); pintarHoja(true); }, facVer: d => { const f = facturas().find(z => z.id === d.id); if (f) abrir(hojaFactura, { d: JSON.parse(JSON.stringify(f)), vieja: true }); },
+  facRen: d => { const x = tope(); if (!x.d) return; x.abierta = x.d.r[+d.n].c; abrir(hojaRenglon, { fac: x, i: +d.n, id: x.d.r[+d.n].id }); },
+  renAlim: d => { const x = tope(); Object.assign(x, { n: $('#rn-n').value, v: $('#rn-v').value, u: $('#rn-u').value, g: $('#rn-g').value, id: d.id || null }); if (d.id && x.n === x.fac.d.r[x.i].n && !x.fac.d.r[x.i].id) x.n = alimento(d.id).n; pintarHoja(); },
+  renQuitar: () => { const { fac, i } = tope(); fac.d.r.splice(i, 1); Hojas.pop(); if (!fac.d.r.length) { cerrar(); return; } guardarVieja(fac); pintarHoja(); },
+  facGuardar: () => {
+    const { d, usar } = tope(), pr = usar ? preciosDeFactura(d.r).ok : {}, antes = JSON.parse(JSON.stringify(mios())), n = Object.keys(pr).length;
+    guardarDoc('facturas', { l: [d, ...facturas()].slice(0, 120) }); if (n) editarCostos(c => { Object.assign(c.pre, pr); });
+    const t = tacharMercado(d.r.map(r => r.id).filter(Boolean)); Hojas.length = 0; abrir(hojaFacturas, { mes: d.f.slice(0, 7) }); pintar();
+    avisar(`Factura guardada.${n ? ` ${plural(n, 'precio tuyo', 'precios tuyos')}.` : ''}${t ? ` ${plural(t, 'cosa tachada', 'cosas tachadas')} de tu lista.` : ''}`, n ? () => { guardarDoc('mios', antes); pintar(); avisar('Volviste a los precios de antes'); } : undefined, 'Deshacer precios');
+  },
+  facBorrar: d => { const l = facturas(), f = l.find(z => z.id === d.id); guardarDoc('facturas', { l: l.filter(z => z.id !== d.id) }); Hojas.pop(); Hojas.length ? pintarHoja(true) : cerrar(); pintar(); avisar('Factura borrada', () => { guardarDoc('facturas', { l: [f, ...facturas()] }); if (Hojas.at(-1)?.fn === hojaFacturas) pintarHoja(); pintar(); }); },
   mercado: () => abrir(hojaMercado), mercOk: d => { const { m } = tope(); guardarDoc('mercado', { ...m, ok: { ...m.ok, [d.id]: !m.ok[d.id] } }); pintarHoja(); },
   copiarMerc: async () => { const { l, m } = tope(), txt = 'Mercado de la semana\n' + Object.entries(GRUPOS).filter(([g]) => l[g]?.some(a => !m.ok[a.id])).map(([g, t]) => `\n${t}\n` + l[g].filter(a => !m.ok[a.id]).map(a => `- ${a.n}: ${a.q}`).join('\n')).join('\n'); try { await navigator.clipboard.writeText(txt); avisar('Lista copiada. Pégala en WhatsApp.'); } catch { avisar('No pude copiar en este navegador.'); } },
   verFoto: () => { const p = $('#hoja .pola'); p.setAttribute('aria-label', p.classList.toggle('gr') ? 'Volver al dibujo' : 'Ver tu foto más grande'); },
@@ -3659,23 +3828,25 @@ async function reducir(file, lado = 1024) {
 }
 function restaurar(j) {
   const D = leerRespaldo(j), n = Object.keys(D).filter(k => k.startsWith('dia-')).length;
-  for (const [id, o] of Object.entries(D)) if (/^(perfil|plan|mercado|mios|dia-\d{4}-\d\d-\d\d)$/.test(id) && o && typeof o === 'object') { const { _s, ...l } = o; guardarDoc(id, l); }
+  for (const [id, o] of Object.entries(D)) if (/^(perfil|plan|mercado|mios|facturas|dia-\d{4}-\d\d-\d\d)$/.test(id) && o && typeof o === 'object') { const { _s, ...l } = o; guardarDoc(id, l); }
   cerrar(); ir('hoy'); avisar(`Respaldo listo: ${plural(n, 'día', 'días')} de historial`);
 }
 
 const I = {
   buscar: (e) => { V.bib.q = e.value; $('#res').innerHTML = resultados(); }, buscarReg: e => { tope().q = e.value; $('#rres').innerHTML = resReg(tope()); },
-  edNombre: e => { tope().n = e.value; }, txt: e => { tope().txt = e.value; },
+  edNombre: e => { tope().n = e.value; }, renBuscar: e => { const q = e.value.trim(); $('#rns').innerHTML = q ? `<div class="lista">${buscarAlimentos(q, 6).map(k => { const a = alimento(k); return `<button type="button" data-a="renAlim" data-id="${k}">${arteAlimento(k)}<span><b>${esc(a.n)}</b><small>${CLASES[claseDe(k)][0]}</small></span></button>`; }).join('') || '<p class="gris">No lo encontré.</p>'}</div>` : ''; }, txt: e => { tope().txt = e.value; },
   edGramos: e => { const x = tope(), i = +e.dataset.n, a = alimento(x.ing[i][0]); x.ing[i][1] = lim(num(e.value), 0, 2000); $('#edm' + i).textContent = a.id ? 'g · ' + medida(a, x.ing[i][1]) : 'g'; refrescarEd(false); },
   edBuscar: e => { const q = plano(e.value).trim(); $('#eds').innerHTML = q ? `<div class="suger lista">${buscarAlimentos(q, 8).map(k => `<button type="button" data-a="edMas" data-id="${k}">${arteAlimento(k)}<b>${esc(alimento(k).n)}</b><small>${N(alimento(k).k)} kcal/100 g</small></button>`).join('') || '<p class="gris" style="padding:12px 0">No está en la tabla. Usa el más parecido.</p>'}</div>` : ''; },
 };
 const C = {
+  facUsar: t => { tope().usar = t.checked; },
   regHora: t => { const { f, id } = tope(); if (/^\d\d:\d\d$/.test(t.value)) editarDia(f, q => { const c = q.comidas.find(z => z.id === id); if (c) c.h = t.value; }); },
   corte: e => { guardarDoc('perfil', { ...perfil(), corte: +e.value }); pintar(); }, sueno: e => editarDia(V.dia, q => { q.sueno = +e.value; }), edGuardar: e => { tope().guardar = e.checked; pintarHoja(); },
 };
 const F = {
   precio: () => { const { id } = tope(), v = Math.round(num($('#pr-v').value)); if (v <= 0) return; editarCostos(c => { c.pre[id] = v; }); Hojas.pop(); pintarHoja(); pintar(); avisar('Precio guardado'); },
   fuera: () => { const f = {}; for (const i of ['des', 'med', 'alm', 'cen']) { const v = lim(Math.round(num($('#fu-' + i).value)), 0, 500000); if (v && v !== FUERA[i][1]) f[i] = v; } editarCostos(c => { c.fuera = f; }); cerrar(); pintar(); avisar('Precios guardados'); },
+  renglon: () => { const x = tope(), r = x.fac.d.r[x.i], u = num($('#rn-u').value), g = num($('#rn-g').value), v = Math.round(num($('#rn-v').value)); if (v <= 0) return; const nuevo = { n: $('#rn-n').value.trim() || r.n, id: x.id || null, c: x.id ? claseDe(x.id) : $('#rn-c')?.value || r.c, u: u || null, g: g || null, v }; if (r.est && g === num(r.g)) nuevo.est = true; x.fac.d.r[x.i] = nuevo; x.fac.abierta = nuevo.c; Hojas.pop(); guardarVieja(x.fac); pintarHoja(); },
   marcas: () => { const x = tope(), q = $('#mqq').value.trim(); if (!q) return; x.q = q; irMarcas(x); },
   ia: async fr => {
     const v = $('#iaClave').value.trim(), k = IA.deQuien(v) || fr.dataset.k, er = $('#iaErr'), b = $('button', fr), t = $('span', b); if (!v || b.disabled) return;
@@ -3700,6 +3871,14 @@ $('#hoja').addEventListener('close', () => { Hojas.length = 0; luzCocina(false);
 $('#hoja').addEventListener('cancel', e => { if (Hojas.length > 1) { e.preventDefault(); volver(); } });
 
 $('#inFoto').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const blob = await reducir(f); const m = tope()?.m || momentoAhora(); abrir(hojaFoto, { blob, vista: URL.createObjectURL(blob), m }); if (IA.PROPIA && !CANVAS && Object.keys(IA.CUALES).filter(IA.tiene).length === 1) analizar(tope()); /* con una IA conectada no hay que tocar nada más; con varias, primero se escoge */ } catch { avisar('No pude abrir esa imagen. Prueba con JPG o PNG.'); } });
+/* Si se corrige una factura ya guardada, el cambio queda de una vez. */
+function guardarVieja(x) { if (!x.vieja) return; guardarDoc('facturas', { l: facturas().map(z => z.id === x.d.id ? x.d : z) }); pintar(); }
+$('#inFactura').addEventListener('change', async e => {
+  const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return;
+  try { const nuevas = []; for (const f of fs.slice(0, 4)) { const blob = await reducir(f, 2200); nuevas.push({ blob, vista: URL.createObjectURL(blob) }); }
+    const x = tope(); if (Hojas.at(-1)?.fn === hojaFactura && !x.d) { x.fotos = [...x.fotos, ...nuevas].slice(0, 4); x.err = ''; pintarHoja(); } else abrir(hojaFactura, { fotos: nuevas }); }
+  catch { avisar('No pude abrir esa imagen. Prueba con JPG o PNG.'); }
+});
 $('#inGarmin').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   try {
@@ -3724,6 +3903,18 @@ const cal = window.claude?.hot; cal?.snapshot?.(() => ({ borrador: V.borrador ||
 
 Memoria.conectar(() => { const a = document.activeElement; if (a && $('#vista').contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && perfil()) { a.addEventListener('blur', pintar, { once: true }); return; } pintar(); });
 (async () => { if (!window.claude?.use) return; try { V.descargas = await claude.use('downloads'); } catch {} try { const s = await claude.use('sample'); if (s) { V.sample = s; V.conFotos = !!(await s.limits().catch(() => null))?.images; } } catch {} })();
+
+/* La app propia se actualiza sola: cuando baja una versión nueva, entra de una vez si no se está usando;
+   si la persona está en algo, avisa y espera. Los datos no se tocan. */
+if (!window.claude?.use && 'serviceWorker' in navigator && location.protocol !== 'file:') {
+  const sw = navigator.serviceWorker; let habia = !!sw.controller, nueva = false;
+  const ocupada = () => $('#hoja').open || !!V.borrador || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') || (typeof Reloj !== 'undefined' && Reloj.l?.length > 0);
+  const entrar = () => { try { sessionStorage.setItem('nutrii2-nueva', '1'); } catch {} location.reload(); };
+  const intentar = () => { if (nueva && !ocupada()) entrar(); };
+  sw.addEventListener('controllerchange', () => { if (!habia) { habia = true; return; } nueva = true; if (performance.now() < 20000 && !ocupada()) entrar(); else avisar('Hay una versión nueva', entrar, 'Actualizar'); });
+  sw.ready.then(r => { const buscar = () => r.update().catch(() => {}); buscar(); document.addEventListener('visibilitychange', () => { if (document.hidden) return; intentar(); buscar(); }); }).catch(() => {});
+  try { if (sessionStorage.getItem('nutrii2-nueva')) { sessionStorage.removeItem('nutrii2-nueva'); setTimeout(() => avisar('Nutrii2 se actualizó'), 600); } } catch {}
+}
 
 }
 </script>

@@ -45,6 +45,7 @@ svg{display:block}.ic{width:20px;height:20px;fill:none;stroke:currentColor;strok
 .tapa nav button{padding:9px 14px;border-radius:var(--r2);border:1.5px solid transparent;font-weight:600;color:var(--gris);font-size:15px}
 .tapa nav [aria-current=page]{color:var(--tinta);border-color:var(--tinta);background:linear-gradient(120deg,#FBD9C6,#F6E6CC);box-shadow:2px 2px 0 var(--suave)}
 .redondo{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--tinta);background:var(--carta);flex:none}
+.donde{height:44px;padding:0 11px;border-radius:22px;display:flex;align-items:center;gap:7px;border:1.5px solid var(--tinta);background:var(--carta);flex:none;font-weight:650;font-size:14px}.donde .band{width:25px;height:auto;margin:0;flex:none}
 .redondo[aria-current=page]{background:var(--ocre)}
 .pie{position:fixed;inset:auto 0 0;z-index:20;background:var(--papel);border-top:1.6px solid var(--tinta);display:grid;grid-template-columns:1fr 1fr 72px 1fr 1fr;padding:0 6px env(safe-area-inset-bottom,0px)}
 .pie button{min-height:62px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:13px;font-weight:560;color:var(--gris)}
@@ -55,7 +56,10 @@ svg{display:block}.ic{width:20px;height:20px;fill:none;stroke:currentColor;strok
 main{max-width:1080px;margin:auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
 .dos{display:grid;gap:16px;align-items:start}
 @media(min-width:900px){body{padding-bottom:40px}.pie{display:none}.tapa nav{display:flex}main{padding-top:28px}.dos{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px}}
-@media(max-width:899px){.tapa .solo-ancho{display:none}.tapa .redondo{margin-left:auto}}
+@media(max-width:899px){.tapa .solo-ancho{display:none}.tapa .donde{margin-left:auto}}
+.marca .mano{white-space:nowrap}
+@media(max-width:430px){.marca.fam .mano span{display:none}}
+@media(max-width:374px){.marca .mano span{display:none}.donde{width:46px;padding:0;flex-direction:column;justify-content:center;gap:2px;font-size:12px;line-height:1;border-radius:14px}.donde .band{width:22px}}
 
 /* Piezas */
 .carta{background:var(--carta);border:1.6px solid var(--tinta);border-radius:var(--r1);box-shadow:3px 4px 0 rgba(46,58,89,.12);padding:18px;position:relative}
@@ -65,7 +69,7 @@ main{max-width:1080px;margin:auto;padding:20px max(16px,env(safe-area-inset-righ
 .bt:active{transform:translate(1px,2px);box-shadow:1px 1px 0 var(--suave)}
 .bt.t{background:var(--tinta);color:var(--papel);border-color:var(--tinta2)}.bt.a{background:linear-gradient(125deg,#A9CBCB,#86B4B5);color:var(--tinta2)}.bt.d{background:linear-gradient(125deg,#F8BC9F,#F4A27E);color:var(--tinta2)}
 .bt.todo{width:100%}.bt.mini{min-height:44px;padding:8px 13px;font-size:15px}.bt:disabled{opacity:.5;cursor:default}
-.lk{font-weight:650;text-decoration:underline;text-decoration-color:var(--durazno);text-decoration-thickness:2px;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.firme{margin-top:12px}.firme p{margin:0 0 7px}.firme .lk{margin-top:2px}.fuente{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1.3px dashed var(--linea)}.fuente small{display:block}.fuente>span:last-child{text-align:right;flex:none}.fuente a{color:inherit;text-decoration-color:var(--durazno);text-underline-offset:3px}.lk.pre{gap:9px;margin-top:4px;text-align:left}.lk{font-weight:650;text-decoration:underline;text-decoration-color:var(--durazno);text-decoration-thickness:2px;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
 .icb{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--gris);flex:none}.icb:hover{background:var(--aguada);color:var(--tinta)}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 4px}.chips::-webkit-scrollbar{display:none}.chips.sueltos{flex-wrap:wrap;margin-inline:0;padding-inline:0}
 .chip{flex:none;min-height:44px;display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:99px;border:1.4px solid var(--linea);background:var(--carta);font-size:15px;font-weight:560}
@@ -81,7 +85,7 @@ input[type=range]{width:100%;accent-color:var(--tinta);height:44px;margin:0}
 hr{border:0;border-top:1.3px dashed var(--linea);margin:16px 0}
 .vacio{text-align:center;display:grid;justify-items:center;gap:10px;padding:26px 14px}.vacio svg:not(.ic){width:120px}
 #aviso{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);z-index:60;background:var(--tinta);color:var(--papel);padding:12px 18px;border-radius:99px;font-weight:560;font-size:15px;display:flex;gap:14px;align-items:center;opacity:0;pointer-events:none;transition:.22s;max-width:calc(100vw - 28px);width:max-content}
-#aviso.ve{opacity:1;transform:translate(-50%,0);pointer-events:auto}#aviso button{color:#FBD0B8;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:4px}
+#aviso.ve{opacity:1;transform:translate(-50%,0);pointer-events:auto}#aviso button{flex:none;color:#FBD0B8;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:4px}
 @media(min-width:900px){#aviso{bottom:28px}}
 
 /* Hoy */
@@ -91,6 +95,7 @@ hr{border:0;border-top:1.3px dashed var(--linea);margin:16px 0}
 .cuentas{display:grid;gap:0}.cuentas div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1.3px dashed var(--linea);font-size:15px}.cuentas div:last-child{border:0}.cuentas b{font:680 19px/1.2 var(--tit)}
 .resumen{display:grid;grid-template-columns:186px minmax(0,1fr);gap:20px;align-items:center}
 @media(max-width:430px){.resumen{grid-template-columns:150px minmax(0,1fr);gap:14px}.aro{width:150px}.aro b{font-size:32px}.aro .mano{font-size:20px}}
+@media(max-width:350px){.resumen{grid-template-columns:128px minmax(0,1fr);gap:10px}.aro{width:128px}.aro b{font-size:27px}.aro .mano{font-size:17px}.cuentas{font-size:14px}}
 .macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}.macros span{display:block;font-size:14px;font-weight:620}.macros small{display:block;margin-bottom:6px;font-size:13.5px}
 .sigue{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;background:linear-gradient(115deg,#FBD9C6,#F9EBD3 60%,#E4EEED)}
 .sigue .arte{width:148px;margin:-6px -8px -6px -10px}.sigue h2{font-size:21px;margin:2px 0 6px}
@@ -205,7 +210,7 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}legend{font:680 21px/
 .fotosf{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px}.fotosf span{flex:none;background:#fff;border:1.4px solid var(--tinta);border-radius:6px;padding:6px 6px 16px;box-shadow:2px 3px 0 var(--suave)}.fotosf img{display:block;height:210px;width:auto;max-width:230px;object-fit:contain}
 .facab{display:flex;justify-content:space-between;align-items:center;gap:14px}.facab .mano{display:block;font-size:20px}.facab small{display:block}.nadaste{text-align:center;background:var(--turq3);border:1.4px solid var(--tinta);border-radius:20px 16px 21px 17px;padding:9px 16px;flex:none}.nadaste .olas{width:30px;margin:auto;display:block}.nadaste b{font:700 19px/1.1 var(--tit);white-space:nowrap}
 .nivf{display:inline-flex;align-items:center;gap:4px;margin-left:8px;white-space:nowrap}.nivf .olas{width:16px;margin:0!important}.nivf .signo{font-size:13px}
-.clase{border-bottom:1.3px dashed var(--linea)}.clase summary{list-style:none;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:5px 12px;align-items:center;padding:12px 0;cursor:pointer}.clase summary::-webkit-details-marker{display:none}.clase summary>svg{width:44px}.clase summary .bolsa{width:42px;height:42px}.clase summary b{display:block;font-weight:640;line-height:1.2}.clase summary small{display:flex;align-items:center;flex-wrap:wrap}.clase summary>span:nth-of-type(2),.clase summary>.nt{text-align:right}.clase summary>.nt small{justify-content:flex-end}.clase .barra{grid-column:2/-1;height:9px}.clase .lista{padding:0 0 8px 14px}.clase .lista small{display:flex;flex-wrap:wrap;align-items:center}
+.clase{border-bottom:1.3px dashed var(--linea)}.clase summary{list-style:none;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:5px 12px;align-items:center;padding:12px 0;cursor:pointer}.clase summary::-webkit-details-marker{display:none}.clase summary>svg{width:44px}.clase summary .bolsa{width:42px;height:42px}.clase summary b{display:block;font-weight:640;line-height:1.2}.clase summary small{display:flex;align-items:center;flex-wrap:wrap}.clase summary>.nt{text-align:right}.clase summary>.nt small{justify-content:flex-end}.clase .barra{grid-column:2/-1;height:9px}.clase .lista{padding:0 0 8px 14px}.clase .lista small{display:flex;flex-wrap:wrap;align-items:center}
 .infc details{margin-top:10px}.cambios{list-style:none;padding:0;margin:6px 0 0}.cambios li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1.2px dashed var(--linea);font-size:14.5px}.cambios small{display:block}.infc input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--tinta)}
 .clase>summary::before{content:none!important}.clase>summary>span>b::after{content:"";display:inline-block;width:7px;height:7px;border:solid var(--gris);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-3px);margin-left:9px}.clase[open]>summary>span>b::after{transform:rotate(225deg) translateY(-1px)}.clase>summary>.nt>b::after{display:none!important}.dicta{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}.dicta li{line-height:1.4}
 .compras{margin-top:12px;gap:10px}.compras .bt{padding-inline:6px;gap:7px;min-width:0;font-size:15px}
@@ -229,6 +234,8 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}legend{font:680 21px/
 .paises button[aria-pressed=true]{border-color:var(--turq2);background:var(--turq3);box-shadow:inset 0 0 0 1px var(--turq2)}
 .cocinas{justify-content:center;gap:10px;margin:0 0 16px}.bands{display:inline-flex;gap:5px}.bands .band{width:25px}
 .hpie:has(.ojo){flex-wrap:wrap}.ojo{flex:1 0 100%;text-align:center}
+.copas svg:not(.ic){width:40px}.copas button{width:50px;height:52px}.carta-copas>div{padding:6px 0}.carta-copas .cuantas{font-size:19px;min-width:24px;text-align:center}.comio.copa .arte svg{width:52px;margin:auto}
+.tipos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-top:6px}.tipos .chip{position:relative;justify-content:center;padding:8px 2px;font-size:14px}.tipos .chip>b.nt{position:absolute;top:-8px;right:2px}@media(max-width:359px){.tipos .chip{font-size:13px}}
 </style>
 </head>
 <body>
@@ -276,6 +283,7 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}legend{font:680 21px/
   <span class="marca" role="img" aria-label="Nutrii2, Nutri y tú, nutridos"><b>Nutri<i>i2</i></b><span class="mano">Nutri y tú, nutridos</span></span>
   <nav aria-label="Secciones"><button data-a="ir" data-r="hoy">Hoy</button><button data-a="ir" data-r="plan">Plan</button><button data-a="ir" data-r="comidas">Comidas</button><button data-a="ir" data-r="avance">Avance</button></nav>
   <button class="bt t mini solo-ancho" data-a="registrar"><svg class="ic" aria-hidden="true"><use href="#i-mas"/></svg>Registrar</button>
+  <button class="donde oculto" data-a="precios"></button>
   <button class="redondo" data-a="ir" data-r="perfil" aria-label="Mi perfil"><svg class="ic" aria-hidden="true"><use href="#i-yo"/></svg></button>
 </div></header>
 <main id="vista" tabindex="-1"><p class="mano">Abriendo el cuaderno…</p></main>
@@ -922,48 +930,14 @@ PLATOS.push(
 );
 
 /* ==========================================================================
-   1d · PRECIOS DE REFERENCIA (pesos colombianos, diciembre de 2026)
-   Por kilo o litro comprado; si el alimento se compra por unidad (compra 'u'),
-   por unidad. Son una base para comparar, no una cotización: la persona puede
-   cambiar cualquiera desde el plato y ese valor manda.
-   De dónde salen: frescos, carnes y granos, del boletín SIPSA del DANE (Cali,
-   28 nov a 4 dic de 2026) con un margen de tienda; huevo, arroz y pechuga, del
-   Índice VISORIA de la Canasta (visoria.com.co, 21 dic de 2026); lácteos, panes
-   y paquetes, de folletos de Ara y tiendas en línea. El resto son estimados.
+   1d · NIVELES Y LUGARES DONDE SE MERCA
+   Los precios de cada país, con su fuente, van en 1h-mercados.js.
    ========================================================================== */
-const PRECIOS = Object.fromEntries(`
-arroz 3600 arrozint 6500 arepa 700 arepaam 800 pan 550 avena 11000 pasta 12000 quinua 18000 papacri 7000 papa 4800 yuca 3500 maduro 4000 verde 4000 maiz 1200 tortilla 450 granola 26000 pandebono 1800 almojabana 2500 crispeta 7000 chontaduro 600
-huevo 600 clara 600 pechuga 20800 muslo 14000 res 46000 molida 46000 cerdo 28000 tilapia 34000 trucha 34000 salmon 77000 atun 5500 sardina 4500 camaron 52000 tofu 30000 soya 14000 proteina 130000
-frijol 10000 frijolneg 8500 lenteja 4500 garbanzo 8500 arveja 10000
-tomate 5800 cebolla 3900 cebollala 3500 lechuga 5500 espinaca 6500 brocoli 9000 coliflor 9000 zanahoria 3300 habichuela 4500 repollo 2200 pepino 3000 pimenton 6000 calabacin 3000 berenjena 6500 champinon 26000 ahuyama 5000 remolacha 2800
-banano 550 papaya 3600 mango 5200 pina 4500 fresa 13000 mora 11000 guayaba 800 manzana 2000 naranja 700 mandarina 800 sandia 3500 lulo 900 maracuya 850 aguacate 2300
-leche 4300 soyaleche 8000 griego 22000 yogur 10000 queso 26000 cuajada 22000 mozzarella 30000 cafe 55000
-aceite 16000 mani 22000 cremamani 45000 almendra 75000 chia 28000 cacao 70000 miel 45000 panela 6900
-empanada 3000 bunuelo 2000 panblanco 900 pizza 9000 hamburguesa 18000 papasfritas 12000 chorizo 2800 helado 3500 chocolate 60000 galletas 350 gaseosa 5600 cerveza 8500 jugo 9000
-pantaj 330 panfrances 550 panhamb 1100 pita 1500 bagel 3500 croissant 2500 tortillatri 950 panqueque 600 wafle 1600 pastabl 7500 fideosarroz 24000 ramen 3200 cuscus 24000 cebada 7000 batata 5500 pure 6000 cornflakes 28000 cerealaz 32000 cerealaros 42000 cerealchoc 46000 muesli 35000 salvado 9000 harinatri 4700 harinamaiz 3000 harinaave 12000 galsoda 110 galarroz 350 galinteg 110 maizlata 17000 noquis 18000
-pavo 38000 alitas 10500 pernil 11500 higado 18000 costilla 26000 bife 52000 cordero 60000 atunaceite 5500 atunfresco 60000 merluza 24000 bacalao 60000 salmonah 346000 calamar 38000 pulpo 90000 surimi 650 tempeh 60000 hambveg 5000
-jamon 40000 jamonpavo 62000 salchicha 1300 mortadela 20000 salami 70000 pepperoni 99000 tocineta 55000 pate 40000
-lecheent 4600 lechedesc 4700 lechepolvo 24000 lechealm 9000 lecheavena 11000 kumis 8500 yogurfru 9500 kefir 13000 cheddar 55000 parmesano 85000 gouda 70000 suizo 70000 feta 95000 azul 120000 cabra 150000 brie 110000 quesocrema 45000 ricotta 30000 cottage 42000 fundido 38000 crema 18000 cremaagria 26000 lechecond 20000
-edamame 40000 frijolblan 9000 frijolrojo 10000 haba 10000 hummus 60000 frijollata 14000
-acelga 5000 ajo 16000 apio 4000 alcachofa 20000 esparrago 38000 kale 25000 rucula 40000 rabano 6000 puerro 5000 bruselas 22000 colmorada 4000 raices 14000 pepinillo 28000 palmitos 45000 tomatelata 14000 verdmix 12000 arverzana 11000 portobello 38000 jalapeno 10000
-pera 2100 uva 14000 kiwi 1900 durazno 1900 ciruela 900 melon 6000 limon 300 toronja 6000 cereza 60000 arandano 56000 frambuesa 60000 granada 16000 coco 8000 higo 700 uchuva 14000 guanabana 9500 feijoa 600 carambolo 700 pasas 26000 datil 1200 ciruelapasa 450 aranseco 50000 duraznolat 18000 compota 2800
-nuez 85000 maranon 90000 pistacho 65000 avellana 95000 nuezbras 110000 macadamia 130000 mixnuez 60000 linaza 14000 girasol 35000 semcalabaza 70000 ajonjoli 26000 tahini 95000 aceituna 55000 mantequilla 42000 margarina 16000 aceitecoco 60000 mantalm 110000 lechecoco 26000 cocorall 45000 azucar 3700
-ketchup 17000 mayonesa 19000 mayolight 24000 mostaza 26000 bbq 26000 salsasoya 22000 teriyaki 45000 napolitana 24000 pesto 90000 salsamex 36000 picante 40000 ranch 45000 cesar 45000 vinagreta 40000 mermelada 23500 avechoco 70000 arequipe 17000 maple 60000
-bocadillo 14000 papaspaq 60000 nachos 45000 platanitos 50000 chitos 60000 pretzel 55000 crispmant 45000 barracer 1600 barraprot 9000 trailmix 60000 chocosc 110000 gomitas 24000 caramelo 25000 masmelo 35000 brownie 3500 ponque 5000 muffin 5500 dona 4000 galchips 500 galcrema 340 gelatina 1500 flan 3500 cheesecake 12000 paleta 2500 yogurhel 35000 pudin 2800 sandhelado 3500 chicharron 70000
-nuggets 500 lasana 14000 pizzapep 9500 pollofrito 9000 hotdog 9000 burrito 14000 macqueso 22000 papashorno 14000 aroscebolla 350 deditospes 1500 falafel 900 sushi 2800 arrozchino 22000 ravioles 24000 sopapollo 14000 sopaverd 14000 cremachamp 16000 sopatomate 14000
-te 60000 capuchino 12000 tehelado 6500 gaslight 5600 energizante 16000 hidratante 7500 aguacoco 14000 jugonar 3000 jugomanz 9000 nectar 7500 chocolatada 11000 vinotinto 50000 vinoblanco 50000 licor 75000 aguardiente 62000 cervlight 8500 malta 6500
-`.trim().split(/\s+/).reduce((l, v, i, a) => (i % 2 ? l : [...l, [v, +a[i + 1]]]), []));
-
-/* Tres niveles, como el agua donde vive Nutri. Todo se compara dentro del mismo nivel.
-   tope: hasta cuánto cuesta en casa una porción de Arroyo y una de Río. */
+/* Tres niveles, como el agua donde vive Nutri. Todo se compara dentro del mismo nivel. */
 const NIVELES = [
   { n: 'Arroyo', s: '', a: 'precio bajo' }, { n: 'Río', s: '$', a: 'precio medio' }, { n: 'Mar', s: '$$', a: 'precio alto' },
 ];
-const TOPES = { des: [4500, 7600], med: [2300, 3900], alm: [6000, 9000], cen: [6000, 9000] };
-/* Lo que cuesta algo parecido por fuera, por nivel. El almuerzo de Río es el promedio nacional
-   del corrientazo (octubre de 2026). Los demás son estimados con cartas de cafés y restaurantes. */
-const FUERA = { des: [8000, 14000, 26000], med: [5000, 9000, 15000], alm: [15000, 18900, 32000], cen: [16000, 24000, 38000] };
-const AFUERA = { des: ['Desayuno de cafetería', 'Desayuno de café', 'Brunch de café especial'], med: ['Algo de tienda', 'Algo de cafetería', 'Algo de café especial'], alm: ['Almuerzo de barrio', 'Corrientazo', 'Plato a la carta'], cen: ['Comida de barrio', 'Cena de restaurante', 'Cena a la carta'] };
+/* Frente al supermercado. El de plaza o descuento depende del país (PAIS[…].plaza); domicilio es un supuesto. */
 const MERCAS = { descuento: ['Plaza o tienda de descuento', .87], super: ['Supermercado', 1], domicilio: ['Domicilio o gourmet', 1.25] };
 
 /* ==========================================================================
@@ -4580,6 +4554,66 @@ function platosDeCocinas(l, pf, no) {
 const gustoCocina = pf => { const c = pf.cocinas || []; return p => c.length && !p.mio && !c.includes(p.pais) ? .3 : 0; };
 
 /* ==========================================================================
+   1h · PRECIOS POR PAÍS   (este archivo lo escribe precios/escribe.js)
+   id:precio,tipo+cuántos,mínimo,máximo · por kilo o litro comprado, o por unidad,
+   en la moneda del país. Tipos:
+     o = promedio oficial (ODEPA en Chile, INDEC en Argentina)
+     t = mediana de los precios vistos en supermercados en línea
+     p = mercados y prensa (solo Ecuador)
+     sin tipo = estimado; en la app sale con ≈
+   Cómo se arma un precio: varias marcas del mismo alimento, todas pasadas a la
+   misma unidad, y la mediana (así una marca muy cara o una promoción no lo mueve).
+   Lo que se vende por kilo y la app cuenta por unidad se pasó con el peso entero
+   de una pieza mediana.
+   Cómo se estima lo que falta: método país-producto (CPD), el que usa el Programa
+   de Comparación Internacional del Banco Mundial. Junta lo que cuesta ese alimento
+   en los otros países con lo caro o barato que es cada país en ese grupo.
+   El error de ese estimado se midió escondiendo cada precio real y calculándolo.
+   ========================================================================== */
+const _tab = t => Object.fromEntries(t.trim().split(' ').map(q => { const [k, v] = q.split(':'), [p, d, lo, hi] = v.split(','); return [k, { p: +p, t: d?.[0] || 'e', n: +(d || '').slice(1) || 0, lo: +lo || 0, hi: +hi || 0 }]; }));
+const PRE_PAIS = {
+  co: _tab(`arroz:6680,t7,3600,10800 arrozint:7360 arepa:1110,t7,663,1560 arepaam:1010 pan:561,t2,434,689 avena:11700,t4,5740,19200 pasta:18000,t3,13900,20400 quinua:47000,t5,31000,63200 papacri:6230,t3,6230,8120 papa:5410,t2,4900,5920 yuca:4170,t3,4160,4420 maduro:6790,t2,2700,10900 verde:4110,t3,3510,5750 maiz:2570,t2,1780,3360 tortilla:891,t4,829,1450 granola:32900 pandebono:2380,t2,2230,2540 almojabana:3160 crispeta:5620 chontaduro:759 huevo:669,t8,491,963 clara:669,t8,491,963 pechuga:22200,t4,18900,24900 muslo:18800,t5,10900,19700 res:54200,t1 molida:53800,t2,49800,57800 cerdo:24000,t3,24000,35500 tilapia:55200,t7,19300,69700 trucha:30700,t3,29900,54400 salmon:132000,t7,71100,151000 atun:10000,t4,2800,15700 sardina:6230,t4,5120,8510 camaron:92400,t6,52200,193000 tofu:59600,t3,55600,59600 soya:15400 proteina:173000 frijol:12300,t4,6580,19000 frijolneg:5380,t1 lenteja:5180,t4,3180,6400 garbanzo:8330,t4,6300,9940 arveja:22800,t2,22200,23400 tomate:4910,t2,4120,5710 cebolla:4520,t3,4080,6900 cebollala:4110 lechuga:6670,t3,4700,10100 espinaca:6770,t3,6550,19800 brocoli:9440,t3,5700,25000 coliflor:7970 zanahoria:2700,t2,2130,3260 habichuela:11400 repollo:4330,t1 pepino:4760,t1 pimenton:6440,t2,6340,6540 calabacin:7640 berenjena:7650,t1 champinon:25800,t3,19300,40800 ahuyama:4890,t3,3560,15400 remolacha:4470 banano:460,t2,448,471 papaya:2680,t2,2170,3190 mango:7860,t2,5840,9880 pina:5310 fresa:15100,t3,14600,17600 mora:16200,t2,15000,17300 guayaba:852 manzana:1710,t4,1340,1970 naranja:899 mandarina:681 sandia:2950 lulo:813 maracuya:801 aguacate:1520,t5,970,2250 leche:5370,t3,3670,6010 soyaleche:19900,t3,17800,24800 griego:34400,t9,20500,43700 yogur:18000,t1 queso:34500,t6,27100,47000 cuajada:31200,t4,30400,32500 mozzarella:32400,t7,25600,67300 cafe:66100 aceite:26200,t7,20400,35400 mani:32300,t1 cremamani:49900 almendra:73800,t3,59200,116000 chia:68700 cacao:103000 miel:45400,t4,25400,62100 panela:10100 empanada:3370 bunuelo:2250 panblanco:1140 pizza:10100 hamburguesa:20200 papasfritas:13500 chorizo:2210,t3,1960,2990 helado:3940 chocolate:67500 galletas:394 gaseosa:5230 cerveza:10400 jugo:10100 pantaj:346,t2,308,385 panfrances:840,t3,831,1070 panhamb:1250 pita:1590,t2,1310,1870 bagel:4420 croissant:3160 tortillatri:1080,t4,651,1580 panqueque:759 wafle:2380 pastabl:13800,t6,7980,18600 fideosarroz:46600 ramen:4050 cuscus:30300 cebada:8850 batata:6020 pure:7590 cornflakes:28700 cerealaz:53900 cerealaros:53100 cerealchoc:38100 muesli:44200 salvado:11400 harinatri:4280 harinamaiz:3120,t2,2890,3350 harinaave:15200 galsoda:106 galarroz:442 galinteg:139 maizlata:21500 noquis:18300 pavo:32200 alitas:11500 pernil:13800,t2,13300,14300 higado:12900 costilla:37800 bife:75000,t4,71000,78800 cordero:51000 atunaceite:10000,t4,2800,15700 atunfresco:55100 merluza:34000,t2,14000,54000 bacalao:65800 salmonah:288000,t4,170000,294000 calamar:40000 pulpo:76600 surimi:652,t1 tempeh:65800 hambveg:5490 jamon:48900,t3,27000,62400 jamonpavo:112000,t5,78800,222000 salchicha:1190 mortadela:23000 salami:70200 pepperoni:114000 tocineta:84500,t3,46000,102000 pate:46000 lecheent:5780,t1 lechedesc:5370,t3,3670,6010 lechepolvo:39200 lechealm:10700 yogurfru:11700 kefir:20400 cheddar:74500,t3,69200,103000 parmesano:134000,t4,69500,143000 gouda:79000 suizo:142000,t4,74500,189000 feta:89500,t4,66900,110000 azul:160000 cabra:174000 brie:144000 quesocrema:63500 ricotta:34700,t2,29700,39800 cottage:54700,t3,45800,58500 fundido:50600 crema:35000 cremaagria:34600 lechecond:23700 kumis:11300 lecheavena:14600 edamame:64100,t1 frijolblan:13700 frijolrojo:15000,t3,10500,19000 haba:13400 hummus:80200 frijollata:27500,t2,26200,28800 acelga:5870 ajo:18800 apio:8880 alcachofa:23500 esparrago:64800,t2,51600,78000 kale:52600,t4,43700,59000 rucula:48400,t4,30000,69900 rabano:4800 puerro:5870 bruselas:25800 colmorada:4910,t1 raices:18500 pepinillo:32900 palmitos:23100 tomatelata:33100,t3,22500,34200 verdmix:11900 portobello:41200,t1 jalapeno:13500 arverzana:11200,t1 pera:1430,t4,1380,1790 uva:18100,t3,5740,23700 kiwi:1280 durazno:1530 ciruela:703 melon:4000 limon:363 toronja:3710 cereza:36100 arandano:47100 frambuesa:81500 granada:14400 coco:7220 higo:632 uchuva:12600 guanabana:8580 feijoa:542 carambolo:632 pasas:33900,t3,20000,38000 datil:1080 ciruelapasa:406 aranseco:90500,t1 duraznolat:16300 compota:2300 nuez:133000,t1 maranon:163000 pistacho:95300 avellana:139000 nuezbras:161000 macadamia:191000 mixnuez:87900 linaza:20500 girasol:51300 semcalabaza:103000 ajonjoli:38100 tahini:139000 aceituna:66000,t4,59300,94400 mantequilla:71200,t5,55500,90000 margarina:24200,t1 aceitecoco:114000 mantalm:161000 lechecoco:46200,t6,25000,58800 cocorall:65900 azucar:5200 ketchup:24900 mayonesa:32900 mayolight:36300 mostaza:38100 bbq:38100 salsasoya:31000,t3,10600,36800 teriyaki:66000 napolitana:35100,t4,33800,46100 pesto:132000 salsamex:64700,t2,61600,67700 picante:58600 ranch:66000 cesar:66000 vinagreta:58600 mermelada:45300 avechoco:93500 arequipe:30400 maple:87900 papaspaq:67500 nachos:50600 platanitos:56200 chitos:67500 pretzel:61900 crispmant:50600 barracer:1800 trailmix:67500 chocosc:118000 gomitas:27000 caramelo:28100 masmelo:39400 brownie:3940 ponque:5620 muffin:6190 dona:4500 galchips:562 galcrema:382 gelatina:1690 flan:3940 cheesecake:13500 paleta:2810 yogurhel:39400 pudin:3150 chicharron:78700 bocadillo:15700 barraprot:10100 sandhelado:3940 nuggets:613 lasana:15700 pizzapep:10700 pollofrito:10100 hotdog:10100 burrito:15700 macqueso:24700 papashorno:15700 aroscebolla:394 deditospes:1260 falafel:1010 sopapollo:15700 sopaverd:15700 sushi:3150 arrozchino:24700 ravioles:27000 cremachamp:18000 sopatomate:15700 te:73100 tehelado:7310 gaslight:5230 energizante:18000 hidratante:8440 aguacoco:15700 jugonar:3370 jugomanz:10100 nectar:8440 chocolatada:8640 vinotinto:40700 vinoblanco:40700 licor:84400 cervlight:10400 malta:7310 capuchino:13500 aguardiente:69700`),
+  pe: _tab(`arroz:4.59,t4,4.34,4.9 arrozint:5.3,t3,4.9,8.67 arepa:1 arepaam:0.985 pan:0.633,t3,0.54,0.781 avena:20.5,t2,11.4,29.5 pasta:16.6 quinua:37.8,t3,16,39.6 papacri:10.9,t4,6.49,13 papa:7.79,t3,3.69,7.99 yuca:5.25,t2,4.99,5.5 maduro:5.99 verde:5.49,t1 maiz:4.3,t1 tortilla:0.974,t2,0.908,1.04 granola:32 pandebono:2.29 almojabana:3.08 crispeta:5.59 chontaduro:0.739 huevo:0.593,t3,0.53,0.663 clara:0.593,t3,0.53,0.663 pechuga:17.5,t3,16.9,24.9 muslo:16.7,t2,14.5,18.9 res:44.9,t3,36.9,47.9 molida:24.9,t1 cerdo:21.9,t3,19.9,38.9 tilapia:23.3,t3,23.2,67 trucha:33.9,t3,21.5,41.3 salmon:64.5,t3,36.5,105 atun:6.63,t3,6.29,7.43 sardina:4.76 camaron:63.7,t3,53.8,70 tofu:50.7,t2,50.5,50.8 soya:12.7 proteina:165 frijol:16,t2,15,17 frijolneg:12.4,t2,11.8,13 lenteja:10.3,t2,9,11.6 garbanzo:12.4,t2,11.8,13 arveja:37.8,t1 tomate:6.14,t2,5.99,6.29 cebolla:5.64,t2,4.49,6.79 cebollala:5.44 lechuga:14.1,t2,11.2,17 espinaca:35.3,t3,18,49.3 brocoli:11.3,t3,11.1,23.8 coliflor:10.6 zanahoria:8.74,t2,7.49,9.99 habichuela:15.2,t2,14,16.5 repollo:6.65,t1 pepino:6.3,t1 pimenton:11.5,t1 calabacin:11.6,t1 berenjena:13.3,t1 champinon:35,t2,33.5,36.5 ahuyama:6.29,t2,6.29,6.29 remolacha:6.89,t1 banano:0.67,t3,0.638,1.04 papaya:6.99,t2,5.99,7.99 mango:9.99,t3,8.49,11 pina:7.49,t2,4.99,9.99 fresa:16.5,t1 mora:15.9 guayaba:0.987 manzana:1.57,t3,0.978,2.01 naranja:1.32,t2,0.838,1.8 mandarina:0.796,t2,0.749,0.843 sandia:3.19,t1 lulo:0.942 maracuya:0.949,t1 aguacate:2.58,t3,2.26,3.23 leche:6.98,t3,6.87,9 soyaleche:8.67,t3,6.9,15.5 griego:26.9,t3,23.9,34.5 yogur:15.3 queso:36,t3,33.5,36.5 cuajada:29.2 mozzarella:63.9,t3,55.6,78.5 cafe:83.3,t3,70,218 aceite:8.44,t2,6.67,10.2 mani:40.2,t2,38.5,42 cremamani:56,t2,51,61 almendra:94,t2,89,99 chia:86,t1 cacao:83.5 miel:76.9,t2,69.5,84.3 panela:8.23 empanada:3.39 bunuelo:2.26 panblanco:1.11 pizza:10.2 hamburguesa:20.4 papasfritas:13.6 chorizo:2.26,t3,2.24,2.52 helado:3.91 chocolate:67.1 galletas:0.391 gaseosa:4.78,t2,4.3,5.27 cerveza:12.6,t1 jugo:11.8 pantaj:0.365 panfrances:0.812,t2,0.624,1 panhamb:1.23,t3,0.869,1.48 pita:0.77,t3,0.62,1.98 bagel:4.31 croissant:3.08 tortillatri:0.708,t1 panqueque:0.739 wafle:2.31 pastabl:8,t3,5.9,27.9 fideosarroz:40,t3,25.8,43.6 ramen:3.94 cuscus:29.6 cebada:8.62 batata:3.79,t3,3.59,3.99 pure:7.39 cornflakes:36.1,t1 cerealaz:52.5 cerealaros:51.7 cerealchoc:37.1 muesli:43.1 salvado:11.1 harinatri:4.17 harinamaiz:3.24 harinaave:14.8 galsoda:0.0905,t1 galarroz:0.431 galinteg:0.135 maizlata:28.1,t2,24.3,31.9 noquis:17.9 pavo:23.5,t1 alitas:9.52 pernil:14.5,t3,13.9,16.5 higado:10.7 costilla:31.2 bife:98.9,t3,87.2,108 cordero:42.1 atunaceite:6.63,t3,6.29,7.43 atunfresco:45.5 merluza:35.8,t1 bacalao:54.4 salmonah:174,t3,164,235 calamar:38.8,t2,35.8,41.9 pulpo:55.7,t2,38.5,72.9 surimi:0.555 tempeh:54.4 hambveg:4.53 jamon:73.5,t2,67.5,79.5 jamonpavo:57.5,t3,47.9,60 salchicha:1.17,t2,1.12,1.21 mortadela:21 salami:64.2 pepperoni:104 tocineta:66.2,t3,52.5,84.5 pate:42.1 lecheent:6.98,t3,6.87,9 lechedesc:6.98,t3,6.87,9 lechepolvo:37.5 lechealm:10.2 yogurfru:7.9,t1 kefir:19.5 cheddar:57.9,t3,44.1,65.6 parmesano:116,t3,115,140 gouda:56.7,t2,49.9,63.5 suizo:54.9,t3,54.9,71 feta:120,t1 azul:153 cabra:167 brie:138 quesocrema:60.7 ricotta:43.6,t1 cottage:57.3,t3,52.4,71.6 fundido:48.4 crema:33.5 cremaagria:33.1 lechecond:22.6 kumis:10.8 lecheavena:14 edamame:77.6 frijolblan:17.7 frijolrojo:18.5 haba:17.2 hummus:103 frijollata:20.5,t1 acelga:7.78 ajo:24.9 apio:21.8,t2,9.57,34 alcachofa:31.1 esparrago:35.9,t1 kale:77,t1 rucula:56.7,t3,30,69.2 rabano:6.36 puerro:7.78 bruselas:34.2 colmorada:6.62 raices:24.5 pepinillo:43.5 palmitos:24.9,t1 tomatelata:27.2,t3,16.8,34.8 verdmix:15.8 portobello:52.5 jalapeno:17.8 arverzana:15.6 pera:1.66,t1 uva:15.2,t2,15,15.5 kiwi:1.49 durazno:1.78 ciruela:0.815 melon:3.99,t1 limon:0.338,t2,0.323,0.353 toronja:4.3 cereza:60,t1 arandano:31,t1 frambuesa:116,t1 granada:16.8 coco:8.38 higo:0.733 uchuva:14.7 guanabana:9.95 feijoa:0.628 carambolo:0.733 pasas:31.5 datil:1.26 ciruelapasa:0.471 aranseco:83.2 duraznolat:18.8 compota:2.67 nuez:109,t2,102,117 maranon:157 pistacho:92.1 avellana:135 nuezbras:156 macadamia:184 mixnuez:85 linaza:19.8 girasol:49.6 semcalabaza:99.2 ajonjoli:36.8 tahini:135 aceituna:63,t3,57.3,69.1 mantequilla:67.7,t2,61.4,73.9 margarina:22.6 aceitecoco:110 mantalm:156 lechecoco:24.8,t1 cocorall:63.8 azucar:4.6,t2,4.2,5 ketchup:20.3 mayonesa:26.1,t1 mayolight:30,t1 mostaza:31 bbq:31 salsasoya:9.65,t2,8.9,10.4 teriyaki:53.7 napolitana:11,t1 pesto:107 salsamex:49.2 picante:47.7 ranch:53.7 cesar:53.7 vinagreta:47.7 mermelada:40.7,t2,25.8,55.6 avechoco:76.1 arequipe:24.8 maple:71.6 papaspaq:67.1 nachos:50.3 platanitos:55.9 chitos:67.1 pretzel:61.5 crispmant:50.3 barracer:1.79 trailmix:67.1 chocosc:115,t2,63.8,167 gomitas:26.8 caramelo:28 masmelo:39.1 brownie:3.91 ponque:5.59 muffin:6.15 dona:4.47 galchips:0.559 galcrema:0.38 gelatina:1.68 flan:3.91 cheesecake:13.4 paleta:2.8 yogurhel:39.1 pudin:3.13 chicharron:78.3 bocadillo:15.7 barraprot:10.1 sandhelado:3.91 nuggets:0.617 lasana:15.8 pizzapep:10.7 pollofrito:10.2 hotdog:10.2 burrito:15.8 macqueso:24.9 papashorno:15.8 aroscebolla:0.396 deditospes:1.26 falafel:1.02 sopapollo:15.8 sopaverd:15.8 sushi:3.17 arrozchino:24.9 ravioles:27.1 cremachamp:18.1 sopatomate:15.8 te:85.2 tehelado:8.52 gaslight:4.78,t2,4.3,5.27 energizante:21 hidratante:9.83 aguacoco:18.4 jugonar:3.93 jugomanz:11.8 nectar:9.83 chocolatada:10.1 vinotinto:75.5,t2,31.1,120 vinoblanco:75.5,t2,31.1,120 licor:98.3 cervlight:12.6,t1 malta:8.52 capuchino:15.7 aguardiente:81.3`),
+  ec: _tab(`arroz:1.44,t3,1.01,1.44 arrozint:1.73 arepa:0.242 arepaam:0.237 pan:0.116,t3,0.0624,0.143 avena:3.43 pasta:3.99 quinua:4.78,t3,4.76,4.91 papacri:1.98 papa:1.26,t1 yuca:1.1 maduro:1.44 verde:0.615,t2,0.55,0.68 maiz:0.809 tortilla:0.24 granola:7.71 pandebono:0.551 almojabana:0.742 crispeta:1.01,t1 chontaduro:0.178 huevo:0.237,t6,0.143,0.307 clara:0.237,t6,0.143,0.307 pechuga:5.25,p1 muslo:6.96,t2,5.89,8.02 res:8.82,p3,7.25,9.37 molida:5.51,p1 cerdo:10.2,t3,8.6,10.5 tilapia:12.5,t2,11.3,13.6 trucha:8.45 salmon:27.4,t1 atun:1.73,t1 sardina:1.36 camaron:13.1,t3,10.2,13.5 tofu:13.2 soya:3.62 proteina:36 frijol:3.98,t1 frijolneg:2.65,t2,2.1,3.2 lenteja:1.56,t1 garbanzo:2.29 arveja:4.6 tomate:1.1,t5,0.9,2.48 cebolla:1.54,t3,1.32,4.19 cebollala:1.35 lechuga:2.62 espinaca:3.94 brocoli:6.96,t1 coliflor:2.61 zanahoria:1.24 habichuela:3.75 repollo:0.367,t1 pepino:1.6 pimenton:5.4,t1 calabacin:6.06,t1 berenjena:2.38,t2,0.516,4.24 champinon:9.31,t2,9.12,9.5 ahuyama:2.08 remolacha:1.47 banano:0.173,t2,0.173,0.173 papaya:0.612,t1 mango:2.04 pina:1.22 fresa:3.63 mora:3.17 guayaba:0.213,t1 manzana:0.344 naranja:0.207 mandarina:0.103,t1 sandia:0.68 lulo:0.187 maracuya:0.185 aguacate:0.235,t1 leche:1.18,t1 soyaleche:2.67 griego:6 yogur:3.32 queso:5.7,p1 cuajada:6.35 mozzarella:11.7 cafe:13.9,p1 aceite:2.34,t2,1.89,2.79 mani:5.95,t2,5.25,6.64 cremamani:9.02 almendra:14.9 chia:11.1 cacao:18.6 miel:11.5 panela:1.83 empanada:0.78 bunuelo:0.52 panblanco:0.267 pizza:2.34 hamburguesa:4.68 papasfritas:3.12 chorizo:0.622,t4,0.572,0.642 helado:0.836 chocolate:14.3 galletas:0.0836 gaseosa:1.2 cerveza:2.38 jugo:2.32 pantaj:0.0901,t4,0.0648,0.121 panfrances:0.143 panhamb:0.146,t1 pita:0.292 bagel:1.04 croissant:0.742 tortillatri:0.226 panqueque:0.178 wafle:0.605,t1 pastabl:3.04,t3,3,4 fideosarroz:10.9 ramen:0.949 cuscus:7.12 cebada:2.08 batata:1.41 pure:1.78 cornflakes:6.74 cerealaz:14.6,t1 cerealaros:12.5 cerealchoc:8.95 muesli:10.4 salvado:2.67 harinatri:1 harinamaiz:0.782 harinaave:3.56 galsoda:0.0249 galarroz:0.104 galinteg:0.0326 maizlata:5.43,t2,4.92,5.95 noquis:4.3 pavo:7.6 alitas:2.72 pernil:3.43 higado:2.47,t1 costilla:11.1,t3,10.9,14.8 bife:20,t2,17.1,22.8 cordero:12 atunaceite:1.73,t1 atunfresco:11.9,t1 merluza:5.51,p1 bacalao:15.5 salmonah:70.4 calamar:6.67,t1 pulpo:18 surimi:0.158 tempeh:15.5 hambveg:1.29 jamon:11.4,t1 jamonpavo:20.6 salchicha:0.211,t3,0.145,0.414 mortadela:4.99 salami:15.2 pepperoni:24.7 tocineta:16.1 pate:9.98 lecheent:1.18,t1 lechedesc:1.18,t1 lechepolvo:7.77,t1 lechealm:2.1,t1 yogurfru:2.78,t1 kefir:4.61,t1 cheddar:16.7,t1 parmesano:24.9 gouda:16.7,t1 suizo:15.8,t1 feta:22.9 azul:33.2 cabra:36.2 brie:30 quesocrema:13.2 ricotta:10.6,t1 cottage:14.5 fundido:10.5 crema:7.29 cremaagria:7.19 lechecond:4.92 kumis:2.35 lecheavena:3.04 edamame:14 frijolblan:3.02,t1 frijolrojo:3.35 haba:3.11 hummus:18.7 frijollata:4.28,t2,3.8,4.75 acelga:1.93 ajo:6.16 apio:2.99,t2,2.03,3.96 alcachofa:7.7 esparrago:13.9 kale:16 rucula:14.5 rabano:1.3,t2,1.3,1.3 puerro:1.93 bruselas:8.47 colmorada:1.64 raices:6.44,t1 pepinillo:10.8 palmitos:7.58 tomatelata:6.63 verdmix:3.91 portobello:11.8,t1 jalapeno:4.73,t1 arverzana:3.86 pera:0.318 uva:4.42 kiwi:0.296 durazno:0.337,t1 ciruela:0.162 melon:0.923 limon:0.185,t1 toronja:0.707,t1 cereza:8.33 arandano:13.3,t3,13.2,15.8 frambuesa:18.8 granada:3.33 coco:1.67 higo:0.146 uchuva:2.92 guanabana:1.98 feijoa:0.125 carambolo:0.146 pasas:6.27 datil:0.25 ciruelapasa:0.0937 aranseco:16.6 duraznolat:3.75 compota:0.531 nuez:20.8 maranon:26.2 pistacho:15.4 avellana:22.4 nuezbras:26 macadamia:30.7 mixnuez:14.2 linaza:3.31 girasol:8.27 semcalabaza:16.5 ajonjoli:6.14 tahini:22.4 aceituna:7.5,t1 mantequilla:10.4 margarina:3.62,t3,3.42,6.25 aceitecoco:20.9,t1 mantalm:26 lechecoco:5.68 cocorall:10.6 azucar:0.839 ketchup:4.51 mayonesa:5.95 mayolight:6.56 mostaza:6.89 bbq:6.89 salsasoya:4.6 teriyaki:11.9 napolitana:4.02 pesto:23.9 salsamex:10.9 picante:10.6 ranch:11.9 cesar:11.9 vinagreta:10.6 mermelada:8.52,t1 avechoco:16.9 arequipe:5.5 maple:15.9 papaspaq:14.3 nachos:10.8 platanitos:11.9 chitos:14.3 pretzel:13.1 crispmant:10.8 barracer:0.382 trailmix:14.3 chocosc:25.2 gomitas:5.74 caramelo:5.97 masmelo:8.36 brownie:0.836 ponque:1.19 muffin:1.31 dona:0.956 galchips:0.119 galcrema:0.0813 gelatina:0.358 flan:0.836 cheesecake:2.87 paleta:0.597 yogurhel:8.36 pudin:0.669 chicharron:16.7 bocadillo:3.35 barraprot:2.15 sandhelado:0.836 nuggets:0.142,t1 lasana:3.48 pizzapep:2.36 pollofrito:2.24 hotdog:2.24 burrito:3.48 macqueso:5.48 papashorno:3.48 aroscebolla:0.0871 deditospes:0.244,t1 falafel:0.224 sopapollo:3.48 sopaverd:3.48 sushi:0.697 arrozchino:5.48 ravioles:5.97 cremachamp:3.98 sopatomate:3.48 te:16.7 tehelado:1.67 gaslight:1.2 energizante:4.12 hidratante:1.93 aguacoco:3.61 jugonar:0.773 jugomanz:2.32 nectar:1.93 chocolatada:2.12,t2,1.94,2.3 vinotinto:9.31 vinoblanco:9.31 licor:19.3 cervlight:2.38 malta:1.67 capuchino:3.09 aguardiente:16`),
+  cl: _tab(`arroz:1850,o4,1390,2550 arrozint:1890,t1 arepa:239 arepaam:235 pan:107,t3,101,123 avena:3390 pasta:3950 quinua:8940 papacri:1960 papa:1820,o1,2000,2000 yuca:1090 maduro:1430 verde:946 maiz:1160,o0 tortilla:374,t1 granola:7630 pandebono:545 almojabana:734 crispeta:1470 chontaduro:176 huevo:306,o9,241,350 clara:306,o5,241,350 pechuga:7110,o2,6690,6990 muslo:4990,t1 res:12900,o1,16800,16800 molida:13300,t2,12000,14600 cerdo:7500,o2,6990,9740 tilapia:11600 trucha:9780 salmon:23000,t1 atun:1590,t2,1470,1700 sardina:1570 camaron:21200,t1 tofu:15200 soya:4190 proteina:36100 frijol:4350 frijolneg:2780 lenteja:3660,o0 garbanzo:3510,o0 arveja:3720,t1 tomate:2050,o1,2090,2090 cebolla:1910,o2,2290,2860 cebollala:1580 lechuga:3410,o2,3120,4220 espinaca:3270,o0 brocoli:3130,o1,3300,3300 coliflor:2730,o0 zanahoria:1500,o1,1590,1590 habichuela:3980,o0 repollo:1460,o0 pepino:2870,o1,2930,2930 pimenton:6580,o2,5450,9450 calabacin:2990,o1,3070,3070 berenjena:3010 champinon:8250,t1 ahuyama:3400,o1,3560,3560 remolacha:1720 banano:238,t1 papaya:1180 mango:3000 pina:1800 fresa:8060,o1,9300,9300 mora:4660 guayaba:289 manzana:445,o1,471,471 naranja:553,o0 mandarina:340,o0 sandia:1020,o0 lulo:276 maracuya:272 aguacate:1160,o2,758,1230 leche:1080,o4,990,1180 soyaleche:2680 griego:3730,t3,3640,4000 yogur:3250,t2,3160,3330 queso:7080,t2,6620,7530 cuajada:6380 mozzarella:18600,t2,15800,21500 cafe:17000 aceite:2880,t3,2210,3490 mani:7320 cremamani:7610,t1 almendra:18700 chia:13900 cacao:17400 miel:10100,o0 panela:1720 empanada:881 bunuelo:587 panblanco:264 pizza:2640 hamburguesa:5290 papasfritas:3520 chorizo:634 helado:1030 chocolate:17600 galletas:103 gaseosa:1340 cerveza:2670 jugo:2600 pantaj:87,t2,77.4,96.7 panfrances:85.6,o2,87.6,91.6 panhamb:289,t3,229,329 pita:289 bagel:1030 croissant:734 tortillatri:179,t5,149,349 panqueque:176 wafle:552 pastabl:2590,o1,3380,3380 fideosarroz:10800 ramen:940 cuscus:7050 cebada:2060 batata:1400 pure:1760 cornflakes:6670 cerealaz:12500 cerealaros:12300 cerealchoc:7170,t1 muesli:10300 salvado:2640 harinatri:1300,o0 harinamaiz:773 harinaave:3520 galsoda:24.7 galarroz:103 galinteg:32.3 maizlata:3680,t2,3380,3980 noquis:3820,t1 pavo:8790 alitas:3140 pernil:4540,t2,4090,4990 higado:3530 costilla:9590,o2,9990,14000 bife:16900,o2,18500,19500 cordero:13900 atunaceite:1590,t2,1470,1700 atunfresco:15000 merluza:12000,t5,7980,16000 bacalao:18000 salmonah:81500 calamar:10900 pulpo:20900 surimi:183 tempeh:18000 hambveg:1500 jamon:10900,t10,7160,16000 jamonpavo:20900,t1 salchicha:275 mortadela:5340 salami:16300 pepperoni:26400 tocineta:17300 pate:10700 lecheent:1080,o5,990,1180 lechedesc:1080,o3,990,1180 lechepolvo:9210,o0 lechealm:2230 yogurfru:2880,t2,2500,3260 kefir:4260 cheddar:15100 parmesano:25000,t3,24500,32300 gouda:12000,o4,10600,14300 suizo:22200,t2,17600,26800 feta:23000 azul:33300 cabra:34000,t1 brie:29900,t1 quesocrema:13700,t2,11900,15400 ricotta:7830 cottage:14500 fundido:10600 crema:8850,t1 cremaagria:7220 lechecond:4660,t1 kumis:2360 lecheavena:3060 edamame:19100 frijolblan:4060,o0 frijolrojo:4570 haba:4240 hummus:25400 frijollata:6290 acelga:2260 ajo:7230 apio:3420 alcachofa:9030 esparrago:16300 kale:18700 rucula:17000 rabano:1850 puerro:2260 bruselas:9940 colmorada:1920 raices:7120 pepinillo:12600 palmitos:7230,t1 tomatelata:7770 verdmix:4220,t1 portobello:15200 jalapeno:5180 arverzana:4530 pera:393,o0 uva:6980,t1 kiwi:377,o0 durazno:517,o1,559,559 ciruela:222,o1,262,262 melon:1360 limon:114,o1,99,99 toronja:1260 cereza:6990,t1 arandano:19200,o0 frambuesa:27700 granada:4900 coco:2450 higo:215 uchuva:4290 guanabana:2910 feijoa:184 carambolo:215 pasas:9230 datil:368 ciruelapasa:138 aranseco:24400 duraznolat:5520 compota:746,t1 nuez:26200 maranon:36600,t1 pistacho:19300 avellana:28200 nuezbras:32600 macadamia:38500 mixnuez:17800 linaza:4150 girasol:10400 semcalabaza:20800 ajonjoli:7710 tahini:28200 aceituna:11400 mantequilla:10500,t2,10000,11000 margarina:4720,o0 aceitecoco:23100 mantalm:32600 lechecoco:7180,t1 cocorall:13300 azucar:1250,t1 ketchup:4230 mayonesa:8860,t1 mayolight:6160 mostaza:6470 bbq:6470 salsasoya:4320 teriyaki:11200 napolitana:3240,t1 pesto:22400 salsamex:10300 picante:9950 ranch:11200 cesar:11200 vinagreta:9950 mermelada:7690 avechoco:15100,t1 arequipe:5170 maple:14900 papaspaq:17600 nachos:13200 platanitos:14700 chitos:17600 pretzel:16100 crispmant:13200 barracer:470 trailmix:17600 chocosc:30900 gomitas:7050 caramelo:7340 masmelo:10300 brownie:1030 ponque:1470 muffin:1610 dona:1170 galchips:147 galcrema:99.8 gelatina:440 flan:1030 cheesecake:3520 paleta:734 yogurhel:10300 pudin:822 chicharron:20600 bocadillo:4110 barraprot:2640 sandhelado:1030 nuggets:159 lasana:4080 pizzapep:2770 pollofrito:2620 hotdog:2620 burrito:4080 macqueso:6400 papashorno:4080 aroscebolla:102 deditospes:320,t2,258,382 falafel:262 sopapollo:4080 sopaverd:4080 sushi:815 arrozchino:6400 ravioles:6990 cremachamp:4660 sopatomate:4080 te:23400,t1 tehelado:1880 gaslight:1340 energizante:4630 hidratante:2170 aguacoco:4050 jugonar:868 jugomanz:2600 nectar:2170 chocolatada:1740,t2,1620,1850 vinotinto:10500 vinoblanco:10500 licor:21700 cervlight:2670 malta:1880 capuchino:3470 aguardiente:17900`),
+  ar: _tab(`arroz:2090,o2,1460,2200 arrozint:3500,t2,2900,4100 arepa:423 arepaam:416 pan:305,o1,418,418 avena:5340,t2,4930,5750 pasta:7000 quinua:31600,t1 papacri:3470 papa:2280,o2,1900,2200 yuca:1920 maduro:2530 verde:1680 maiz:1540,t2,1400,1690 tortilla:421 granola:13500 pandebono:965 almojabana:1300 crispeta:2420 chontaduro:312 huevo:346,o5,220,283 clara:346,o0 pechuga:9990,t5,9000,18400 muslo:5290,t3,4890,8550 res:21700,o4,17000,21000 molida:10600,o3,11000,16900 cerdo:8200,t5,7800,19500 tilapia:18000 trucha:15200 salmon:45000,t1 atun:2470,t4,1400,5800 sardina:2440 camaron:40000,t3,34000,40000 tofu:26300,t3,25300,27300 soya:6510 proteina:78700 frijol:8270 frijolneg:5290 lenteja:4430 garbanzo:5940 arveja:14300,t1 tomate:4150,o5,4390,6900 cebolla:2350,o2,1490,1600 cebollala:2110 lechuga:3670,o5,3000,5700 espinaca:8720,t2,7940,9500 brocoli:14600,t4,13700,15000 coliflor:4000,t1 zanahoria:1490,t1 habichuela:9490,t1 repollo:2200,t1 pepino:2000,t1 pimenton:8000,t3,7990,10000 calabacin:2050,t2,1800,2300 berenjena:3500,t1 champinon:39500,t1 ahuyama:4230,o1,2000,2000 remolacha:2300,t1 banano:469,o1,320,320 papaya:1730 mango:6980,t1 pina:2500,t1 fresa:7000,t1 mora:6880 guayaba:426 manzana:738,o2,577,1050 naranja:234,o1,240,240 mandarina:341 sandia:1500,t1 lulo:407 maracuya:401 aguacate:999,t1 leche:2160,o5,2050,3400 soyaleche:5840 griego:18200,t4,7670,18900 yogur:7270 queso:14900,o2,9900,13100 cuajada:13900 mozzarella:28300,t3,18600,36700 cafe:29600,o2,26400,31700 aceite:4730,o2,3730,4980 mani:12700,t2,10900,14500 cremamani:10800,t2,10100,11500 almendra:35000,t1 chia:23800 cacao:31700 miel:19600,t2,18600,20600 panela:3130 empanada:1450 bunuelo:969 panblanco:468 pizza:4360 hamburguesa:8730 papasfritas:5820 chorizo:1370,t2,1330,1420 helado:1700 chocolate:29100 galletas:170 gaseosa:2610,o0 cerveza:4470,o2,4010,5350 jugo:4350 pantaj:154 panfrances:205,o1,366,366 panhamb:972,t1 pita:513 bagel:1820 croissant:1300 tortillatri:525,t1 panqueque:312 wafle:978 pastabl:3660,o2,3700,4400 fideosarroz:27000,t1 ramen:1660 cuscus:12500 cebada:3640 batata:3570,o1,3100,3100 pure:3120 cornflakes:8250,t2,6650,9840 cerealaz:22200 cerealaros:21800 cerealchoc:15700 muesli:18200 salvado:4680 harinatri:1150,o1,1100,1100 harinamaiz:1370 harinaave:6240 galsoda:43.7 galarroz:182 galinteg:57.2 maizlata:8250,t4,4630,9830 noquis:7550 pavo:13600,t1 alitas:4880 pernil:5090,t2,4890,5290 higado:5490 costilla:16000 bife:27200,t2,24500,29900 cordero:19000,t1 atunaceite:5300,t2,4800,5800 atunfresco:23300 merluza:15100,o3,15000,18000 bacalao:27900 salmonah:165000,t2,84000,246000 calamar:19900,t1 pulpo:32500 surimi:285 tempeh:27900 hambveg:2330 jamon:21900,o2,17300,23500 jamonpavo:61300,t1 salchicha:502,o2,406,425 mortadela:9630 salami:27500,o0 pepperoni:47700 tocineta:30700,t2,29000,32300 pate:19300 lecheent:2160,o5,2050,3400 lechedesc:2160,o5,2050,3400 lechepolvo:18500,o0 lechealm:4870 yogurfru:5310 kefir:9290 cheddar:34300,t4,27900,42600 parmesano:49800,t3,44000,50000 gouda:60100,t2,35600,84700 suizo:52700,t1 feta:50000 azul:72700 cabra:79300 brie:65700 quesocrema:28900 ricotta:10800,t2,7520,14100 cottage:52000,t3,42500,57400 fundido:23000 crema:16000 cremaagria:15700 lechecond:10800 kumis:5150 lecheavena:6660 edamame:36400 frijolblan:10100,t2,8180,12000 frijolrojo:8700 haba:8070 hummus:48400 frijollata:12000 acelga:3020 ajo:9660 apio:3300,t1 alcachofa:12100 esparrago:21800 kale:25100 rucula:20800,t3,16000,58000 rabano:2470 puerro:3020 bruselas:13300 colmorada:2700,t1 raices:9520 pepinillo:16900 palmitos:11900 tomatelata:6910,o2,1730,2500 verdmix:6130 portobello:20400 jalapeno:6930 arverzana:6060 pera:647,t1 uva:17000,t1 kiwi:642 durazno:768 ciruela:352 melon:2000 limon:128,o1,138,138 toronja:1860 cereza:18100 arandano:27300,t3,24000,29000 frambuesa:40800 granada:7230 coco:3620 higo:316 uchuva:6330 guanabana:4290 feijoa:271 carambolo:316 pasas:11800,t3,11000,13300 datil:542 ciruelapasa:203 aranseco:35900 duraznolat:8140 compota:1150 nuez:50700,t2,49000,52500 maranon:56400 pistacho:33000 avellana:48200 nuezbras:55800 macadamia:66000 mixnuez:30500 linaza:7110 girasol:17800 semcalabaza:35500 ajonjoli:13200 tahini:48200 aceituna:14700,t2,9550,19900 mantequilla:24100,o2,17800,26000 margarina:8090 aceitecoco:39500 mantalm:55800 lechecoco:12200 cocorall:22800 azucar:1630,o2,1390,1600 ketchup:7710 mayonesa:7160,t1 mayolight:11200 mostaza:11800 bbq:11800 salsasoya:12300,t2,12300,12300 teriyaki:20400 napolitana:6620,t3,4850,20700 pesto:40800 salsamex:18700 picante:18100 ranch:20400 cesar:20400 vinagreta:18100 mermelada:14000 avechoco:28900 arequipe:10400,o2,10400,12500 maple:27200 papaspaq:29100 nachos:21800 platanitos:24200 chitos:29100 pretzel:26700 crispmant:21800 barracer:776 trailmix:29100 chocosc:51000 gomitas:11600 caramelo:12100 masmelo:17000 brownie:1700 ponque:2420 muffin:2670 dona:1940 galchips:242 galcrema:165 gelatina:727 flan:1700 cheesecake:5820 paleta:1210 yogurhel:17000 pudin:1360 chicharron:33900 bocadillo:6790 barraprot:4360 sandhelado:1700 nuggets:264 lasana:6790 pizzapep:4600 pollofrito:4360 hotdog:4360 burrito:6790 macqueso:10700 papashorno:6790 aroscebolla:170 deditospes:542 falafel:436 sopapollo:6790 sopaverd:6790 sushi:1360 arrozchino:10700 ravioles:11600 cremachamp:7760 sopatomate:6790 te:26300,t2,24500,28100 tehelado:3140 gaslight:2610,o0 energizante:7740 hidratante:3630 aguacoco:6770 jugonar:1450 jugomanz:4350 nectar:3630 chocolatada:3720 vinotinto:9330,t3,4530,9670 vinoblanco:9330,t3,4530,9670 licor:36300 cervlight:4470,o0 malta:3140 capuchino:5800 aguardiente:30000`)
+};
+/* tasa = cuánto vale un dólar (open.er-api.com, 29 dic 2026). chico = la diferencia de plata que ya vale la pena nombrar.
+   topes = hasta dónde llega Arroyo y hasta dónde Río en cada comida: los platos se reparten en los tres niveles en la misma proporción en todos los países.
+   fuera: el almuerzo de Río es el dato publicado que dice menu; los demás son estimados a partir de ese.
+   plaza = cuánto se paga en plaza, feria o tienda de descuento frente al supermercado; un número, o uno por grupo de alimentos.
+   cubre = qué parte del costo de todos los platos sale de precios reales. err y err8 = cuánto falla un estimado: en la mitad de los casos y en 8 de cada 10. */
+const PAIS = {
+  co: { n: 'Colombia', iso: 'COP', s: '$', mon: 'pesos', tasa: 3408, dec: 0, paso: 100, chico: 500, loc: 'es-CO', topes: {des: [6200, 11100], med: [2700, 5800], alm: [7200, 11300], cen: [7700, 12300]}, cubre: 88, err: 22, err8: 44, plaza: .77, lugar: 'Plaza o tienda de descuento', libra: 2,
+    fuera: { des: [8000, 14000, 26000], med: [5000, 9000, 15000], alm: [15000, 18900, 32000], cen: [16000, 24000, 38000] }, afuera: { des: ['Desayuno de cafetería', 'Desayuno de café', 'Brunch de café especial'], med: ['Algo de tienda', 'Algo de cafetería', 'Algo de café especial'], alm: ['Almuerzo de barrio', 'Corrientazo', 'Plato a la carta'], cen: ['Comida de barrio', 'Cena de restaurante', 'Cena a la carta'] },
+    fuentes: { t: ['Éxito y Olímpica', '29 de diciembre de 2026', 'https://www.exito.com'] }, extra: 'El arroz, el huevo y la pechuga incluyen además el Índice VISORIA de la Canasta.',
+    plazaDe: 'Plaza o descuento cuesta cerca de 23 % menos. Sale de comparar estos precios con los de la primera versión de la app, hechos con precios mayoristas de Cali (DANE) más un margen, y con folletos de Ara.', menu: 'El almuerzo es el promedio nacional del corrientazo en octubre de 2026.' },
+  pe: { n: 'Perú', iso: 'PEN', s: 'S/\u00a0', mon: 'soles', tasa: 3.5, dec: 2, paso: .1, chico: .5, loc: 'es-PE', topes: {des: [6.1, 10], med: [3.2, 5.9], alm: [7.4, 10.6], cen: [8.2, 11.4]}, cubre: 90, err: 26, err8: 54, plaza: .87, lugar: 'Mercado o tienda de descuento',
+    fuera: { des: [8, 14, 28], med: [5, 10, 18], alm: [14, 25, 42], cen: [16, 30, 50] }, afuera: { des: ['Desayuno de mercado', 'Desayuno de café', 'Brunch de café especial'], med: ['Algo de bodega', 'Algo de cafetería', 'Algo de café especial'], alm: ['Menú de barrio', 'Menú del día', 'Plato a la carta'], cen: ['Cena de barrio', 'Cena de restaurante', 'Cena a la carta'] },
+    fuentes: { t: ['Wong y Metro', '29 de diciembre de 2026', 'https://www.wong.pe'] },
+    plazaDe: 'Mercado o descuento es un supuesto: 13 % menos.', menu: 'El almuerzo es el menú con bebida en la zona de oficinas de Lima (Expatistan, julio de 2026); en un barrio suele costar menos.' },
+  ec: { n: 'Ecuador', iso: 'USD', s: '$', mon: 'dólares', tasa: 1, dec: 2, paso: .05, chico: .15, loc: 'es-EC', topes: {des: [1.4, 2.35], med: [0.65, 1.2], alm: [1.85, 2.55], cen: [1.95, 2.85]}, cubre: 58, err: 28, err8: 65, plaza: .87, lugar: 'Mercado o tienda de descuento', libra: 2.2,
+    fuera: { des: [2.5, 4.5, 8], med: [1.25, 2.75, 5], alm: [3, 5.5, 13], cen: [4, 8, 15] }, afuera: { des: ['Desayuno de mercado', 'Desayuno de cafetería', 'Brunch de café especial'], med: ['Algo de tienda', 'Algo de cafetería', 'Algo de café especial'], alm: ['Almuerzo de barrio', 'Almuerzo ejecutivo', 'Plato a la carta'], cen: ['Merienda de barrio', 'Cena de restaurante', 'Cena a la carta'] },
+    fuentes: { t: ['Supermaxi', '28 y 29 de diciembre de 2026', 'https://www.supermaxi.com'], p: ['Mercados y prensa', 'junio a diciembre de 2026: PreciosMundi, Expreso, Ecuavisa y El Universo', ''] },
+    plazaDe: 'Mercado o descuento es un supuesto: 13 % menos.', menu: 'El almuerzo ejecutivo parte de lo que publicó El Comercio de Quito en 2026: de 2,50 a 13 dólares.' },
+  cl: { n: 'Chile', iso: 'CLP', s: '$', mon: 'pesos', tasa: 1015, dec: 0, paso: 10, chico: 150, loc: 'es-CL', topes: {des: [1650, 2800], med: [800, 1550], alm: [2250, 3200], cen: [2250, 3300]}, cubre: 74, err: 22, err8: 45, plaza: { ver: .83, fru: .46, pro: .88, leg: .96 }, lugar: 'Feria o carnicería',
+    fuera: { des: [3000, 5000, 9000], med: [1500, 3000, 5500], alm: [5000, 8400, 14000], cen: [6000, 10500, 18000] }, afuera: { des: ['Desayuno al paso', 'Desayuno de cafetería', 'Brunch de café especial'], med: ['Algo de almacén', 'Algo de cafetería', 'Algo de café especial'], alm: ['Almuerzo de casino', 'Menú del día', 'Plato a la carta'], cen: ['Cena de barrio', 'Cena de restaurante', 'Cena a la carta'] },
+    fuentes: { o: ['ODEPA, Ministerio de Agricultura', 'supermercados de Santiago, 21 al 24 de diciembre de 2026', 'https://www.odepa.gob.cl/precios/consumidor'], t: ['Jumbo y Santa Isabel', 'octubre a diciembre de 2026', 'https://www.jumbo.cl'] }, contraste: ['de ODEPA', 30, 8],
+    plazaDe: 'La diferencia con la feria es la que midió ODEPA esa semana: la fruta cuesta cerca de la mitad, la verdura 17 % menos y las carnes 12 % menos.', menu: 'El almuerzo es el promedio nacional en restaurantes y en casinos (The Clinic, febrero de 2026).' },
+  ar: { n: 'Argentina', iso: 'ARS', s: '$', mon: 'pesos', tasa: 1630, dec: 0, paso: 10, chico: 250, loc: 'es-AR', topes: {des: [2950, 5500], med: [1400, 2950], alm: [3200, 4950], cen: [3650, 5650]}, cubre: 83, err: 27, err8: 51, plaza: .87, lugar: 'Feria o mayorista',
+    fuera: { des: [6500, 11000, 19000], med: [3500, 7000, 12000], alm: [13500, 20800, 38000], cen: [15000, 27000, 45000] }, afuera: { des: ['Desayuno de kiosco', 'Desayuno de cafetería', 'Brunch de café especial'], med: ['Algo de kiosco', 'Merienda de cafetería', 'Merienda de café especial'], alm: ['Menú de bodegón', 'Menú del día', 'Plato a la carta'], cen: ['Cena de barrio', 'Cena de restaurante', 'Cena a la carta'] },
+    fuentes: { o: ['INDEC, precios del IPC', 'Gran Buenos Aires, noviembre de 2026', 'https://www.indec.gob.ar'], t: ['Carrefour y Jumbo', '29 de diciembre de 2026', 'https://www.carrefour.com.ar'] }, contraste: ['del INDEC', 31, 12],
+    plazaDe: 'Feria o mayorista es un supuesto: 13 % menos.', menu: 'El almuerzo es el promedio de PreciosMundi de julio de 2026.' },
+};
+/* País que corresponde a la hora del dispositivo, para quien abre la app por primera vez. */
+const paisDelReloj = () => { let z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {} return /Lima$/.test(z) ? 'pe' : /Guayaquil$|Galapagos$/.test(z) ? 'ec' : /Santiago$|Punta_Arenas$|Coyhaique$|Easter$/.test(z) ? 'cl' : /Argentina\/|Buenos_Aires$/.test(z) ? 'ar' : 'co'; };
+const datoDe = (id, pa) => PRE_PAIS[pa][id] || null;
+const precioBase = (id, pa) => PRE_PAIS[pa][id]?.p || null;
+const esReal = (id, pa) => (PRE_PAIS[pa][id]?.t || 'e') !== 'e';
+/* Cuánto cambia un precio según dónde merca la persona. */
+const factorDonde = (id, donde, pa) => { const f = donde === 'descuento' ? PAIS[pa].plaza : MERCAS[donde][1]; return typeof f === 'number' ? f : f[ALIMENTOS[id]?.[6]] || 1; };
+
+/* ==========================================================================
    2 · NUTRICIÓN  (funciones puras: no tocan la pantalla ni el almacenamiento)
    ========================================================================== */
 const MOMENTOS = { des: 'Desayuno', mm: 'Media mañana', alm: 'Almuerzo', mt: 'Media tarde', cen: 'Cena' };
@@ -4742,7 +4776,7 @@ function listaMercado(comidas, buscar, personas = 1) {
     const a = alimento(id); if (!a) continue;
     let q, uds = 0;
     if (a.compra === 'u') { const n = uds = Math.ceil(gr / a.med[0] - .1) || 1; q = `${n} ${n === 1 ? a.med[1] : a.med[2]}`; if (['huevo', 'banano', 'manzana', 'naranja', 'mandarina', 'guayaba', 'chontaduro', 'lulo', 'pera', 'kiwi', 'durazno', 'ciruela', 'limon', 'feijoa', 'higo'].includes(id)) q = `${n}`; }
-    else { const cr = gr * a.compra; const liq = a.grupo === 'beb' || ['leche', 'soyaleche', 'yogur', 'griego', 'lecheent', 'lechedesc', 'lechealm', 'lecheavena', 'kefir', 'kumis', 'lechecoco'].includes(id); q = cr >= 1000 ? `${(Math.ceil(cr / 100) / 10).toLocaleString('es-CO')} ${liq ? 'L' : 'kg'}` : `${Math.max(10, Math.ceil(cr / (cr > 100 ? 50 : 10)) * (cr > 100 ? 50 : 10))} ${liq ? 'ml' : 'g'}`; }
+    else { const cr = gr * a.compra; const liq = a.grupo === 'beb' || ['leche', 'soyaleche', 'yogur', 'griego', 'lecheent', 'lechedesc', 'lechealm', 'lecheavena', 'kefir', 'kumis', 'lechecoco'].includes(id); q = cr >= 1000 ? `${(Math.ceil(cr / 100) / 10).toLocaleString(PAIS[pais()].loc)} ${liq ? 'L' : 'kg'}` : `${Math.max(10, Math.ceil(cr / (cr > 100 ? 50 : 10)) * (cr > 100 ? 50 : 10))} ${liq ? 'ml' : 'g'}`; }
     (out[a.grupo] ||= []).push({ id, gr: uds ? uds * a.med[0] : gr, n: a.n.replace(/ (cocid[oa]s?|hidratada|escurrido)$/, ''), q });
   }
   for (const l of Object.values(out)) l.sort((a, b) => a.n.localeCompare(b.n, 'es'));
@@ -4760,27 +4794,47 @@ function tendencia(pesos) {
 }
 
 /* ==========================================================================
-   2b · COSTOS  (en pesos; solo ingredientes, sin gas ni tiempo)
+   2b · COSTOS  (en la moneda del país elegido; solo ingredientes, sin gas ni tiempo)
    Se cobra lo que lleva el plato, no el paquete completo.
    ========================================================================== */
-const costos = () => { const c = mios().costos || {}; return { pre: c.pre || {}, mia: c.fuera || {}, donde: MERCAS[c.donde] ? c.donde : 'super' }; };
-const precioDe = (id, c = costos()) => c.pre[id] ?? (PRECIOS[id] ? PRECIOS[id] * MERCAS[c.donde][1] : null);
-/* Gramos servidos → pesos. null si no hay precio (por ejemplo, un producto que escribió la persona). */
+/* Cada país guarda lo suyo: los precios que la persona cambió, dónde merca, lo que paga por fuera y el cambio del dólar.
+   Colombia va directo en costos; los demás, en costos.otros. Todo se guarda en moneda local. */
+const pais = () => { const p = mios().costos?.pais; return PAIS[p] ? p : 'co'; };
+const costos = () => { const m = mios().costos || {}, pa = pais(), c = (pa === 'co' ? m : m.otros?.[pa]) || {}; return { pa, usd: !!m.usd && pa !== 'ec', tasa: c.tasa || PAIS[pa].tasa, pre: c.pre || {}, mia: c.fuera || {}, donde: MERCAS[c.donde] ? c.donde : 'super' }; };
+const precioDe = (id, c = costos()) => c.pre[id] ?? (v => v ? v * factorDonde(id, c.donde, c.pa) : null)(precioBase(id, c.pa));
+/* Qué parte de un costo sale de precios reales o de lo que puso la persona, de 0 a 1. */
+const esFirme = (id, c) => id in c.pre || esReal(id, c.pa);
+function parteReal(listas, c = costos()) { let r = 0, t = 0; for (const [ing, x] of listas) for (const [id, g] of ing || []) { const v = costoIng(id, num(g) * x, c); if (!v) continue; t += v; if (esFirme(id, c)) r += v; } return t ? r / t : null; }
+/* Gramos servidos → plata. null si no hay precio (por ejemplo, un producto que escribió la persona). */
 function costoIng(ref, g, c = costos()) {
   const a = typeof ref === 'string' ? alimento(ref) : null, p = a && precioDe(ref, c); if (!p) return null;
   return a.compra === 'u' ? g / a.med[0] * p : g * a.compra / 1000 * p;
 }
 function costoDe(ing, x = 1, c = costos()) { let t = 0, sin = 0; for (const [r, g] of ing || []) { const v = costoIng(r, num(g) * x, c); v === null ? sin++ : t += v; } return { t, sin }; }
-const pesos$ = v => '$' + N(Math.round(v / 100) * 100);
+/* Plata en pantalla. dinero() redondea, porque son estimados; exacto() muestra el valor de una factura.
+   aVer y aGuardar pasan de la moneda local a la que se está viendo, y al revés. */
+const monedaTxt = (c = costos()) => c.usd ? 'dólares' : PAIS[c.pa].mon;
+const signo = (c = costos()) => c.usd ? 'US$' : PAIS[c.pa].s;
+const aVer = (v, c = costos()) => c.usd ? v / c.tasa : v;
+const aGuardar = (v, c = costos()) => { const q = c.usd ? v * c.tasa : v; return PAIS[c.pa].dec ? Math.round(q * 1000) / 1000 : Math.round(q); };
+const cifraDe = (v, dec) => (dec ? v.toLocaleString(PAIS[pais()].loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : N(v)).replace('-', '−');
+function dinero(v, c = costos()) {
+  const x = aVer(v, c), d = PAIS[c.pa], a = Math.abs(x), pq = c.usd || d.dec ? (a < 1 ? .01 : a >= 100 ? 1 : c.usd ? .05 : d.paso) : a >= 10000 ? Math.max(100, d.paso) : d.paso;
+  return signo(c) + cifraDe(x > 0 ? Math.max(pq, Math.round(x / pq) * pq) : Math.round(x / pq) * pq, pq < 1);
+}
+const exacto = (v, c = costos()) => { const x = aVer(v, c), dec = c.usd || PAIS[c.pa].dec > 0; return signo(c) + cifraDe(dec ? x : Math.round(x), dec); };
+/* Para los campos donde se escribe un precio. */
+const enCampo = (v, c = costos()) => { const x = aVer(num(v), c); return !x ? '' : c.usd || PAIS[c.pa].dec ? +x.toFixed(x < 1 ? 3 : 2) : Math.round(x); };
+const teclado = (c = costos()) => c.usd || PAIS[c.pa].dec ? 'inputmode="decimal" min=".001" step="any"' : 'inputmode="numeric" min="1"';
 const momentoDe = p => p.m.split(' ')[0];
 const paraPedir = p => !p.t && !p.mio;
 /* Nivel del plato: 0 Arroyo, 1 Río, 2 Mar. Sale de los precios de referencia, así no cambia si mercas en otro lado. */
-const REFERENCIA = { pre: {}, mia: {}, donde: 'super' }, _niv = new Map();
-function nivelDe(p) { const k = p.id + (p.t0 || ''); if (!_niv.has(k)) { const t = costoDe(p.i, 1, REFERENCIA).t, [a, b] = TOPES[momentoDe(p)]; _niv.set(k, t <= a ? 0 : t <= b ? 1 : 2); } return _niv.get(k); }
+const referencia = (pa = pais()) => ({ pa, tasa: PAIS[pa].tasa, pre: {}, mia: {}, donde: 'super' }), _niv = new Map();
+function nivelDe(p) { const pa = pais(), k = pa + p.id + (p.t0 || ''); if (!_niv.has(k)) { const t = costoDe(p.i, 1, referencia(pa)).t, [a, b] = PAIS[pa].topes[momentoDe(p)]; _niv.set(k, t <= a ? 0 : t <= b ? 1 : 2); } return _niv.get(k); }
 /* Lo mismo por fuera: mismo nivel y misma cantidad. Nunca menos del doble de los ingredientes,
    porque un restaurante también cobra cocina, servicio y local. Si la persona puso lo que paga, manda su dato. */
 function fueraDe(p, m, x = 1, c = costos()) {
-  const k = TIPO_MOMENTO[m] || m, q = p.m.split(' ').includes(k) ? k : momentoDe(p), n = nivelDe(p), base = FUERA[q], v = (c.mia[q] ? c.mia[q] * base[n] / base[1] : base[n]) * Math.max(1, x);
+  const k = TIPO_MOMENTO[m] || m, q = p.m.split(' ').includes(k) ? k : momentoDe(p), n = nivelDe(p), base = PAIS[c.pa].fuera[q], v = (c.mia[q] ? c.mia[q] * base[n] / base[1] : base[n]) * Math.max(1, x);
   return c.mia[q] || paraPedir(p) ? v : Math.max(v, costoDe(p.i, x, c).t * 2);
 }
 /* ---------- Familia ----------
@@ -4805,8 +4859,8 @@ function costoPlan(fechas, g = grupo()) {
    completa con los más baratos del nivel que sigue. */
 const nivelPlan = pf => pf?.nivel ?? (pf?.ahorro ? 0 : null);
 function platosDelNivel(l, pf, no) {
-  const n = nivelPlan(pf) ?? 1, si = new Set();
-  for (const m of ['des', 'mm', 'alm', 'cen']) { const o = opciones(l, m, pf, no), ok = o.filter(p => nivelDe(p) <= n); (ok.length >= 5 ? ok : [...o].sort((a, b) => costoDe(a.i, 1, REFERENCIA).t - costoDe(b.i, 1, REFERENCIA).t).slice(0, Math.max(5, ok.length))).forEach(p => si.add(p.id)); }
+  const n = nivelPlan(pf) ?? 1, si = new Set(), ref = referencia();
+  for (const m of ['des', 'mm', 'alm', 'cen']) { const o = opciones(l, m, pf, no), ok = o.filter(p => nivelDe(p) <= n); (ok.length >= 5 ? ok : [...o].sort((a, b) => costoDe(a.i, 1, ref).t - costoDe(b.i, 1, ref).t).slice(0, Math.max(5, ok.length))).forEach(p => si.add(p.id)); }
   return l.filter(p => si.has(p.id));
 }
 const gustoNivel = pf => { const t = [[0, .3, .6], [.05, 0, .3], [.16, .05, 0]][nivelPlan(pf) ?? 1]; return p => t[nivelDe(p)]; };
@@ -5267,35 +5321,41 @@ function precioPagado(r) {
 const medidaNivel = (cl, a, costo100) => cl === 'pro' ? (a.p > 3 ? costo100 / a.p * 20 : null) : cl === 'car' ? costo100 / Math.max(40, a.k) * 200 : cl === 'ver' ? costo100 : cl === 'lis' ? costo100 / Math.max(40, a.k) * 400 : costo100 * a.med[0] / 100;
 const _cortes = {};
 function cortes(cl) {
-  if (_cortes[cl]) return _cortes[cl];
-  const l = Object.keys(ALIMENTOS).filter(k => claseDe(k) === cl).map(k => medidaNivel(cl, alimento(k), costoIng(k, 100, REFERENCIA))).filter(v => v > 0).sort((a, b) => a - b);
-  return _cortes[cl] = l.length < 5 ? null : [l[Math.floor(l.length * .36)], l[Math.floor(l.length * .72)]];
+  const pa = pais(), k0 = pa + cl, ref = referencia(pa); if (_cortes[k0]) return _cortes[k0];
+  const l = Object.keys(ALIMENTOS).filter(k => claseDe(k) === cl).map(k => medidaNivel(cl, alimento(k), costoIng(k, 100, ref))).filter(v => v > 0).sort((a, b) => a - b);
+  return _cortes[k0] = l.length < 5 ? null : [l[Math.floor(l.length * .36)], l[Math.floor(l.length * .72)]];
 }
 function nivelPagado(r) {
   const s = servidos(r), c = r.id && cortes(claseDe(r.id)); if (!s || !c || !(r.v > 0)) return null;
   const v = medidaNivel(claseDe(r.id), alimento(r.id), r.v / s * 100); return v === null ? null : v <= c[0] ? 0 : v <= c[1] ? 1 : 2;
 }
 
-const pideFactura = () => `Eres experto en leer facturas de supermercado, plaza y tienda en Colombia. Lee la factura de las fotos; si hay varias, son partes de la misma y no repitas renglones. Copia solo lo que se ve: no inventes renglones ni precios. No copies nombres de personas, cédulas, tarjetas ni direcciones.
+const pideFactura = () => `Eres experto en leer facturas de supermercado, plaza y tienda en ${PAIS[pais()].n}. Lee la factura de las fotos; si hay varias, son partes de la misma y no repitas renglones. Copia solo lo que se ve: no inventes renglones ni precios. No copies nombres de personas, cédulas, tarjetas ni direcciones.
 
 Alimentos de la app (id: nombre):
 ${Object.entries(ALIMENTOS).map(([k, a]) => `${k}: ${a[0].replace(/ [†≈]$/, '')}`).join('\n')}
 
-Responde solo con JSON: {"es_factura":true,"tienda":"nombre corto","fecha":"AAAA-MM-DD o null","moneda":"COP","total":0,"renglones":[{"n":"nombre claro en español, con la marca","id":"arroz","c":"car","u":1,"g":500,"est":false,"v":2150}]}
-- "v": lo que se pagó por ese renglón, con su descuento ya restado, como número sin puntos (2.150 es 2150). No es el precio por kilo.
+Responde solo con JSON: {"es_factura":true,"tienda":"nombre corto","fecha":"AAAA-MM-DD o null","moneda":"${PAIS[pais()].iso}","total":0,"renglones":[{"n":"nombre claro en español, con la marca","id":"arroz","c":"car","u":1,"g":500,"est":false,"v":${PAIS[pais()].dec ? 12.9 : 2150}}]}
+- "v": lo que se pagó por ese renglón, con su descuento ya restado, como número ${PAIS[pais()].dec ? 'con punto para los decimales (12,90 es 12.9)' : 'sin puntos (2.150 es 2150)'}. No es el precio por kilo.
+- "moneda": el código de la moneda en que está la factura (COP, PEN, USD, CLP, ARS u otro).
 - "id": el alimento de la lista que mejor corresponde, aunque en la lista diga cocido (arroz crudo es "arroz", pechuga cruda es "pechuga"). Si ninguno corresponde de verdad, null.
 - "c": clase. pro = carne, pollo, pescado, huevo, carnes frías, granos como fríjol y lenteja; car = arroz, pasta, pan, arepa, cereal, harina, papa, yuca, plátano; ver = fruta y verdura; lac = lácteos; gra = aceite, mantequilla y nueces; lis = comida preparada o congelada; dul = dulces, snacks y salsas; beb = bebidas, café y licor; otr = sal, especias, caldos y otros básicos de cocina; no = lo que no es comida (aseo, bolsas, mascotas, impuestos aparte).
 - "u": unidades compradas. Si el paquete trae varias, cuenta las de adentro: 30 huevos es 30, un paquete de 5 arepas es 5.
 - "g": gramos o mililitros comprados en total en ese renglón, sumando todas las unidades (2 leches de 1100 ml es 2200; 0,845 kg es 845). Si no se ve y no lo puedes calcular, escribe tu mejor estimación y pon "est":true.
 Junta en un solo renglón los productos repetidos. Si la foto no es una factura o no se alcanza a leer, responde {"es_factura":false}.`;
 
+/* ¿La factura está en otra moneda? Devuelve el país que la usa, true si no es de ninguno, o false si está bien. */
+function otraMoneda(m, pa) {
+  const s = String(m || '').trim().toUpperCase(), d = PAIS[pa]; if (!s || s === d.iso || s === d.s.trim() || s === '$' && pa !== 'pe' || /^PESO/.test(s) && d.mon === 'pesos' || /^SOL/.test(s) && pa === 'pe' || /^(US|D[OÓ]LAR)/.test(s) && pa === 'ec') return false;
+  return Object.keys(PAIS).find(k => PAIS[k].iso === s) || true;
+}
 /* Lo que dijo la IA, revisado campo por campo. */
 function leerFactura(j, hoy) {
   if (!j || j.es_factura === false || !Array.isArray(j.renglones)) throw { code: 'nofac' };
-  const r = j.renglones.slice(0, 150).map(q => { const id = ALIMENTOS[q.id] ? q.id : null, v = Math.round(num(q.v)); return { n: String(q.n || (id && alimento(id).n) || 'Producto').slice(0, 60), id, c: id ? claseDe(id) : CLASES[q.c] ? q.c : 'otr', u: lim(num(q.u), 0, 500) || null, g: lim(num(q.g), 0, 100000) || null, ...(q.est ? { est: true } : {}), v }; }).filter(q => q.v > 0);
+  const pa = pais(), red = v => PAIS[pa].dec ? Math.round(v * 100) / 100 : Math.round(v), r = j.renglones.slice(0, 150).map(q => { const id = ALIMENTOS[q.id] ? q.id : null, v = red(num(q.v)); return { n: String(q.n || (id && alimento(id).n) || 'Producto').slice(0, 60), id, c: id ? claseDe(id) : CLASES[q.c] ? q.c : 'otr', u: lim(num(q.u), 0, 500) || null, g: lim(num(q.g), 0, 100000) || null, ...(q.est ? { est: true } : {}), v }; }).filter(q => q.v > 0);
   if (!r.length) throw { code: 'nofac' };
   const f = /^\d{4}-\d\d-\d\d$/.test(j.fecha || '') && j.fecha <= hoy && j.fecha > masDias(hoy, -730) ? j.fecha : hoy, suma = r.reduce((s, q) => s + q.v, 0);
-  return { id: 'f' + Date.now().toString(36), f, tienda: String(j.tienda || 'Mercado').slice(0, 40), total: Math.round(num(j.total)) || suma, otra: !!j.moneda && !/^(COP|\$|pesos?)/i.test(String(j.moneda)), r };
+  return { id: 'f' + Date.now().toString(36), f, tienda: String(j.tienda || 'Mercado').slice(0, 40), total: red(num(j.total)) || red(suma), ...(pa === 'co' ? {} : { pa }), otra: otraMoneda(j.moneda, pa), r };
 }
 /* Suma por clase, nivel, y lo que trae el mercado en energía y proteína. */
 function resumenFactura(rs) {
@@ -5312,8 +5372,8 @@ function resumenFactura(rs) {
 }
 /* Precios que salen de la factura. Los que se alejan demasiado de la referencia no se usan: suele ser un peso mal leído. */
 function preciosDeFactura(rs) {
-  const j = {}; for (const r of rs) { if (!r.id) continue; const a = alimento(r.id); if (r.est && (a.compra !== 'u' || porPeso(r, a))) continue; const p = precioPagado(r); if (!p) continue; const w = r.v / p; (j[r.id] ||= { v: 0, w: 0 }).v += r.v; j[r.id].w += w; }
-  const ok = {}, raro = []; for (const [id, q] of Object.entries(j)) { const z = q.v / q.w, p = z > 2000 ? Math.round(z / 50) * 50 : Math.round(z / 10) * 10 || 1, x = p / PRECIOS[id]; x > .3 && x < 3.5 ? ok[id] = p : raro.push(id); }
+  const pa = pais(), j = {}; for (const r of rs) { if (!r.id) continue; const a = alimento(r.id); if (r.est && (a.compra !== 'u' || porPeso(r, a))) continue; const p = precioPagado(r); if (!p) continue; const w = r.v / p; (j[r.id] ||= { v: 0, w: 0 }).v += r.v; j[r.id].w += w; }
+  const ok = {}, raro = []; for (const [id, q] of Object.entries(j)) { const z = q.v / q.w, p = PAIS[pa].dec ? Math.round(z * (z < 1 ? 1000 : 100)) / (z < 1 ? 1000 : 100) : z > 2000 ? Math.round(z / 50) * 50 : Math.round(z / 10) * 10 || 1, x = p / precioBase(id, pa); x > .3 && x < 3.5 ? ok[id] = p : raro.push(id); }
   return { ok, raro };
 }
 
@@ -5324,7 +5384,7 @@ function preciosDeFactura(rs) {
    ========================================================================== */
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const N = (n, d = 0) => (num(n) + 0).toLocaleString('es-CO', { maximumFractionDigits: d, minimumFractionDigits: 0 }).replace(/^-0$/, '0').replace('-', '−');
+const N = (n, d = 0) => (num(n) + 0).toLocaleString(PAIS[pais()].loc, { maximumFractionDigits: d, minimumFractionDigits: 0 }).replace(/^-0$/, '0').replace('-', '−');
 const ico = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const fechaTxt = (f, o) => deISO(f).toLocaleDateString('es-CO', o);
 const porTxt = x => ({ .25: '¼ de porción', .5: '½ porción', .75: '¾ de porción', 1: '1 porción', 1.25: '1¼ porciones', 1.5: '1½ porciones', 1.75: '1¾ porciones', 2: '2 porciones' }[x] || `${N(x, 2)} porciones`);
@@ -5340,7 +5400,7 @@ const perfil = () => doc('perfil') || null;
 const mios = () => ({ platos: [], favs: [], no: [], ...(doc('mios') || {}) });
 const platos = () => [...PLATOS, ...mios().platos];
 const _pl = new Map(PLATOS.map(p => [p.id, p])), buscarPlato = id => _pl.get(id) || mios().platos.find(p => p.id === id);
-const dia = f => ({ comidas: [], entrenos: [], habitos: {}, agua: 0, cafe: 0, ...JSON.parse(JSON.stringify(doc('dia-' + f) || {})) });
+const dia = f => ({ comidas: [], entrenos: [], habitos: {}, agua: 0, cafe: 0, copas: {}, ...JSON.parse(JSON.stringify(doc('dia-' + f) || {})) });
 const planDe = f => doc('plan')?.d?.[f] || null;
 const HABITOS = [{ id: 'mov', n: 'Estiramiento o movilidad, 10 min' }, { id: 'ver', n: 'Verdura en almuerzo y cena' }, { id: 'caf', n: 'Último café antes del corte' }, { id: 'cen', n: 'Cenar 2 horas antes de dormir' }];
 const habitos = () => perfil()?.habitos || HABITOS;
@@ -5378,7 +5438,7 @@ function momentosDe(f) { const s = new Set([...Object.keys(planDe(f) || {}), ...
 /* Lo comido más lo que falta del plan: así se sabe cómo cierra el día. */
 function proyeccion(f) {
   const d = dia(f), pl = planDe(f) || {}, hechos = new Set(d.comidas.map(c => c.m)), pend = Object.entries(pl).filter(([m]) => !hechos.has(m));
-  const t = sumaTotales(d.comidas), r = sumaTotales(pend.map(([, e]) => { const p = buscarPlato(e.d); return p ? sumar(p.i, e.x) : {}; }));
+  const t = totalDia(d), r = sumaTotales(pend.map(([, e]) => { const p = buscarPlato(e.d); return p ? sumar(p.i, e.x) : {}; }));
   return { t, pend, fin: Object.fromEntries(Object.keys(t).map(q => [q, t[q] + r[q]])) };
 }
 
@@ -5420,8 +5480,11 @@ function verHoy() {
 function notaNutri(f, d, m, t, pend, fin) {
   if (f !== V.hoy) return '';
   let txt, bt = '';
-  const faltaP = m.p - fin.p, sobra = fin.k - m.k;
-  if (t.k > m.k * 1.08) txt = 'Hoy pasaste la meta y no pasa nada: un día no cambia la semana. No te saltes la próxima comida para compensar, sigue con el plan.';
+  const faltaP = m.p - fin.p, sobra = fin.k - m.k, nc = numCopas(d), kComida = t.k - totCopas(d).k;
+  if (t.k > m.k * 1.08 && nc >= 3) txt = 'Hoy hubo varias copas y la cuenta subió. Toma agua, descansa y mañana sigue tu plan normal, sin saltarte comidas.';
+  else if (t.k > m.k * 1.08) txt = 'Hoy pasaste la meta y no pasa nada: un día no cambia la semana. No te saltes la próxima comida para compensar, sigue con el plan.';
+  else if (nc && pend.length) txt = 'Come lo de tu plan igual, sin saltarte nada por las copas. Y un vaso de agua entre una y otra cae muy bien.';
+  else if (nc && kComida < m.k * .75) { txt = 'Comiste poco para tu día y las copas no alimentan. Suma algo rico con proteína y toma agua.'; bt = `<button class="bt mini" data-a="registrar">Agregar comida</button>`; }
   else if (!pend.length && t.k < m.k * .75 && t.k > 0) { txt = `Te quedan ${N(m.k - t.k)} kcal. Comer muy por debajo de la meta cansa y cuesta músculo: suma algo más.`; bt = `<button class="bt mini" data-a="registrar">Agregar comida</button>`; }
   else if (pend.length && faltaP > 14) {
     const o = opciones(platos(), 'mt', perfil(), mios().no).map(p => ({ p, t: sumar(p.i) })).sort((a, b) => b.t.p / b.t.k - a.t.p / a.t.k)[0];
@@ -5462,7 +5525,7 @@ function tarjetaAgua(f, d, m) {
     <hr style="margin:12px 0"><div class="entre" style="margin-bottom:4px"><h2>Café</h2><span class="nt gris">${plural(tz, 'pocillo', 'pocillos')}</span></div>
     <div class="vasos tazas">${[...Array(Math.max(4, tz))].map((_, i) => `<button data-a="cafe" data-n="${i + 1}" aria-label="Pocillo ${i + 1}" aria-pressed="${i < tz}">${taza(i < tz)}</button>`).join('')}<button data-a="cafeMas" aria-label="Un pocillo más">${ico('mas')}</button></div>
     <label class="entre" style="font-size:15px;margin-top:4px"><span class="gris">Último café</span><select class="en" style="width:auto;min-height:44px" data-c="corte" id="corte">${[10, 11, 12, 14, 16].map(h2 => `<option value="${h2}" ${h2 === corte ? 'selected' : ''}>${h2 > 12 ? h2 - 12 : h2}:00 ${h2 < 12 ? 'a. m.' : 'p. m.'}</option>`).join('')}</select></label>
-    ${f === V.hoy && d.cafe >= 1000 ? `<p class="aviso" style="margin-top:10px">${ico('alerta')}Ya vas cerca de 400 mg de cafeína, el tope sugerido para adultos sanos.</p>` : ''}</section>`;
+    ${f === V.hoy && d.cafe >= 1000 ? `<p class="aviso" style="margin-top:10px">${ico('alerta')}Ya vas cerca de 400 mg de cafeína, el tope sugerido para adultos sanos.</p>` : ''}${bloqueCopas(f, d)}</section>`;
 }
 function tarjetaEntreno(d) {
   return `<section class="carta"><div class="entre"><h2>Movimiento</h2><button class="lk" data-a="entreno">${ico('mas')}Agregar</button></div>${d.entrenos.length ? d.entrenos.map(e => `<div class="entre" style="padding:6px 0"><div class="fila">${ico('pesa')}<div><b>${esc(e.n || e.tipo)}</b><br><small class="nt">${N(e.min)} min${e.km ? ` · ${N(e.km, 1)} km` : ''}</small></div></div><div class="fila"><b class="nt">+${N(e.k)} kcal</b><button class="icb" data-a="quitarEnt" data-id="${esc(e.id)}" aria-label="Quitar">${ico('basura')}</button></div></div>`).join('') : '<p class="gris">Caminar, bailar o hacer oficio también cuenta. Si lo sumas, tu meta del día sube para que comas lo que gastaste.</p>'}</section>`;
@@ -5490,7 +5553,7 @@ function verPlan() {
   <div class="dias">${fs.map(x => { const r = dia(x).comidas.length, q = Object.keys(planDe(x) || {}).length; return `<button data-a="planDia" data-f="${x}" aria-pressed="${x === f}" class="${q && r >= q ? 'hecho' : ''}" aria-label="${fechaTxt(x, { weekday: 'long', day: 'numeric' })}">${x === V.hoy ? 'hoy' : fechaTxt(x, { weekday: 'short' }).replace('.', '')}<b>${deISO(x).getDate()}</b><i></i></button>`; }).join('')}</div>
   ${vacio.length ? `<div class="aviso" style="margin-bottom:14px">${ico('alerta')}<span>Con tus filtros no hay platos para ${vacio.map(x => MOMENTOS[x].toLowerCase()).join(' ni ')}. Crea uno propio en Comidas o ajusta tu perfil.</span></div>` : ''}
   <div class="dos"><div>
-    ${Object.keys(pl).length ? `<div class="entre envuelve" style="margin-bottom:12px"><div class="cifras nt" style="font-size:16px"><span><b>${N(tt.k)}</b> de ${N(m.k)} kcal</span><span><b>${N(tt.p)} g</b> proteína</span><span><b>${pesos$(costoPlan([f]).casa)}</b> ${grupo().per > 1 ? `para ${grupo().per}` : 'en comida'}</span></div>${pasado ? '' : `<button class="lk" data-a="rehacer" data-q="dia">${ico('otra')}Cambiar el día</button>`}</div>` : ''}
+    ${Object.keys(pl).length ? `<div class="entre envuelve" style="margin-bottom:12px"><div class="cifras nt" style="font-size:16px"><span><b>${N(tt.k)}</b> de ${N(m.k)} kcal</span><span><b>${N(tt.p)} g</b> proteína</span><span><b>${dinero(costoPlan([f]).casa)}</b> ${grupo().per > 1 ? `para ${grupo().per}` : 'en comida'}</span></div>${pasado ? '' : `<button class="lk" data-a="rehacer" data-q="dia">${ico('otra')}Cambiar el día</button>`}</div>` : ''}
     ${!pasado && desv > .09 && Object.keys(pl).length ? `<div class="aviso" style="margin-bottom:12px">${ico('alerta')}<span class="crece">Este día quedó ${tt.k > m.k ? 'por encima' : 'por debajo'} de tu meta actual. <button class="lk" style="min-height:0" data-a="cuadrar">Ajustar porciones</button></span></div>` : ''}
     ${Object.keys(MOMENTOS).filter(mm => pl[mm]).map(mm => { const e = pl[mm], p = buscarPlato(e.d); if (!p) return `<div class="carta pcomida"><span></span><button class="txt" data-a="cambiar" data-f="${f}" data-m="${mm}"><span class="mano">${MOMENTOS[mm].toLowerCase()}</span><h3>Elegir un plato</h3></button></div>`; const t = sumar(p.i, e.x);
       return `<article class="carta pcomida"><button class="arte" data-a="platoPlan" data-f="${f}" data-m="${mm}" aria-label="Ver ${esc(p.n)}">${artePlato(p)}${insignia(p)}</button><div><div class="entre" style="gap:4px"><span class="mano">${MOMENTOS[mm].toLowerCase()}</span>${pasado ? '' : `<button class="icb" style="margin:-8px -8px -8px 0" data-a="cambiar" data-f="${f}" data-m="${mm}" aria-label="Cambiar ${MOMENTOS[mm].toLowerCase()}">${ico('cambiar')}</button>`}</div><button class="txt" data-a="platoPlan" data-f="${f}" data-m="${mm}"><h3>${esc(p.n)}</h3><span class="cifras nt"><span><b>${N(t.k)}</b> kcal</span><span><b>${N(t.p)} g</b> prot.</span>${e.x === 1 ? '' : `<span>${porTxt(e.x)}</span>`}${p.t ? `<span>${p.t} min</span>` : ''}${precioTxt(p, e.x) ? `<span>${precioTxt(p, e.x)}${olas(nivelDe(p))}</span>` : ''}</span></button></div></article>`; }).join('') || `<div class="carta vacio">${nutriaCara('sueno')}<p>Ese día no tenía plan.</p></div>`}
@@ -5509,27 +5572,33 @@ function verPlan() {
 /* ==================== BOLSILLO ==================== */
 /* Una ola, Arroyo; dos, Río; tres, Mar. */
 const olas = n => `<svg class="olas" viewBox="0 0 26 ${[9, 15, 21][n]}" aria-hidden="true">${[...Array(n + 1)].map((_, i) => `<path d="M1.500 ${5 + i * 6}q3-4 6 0t6 0t6 0t5 0"/>`).join('')}</svg>`;
-const precioTxt = (p, x = 1) => { if (paraPedir(p)) return 'cerca de ' + pesos$(fueraDe(p, momentoDe(p))); const c = costoDe(p.i, x); return c.t ? pesos$(c.t) : ''; };
-const barras$ = (casa, fuera, n1, n2) => { const mx = Math.max(casa, fuera) || 1; return `<div class="compara nt"><span>${n1}</span><b>${pesos$(casa)}</b><i style="--w:${casa / mx * 100}%;--c:var(--turq)"></i><span>${n2}</span><b>${pesos$(fuera)}</b><i style="--w:${fuera / mx * 100}%;--c:var(--durazno)"></i></div>`; };
+const precioTxt = (p, x = 1) => { if (paraPedir(p)) return 'cerca de ' + dinero(fueraDe(p, momentoDe(p))); const c = costoDe(p.i, x); return c.t ? dinero(c.t) : ''; };
+const barras$ = (casa, fuera, n1, n2) => { const mx = Math.max(casa, fuera) || 1; return `<div class="compara nt"><span>${n1}</span><b>${dinero(casa)}</b><i style="--w:${casa / mx * 100}%;--c:var(--turq)"></i><span>${n2}</span><b>${dinero(fuera)}</b><i style="--w:${fuera / mx * 100}%;--c:var(--durazno)"></i></div>`; };
 const cocinasTxt = c => c.length ? `<span class="bands">${c.slice(0, 5).map(q => bandera(q)).join('')}</span><span>${c.length === 1 ? `Cocina de ${c[0]}` : c.length <= 2 ? c.join(' y ') : `${c.length} países en tu plan`}</span>` : `${ico('mundo')}<span>Platos de todo el mundo</span>`;
 function elegirNivel(pasado) {
   const n = nivelPlan(perfil()), g = grupo(); if (pasado) return '';
   return `<div class="dosc" style="margin:14px 0 10px"><button class="bt mini" data-a="comidasDia">${ico('plan')}${perfil().comidas || 4} comidas</button><button class="bt mini" data-a="familia">${ico('gente')}${g.per > 1 ? `Tu familia: ${g.per}` : 'Nutri y tú'}</button></div><div class="niveles" role="group" aria-label="Nivel de tu plan">${NIVELES.map((v, i) => `<button data-a="nivel" data-n="${i}" aria-label="${v.n}, ${v.a}" aria-pressed="${n === i}">${olas(i)}<b>${v.n}</b><span class="signo">${v.s}</span></button>`).join('')}</div>${n === null ? '<p class="gris" style="margin:-4px 0 14px">Toca uno y Nutri arma toda la semana ahí.</p>' : ''}<button class="bt todo cocinas" data-a="paises" data-p="plan">${cocinasTxt(perfil().cocinas || [])}</button>`;
 }
+/* La bandera de arriba: en todas las pantallas dice de qué país y en qué moneda son los precios, y ahí se cambian. */
+function botonPais(pf) {
+  const b = $('.tapa .donde'), c = costos(), d = PAIS[c.pa]; b.classList.toggle('oculto', !pf);
+  b.innerHTML = `${bandera(d.n)}<span aria-hidden="true">${c.usd ? 'USD' : d.iso}</span>`; b.setAttribute('aria-label', `Cambiar país o moneda. Ahora: ${d.n}, en ${monedaTxt(c)}`);
+}
+const enlacePrecios = () => { const c = costos(); return `<button class="lk pre" data-a="precios">${bandera(PAIS[c.pa].n)}Precios de ${PAIS[c.pa].n}, en ${monedaTxt(c)}</button>`; };
 function cartaBolsillo(fs) {
   const g = grupo(), w = costoPlan(fs, g), a = w.fuera - w.casa, n = nivelPlan(perfil()); if (!w.n) return '';
-  return `<section class="carta"><h2 style="margin-bottom:4px">Lo que cuesta ${g.per > 1 ? 'la semana en familia' : 'tu semana'}</h2><p class="gris" style="margin-bottom:12px">${n === null ? '' : `Nivel <b style="color:var(--tinta)">${NIVELES[n].n}</b>${g.per > 1 ? `, para ${g.per} personas` : ''}. `}${a > 0 ? `Comer en casa ${g.per > 1 ? 'les' : 'te'} ahorra cerca de <b class="nt" style="color:var(--tinta)">${pesos$(a)}</b>.` : ''}</p>
-    ${barras$(w.casa, w.fuera, 'En casa', 'Lo mismo por fuera')}<p class="nt" style="margin-top:12px">Son ${pesos$(w.casa / w.n)} por plato servido${g.per > 1 ? ` y ${pesos$(w.casa / g.per)} por persona a la semana` : ''}.</p>
-    <div class="fila envuelve" style="margin-top:8px"><button class="lk" data-a="familia">${g.per > 1 ? 'Cambiar la familia' : 'Cocino para más personas'}</button><button class="lk" data-a="precios">Ajustar precios</button></div><small style="display:block;margin-top:10px">Solo ingredientes, por lo que usas. Sin gas ni condimentos.</small></section>`;
+  return `<section class="carta"><h2 style="margin-bottom:4px">Lo que cuesta ${g.per > 1 ? 'la semana en familia' : 'tu semana'}</h2><p class="gris" style="margin-bottom:12px">${n === null ? '' : `Nivel <b style="color:var(--tinta)">${NIVELES[n].n}</b>${g.per > 1 ? `, para ${g.per} personas` : ''}. `}${a > 0 ? `Comer en casa ${g.per > 1 ? 'les' : 'te'} ahorra cerca de <b class="nt" style="color:var(--tinta)">${dinero(a)}</b>.` : ''}</p>
+    ${barras$(w.casa, w.fuera, 'En casa', 'Lo mismo por fuera')}<p class="nt" style="margin-top:12px">Son ${dinero(w.casa / w.n)} por plato servido${g.per > 1 ? ` y ${dinero(w.casa / g.per)} por persona a la semana` : ''}.</p>
+    <div class="fila envuelve" style="margin-top:8px"><button class="lk" data-a="familia">${g.per > 1 ? 'Cambiar la familia' : 'Cocino para más personas'}</button>${enlacePrecios()}</div>${(z => z === null ? '' : lineaFuentes(z * 100, 'de lo de casa sale de precios reales'))(parteReal(fs.flatMap(f => Object.values(planDe(f) || {})).map(e => [buscarPlato(e.d), e.x]).filter(([p]) => p && !paraPedir(p)).map(([p, x]) => [p.i, x])))}<small style="display:block;margin-top:10px">Solo ingredientes, por lo que usas. Sin gas ni condimentos.</small></section>`;
 }
 function cartaFacturas() {
   const l = facturas(), pend = borradorFac(), ult = [...l].sort((a, b) => b.f.localeCompare(a.f))[0], mes = V.hoy.slice(0, 7), q = l.length ? resumenFactura(l.filter(z => z.f.startsWith(mes)).flatMap(z => z.r)) : null;
-  return `<section class="carta facta"><div class="fila" style="align-items:flex-start;gap:14px"><span class="bolsa g">${ico('factura')}</span><div class="crece"><h2 style="margin-bottom:4px">Tu factura de mercado</h2><p class="gris" style="margin:0">${q?.comida ? `Este mes llevas ${pesos$(q.comida)} en comida${q.niv === null ? '' : `, nadando en ${NIVELES[q.niv].n}`}.` : ult ? `La última: ${esc(ult.tienda)}, ${fechaTxt(ult.f, { day: 'numeric', month: 'long' })}.` : 'Tómale foto y te digo cuánto fue en proteína, carbohidratos, fruta y verdura. Tus platos se calculan con lo que tú pagas.'}</p></div></div>${pend ? filaBorrador(pend) : ''}<div class="fila envuelve" style="margin-top:14px"><button class="bt t" data-a="factura">${ico('camara')}Leer factura</button>${l.length ? '<button class="bt" data-a="facturas">Mis facturas</button>' : ''}</div></section>`;
+  return `<section class="carta facta"><div class="fila" style="align-items:flex-start;gap:14px"><span class="bolsa g">${ico('factura')}</span><div class="crece"><h2 style="margin-bottom:4px">Tu factura de mercado</h2><p class="gris" style="margin:0">${q?.comida ? `Este mes llevas ${dinero(q.comida)} en comida${q.niv === null ? '' : `, nadando en ${NIVELES[q.niv].n}`}.` : ult ? `La última: ${esc(ult.tienda)}, ${fechaTxt(ult.f, { day: 'numeric', month: 'long' })}.` : 'Tómale foto y te digo cuánto fue en proteína, carbohidratos, fruta y verdura. Tus platos se calculan con lo que tú pagas.'}</p></div></div>${pend ? filaBorrador(pend) : ''}<div class="fila envuelve" style="margin-top:14px"><button class="bt t" data-a="factura">${ico('camara')}Leer factura</button>${l.length ? '<button class="bt" data-a="facturas">Mis facturas</button>' : ''}</div></section>`;
 }
 function cartaAhorro() {
   const c = costos(); let casa = 0, fuera = 0, n = 0;
   for (let i = 0; i < 30; i++) for (const e of dia(masDias(V.hoy, -i)).comidas) { const p = e.d && buscarPlato(e.d); if (!p || paraPedir(p)) continue; const q = costoDe(p.i, num(e.x) || 1, c); if (!q.t || q.sin) continue; casa += q.t; fuera += fueraDe(p, e.m, num(e.x) || 1, c); n++; }
-  return `<section class="carta"><h2 style="margin-bottom:4px">Tu bolsillo</h2>${n ? `<p class="gris" style="margin-bottom:12px">${plural(n, 'comida hecha en casa', 'comidas hechas en casa')} en los últimos 30 días.${fuera > casa ? ` Te ahorraste cerca de <b class="nt" style="color:var(--tinta)">${pesos$(fuera - casa)}</b>.` : ''}</p>${barras$(casa, fuera, 'En casa', 'Lo mismo por fuera')}` : '<p class="gris">Registra lo que cocinas y aquí verás cuánto te ahorras frente a comer por fuera.</p>'}<button class="lk" style="margin-top:8px" data-a="precios">Ajustar precios</button></section>`;
+  return `<section class="carta"><h2 style="margin-bottom:4px">Tu bolsillo</h2>${n ? `<p class="gris" style="margin-bottom:12px">${plural(n, 'comida hecha en casa', 'comidas hechas en casa')} en los últimos 30 días.${fuera > casa ? ` Te ahorraste cerca de <b class="nt" style="color:var(--tinta)">${dinero(fuera - casa)}</b>.` : ''}</p>${barras$(casa, fuera, 'En casa', 'Lo mismo por fuera')}` : '<p class="gris">Registra lo que cocinas y aquí verás cuánto te ahorras frente a comer por fuera.</p>'}${enlacePrecios()}</section>`;
 }
 
 /* ==================== COMIDAS ==================== */
@@ -5605,7 +5674,7 @@ const filaAlimento = k => { const a = alimento(k); return `<button data-a="alime
 
 /* ==================== AVANCE ==================== */
 const pesos = (n = 60) => [...Array(n)].map((_, i) => masDias(V.hoy, i - n + 1)).filter(f => num(doc('dia-' + f)?.peso)).map(f => ({ f, d: numDia(f), v: num(doc('dia-' + f).peso) }));
-const serie = n => [...Array(n)].map((_, i) => { const f = masDias(V.hoy, i - n + 1), d = dia(f), t = sumaTotales(d.comidas), m = metas(f); return { ...t, f, meta: m.k, metaP: m.p, reg: d.comidas.length, plan: Object.keys(planDe(f) || {}).length, agua: d.agua, sueno: d.sueno, km: d.entrenos.reduce((s, e) => s + num(e.km), 0), min: d.entrenos.reduce((s, e) => s + num(e.min), 0) }; });
+const serie = n => [...Array(n)].map((_, i) => { const f = masDias(V.hoy, i - n + 1), d = dia(f), t = totalDia(d), m = metas(f); return { ...t, f, meta: m.k, metaP: m.p, reg: d.comidas.length, plan: Object.keys(planDe(f) || {}).length, agua: d.agua, sueno: d.sueno, km: d.entrenos.reduce((s, e) => s + num(e.km), 0), min: d.entrenos.reduce((s, e) => s + num(e.min), 0) }; });
 const contado = r => r.reg > 0 && (r.f < V.hoy || r.k > r.meta * .7);
 
 function revision() {
@@ -5678,6 +5747,7 @@ function formPerfil(p) {
     <div class="campo">Estilo<div class="chips sueltos" role="radiogroup" aria-label="Estilo">${[['todo', 'De todo'], ['pescetariana', 'Pescetariana'], ['vegetariana', 'Vegetariana'], ['vegana', 'Vegana']].map(([k, t]) => radio('dieta', k, t, p.dieta || 'todo')).join('')}</div></div>
     <div class="campo">No incluir<div class="chips sueltos">${[['l', 'Lácteos'], ['g', 'Gluten'], ['h', 'Huevo'], ['p', 'Pescado y mariscos'], ['n', 'Maní y nueces'], ['s', 'Soya'], ['k', 'Cerdo'], ['c', 'Res']].map(([k, t]) => cbox('evita', k, t, (p.evita || []).includes(k))).join('')}</div></div>
     <div class="campo">En qué agua nadas<div class="chips sueltos" role="radiogroup" aria-label="En qué agua nadas">${NIVELES.map((v, i) => radio('nivel', i, `${olas(i)}${v.n}${v.s ? `&nbsp;<b class="signo">${v.s}</b>` : ''}`, nivelPlan(p) ?? 1)).join('')}</div></div>
+    <div class="campo">País y moneda de los precios<div class="chips sueltos" role="radiogroup" aria-label="País de los precios">${Object.entries(PAIS).map(([k, q]) => radio('pais', k, bandera(q.n) + q.n, perfil() ? pais() : p.pais || paisDelReloj())).join('')}</div><div class="chips sueltos" style="margin-top:8px">${cbox('usd', '1', 'Verlos en dólares', perfil() ? mios().costos?.usd : p.usd)}</div></div>
     <div class="campo">Variedad<div class="chips sueltos" role="radiogroup" aria-label="Variedad">${radio('variedad', 'practica', 'Práctica: repito y cocino menos', p.variedad || 'practica')}${radio('variedad', 'variada', 'Variada: distinto cada día', p.variedad || 'practica')}</div></div></fieldset>`;
 }
 function leerForm(fr) {
@@ -5697,8 +5767,8 @@ function verPerfil() {
   ${aj ? `<div class="aviso">${ico('alerta')}<span>Tu meta incluye un ajuste de ${aj > 0 ? '+' : ''}${aj} kcal. <button class="lk" style="min-height:0" data-a="ajustar" data-n="0">Quitar</button></span></div>` : ''}
   ${mios().no.length ? `<section class="carta"><h2 style="margin-bottom:8px">No me gustan</h2><div class="chips sueltos">${mios().no.map(id => `<button class="chip" data-a="siGusta" data-id="${esc(id)}">${esc(buscarPlato(id)?.n || id)} ${ico('x')}</button>`).join('')}</div></section>` : ''}
   ${cartaIA()}
-  <section class="carta"><h2 style="margin-bottom:6px">Tus datos</h2><p class="gris">${est === 'nube' ? 'Se guardan en tu cuenta de Claude y en este dispositivo. Los ves igual desde el celular o el computador.' : est === 'local' ? 'Se guardan solo en este dispositivo. Guarda un respaldo de vez en cuando.' : 'Este navegador no permite guardar. Descarga un respaldo antes de salir.'}</p><div class="fila envuelve" style="margin-top:12px"><button class="bt mini" data-a="respaldo">${ico('bajar')}Guardar respaldo</button><button class="bt mini" data-a="restaurar">${ico('subir')}Restaurar</button></div><button class="lk" style="color:var(--durazno2);margin-top:8px" data-a="borrarTodo">${ico('basura')}Borrar todo</button><small style="display:block;margin-top:6px">Nutrii2, versión del 28 de diciembre, 23:00</small></section>
-  <section class="carta"><details><summary>Cómo se calcula tu plan</summary><div class="pila" style="font-size:15px;padding-top:4px"><p><b>Gasto en reposo.</b> Mifflin-St Jeor con peso, estatura, edad y sexo. Si pones tu porcentaje de grasa, Katch-McArdle, que usa la masa magra. Cualquier fórmula puede fallar cerca de 10 %: por eso manda la tendencia de tu peso.</p><p><b>Ajuste por objetivo.</b> Menos 15 % o 10 % para perder grasa, más 10 % para ganar músculo. Nunca por debajo de tu gasto en reposo.</p><p><b>Proteína.</b> 1,6 g por kilo, o 1,8 al perder grasa. Está dentro del rango de 1,4 a 2,0 g de la Sociedad Internacional de Nutrición Deportiva.</p><p><b>Movimiento.</b> Se suman solo las calorías extra del ejercicio, sin las que gastarías en reposo.</p><p><b>Alimentos.</b> Arroz, arepas, pandebono, almojábana, papa criolla, yuca, plátano, ahuyama y aguacate vienen de la Tabla de Composición de Alimentos Colombianos del ICBF. Los del supermercado, del USDA FoodData Central, tomados de “Food nutrition data from TempoLife (tempolife.app)”, CC-BY-4.0. Unos pocos son aproximados de etiqueta. Una porción servida en casa puede variar bastante.${IA.PROPIA ? ' Los productos de marca salen de Open Food Facts (licencia ODbL).' : ''}</p><p><b>Precios.</b> Son una base de diciembre de 2026 en pesos colombianos, solo de los ingredientes que usas. Frescos, carnes y granos parten del boletín SIPSA del DANE para Cali, con un margen de tienda; huevo, arroz y pechuga, del Índice VISORIA de la Canasta (visoria.com.co); lácteos, panes y paquetes, de folletos de Ara y tiendas en línea. El resto son estimados. Cada plato tiene un nivel según lo que cuesta: Arroyo, Río ($) o Mar ($$). Por fuera se compara con algo del mismo nivel y la misma cantidad. El almuerzo de Río es el promedio nacional del corrientazo en octubre de 2026; los demás son estimados con cartas de cafés y restaurantes. Nunca se cuenta menos del doble de los ingredientes, porque un restaurante también cobra cocina, servicio y local.</p><p><b>En familia.</b> Todos comen el mismo plato y cada quien su porción, según la energía diaria de referencia: 2.000 kcal una mujer adulta, 2.600 un hombre adulto, 2.400 de 14 a 17 años, 1.900 de 9 a 13 y 1.500 de 4 a 8. Tu porción sí sale de tus datos. A niñas y niños no se les recortan calorías.</p><p><b>Límites.</b> Nutrii2 orienta a personas adultas sanas. No reemplaza una consulta con nutrición ni con medicina.</p></div></details></section></div></div>`;
+  <section class="carta"><h2 style="margin-bottom:6px">Tus datos</h2><p class="gris">${est === 'nube' ? 'Se guardan en tu cuenta de Claude y en este dispositivo. Los ves igual desde el celular o el computador.' : est === 'local' ? 'Se guardan solo en este dispositivo. Guarda un respaldo de vez en cuando.' : 'Este navegador no permite guardar. Descarga un respaldo antes de salir.'}</p><div class="fila envuelve" style="margin-top:12px"><button class="bt mini" data-a="respaldo">${ico('bajar')}Guardar respaldo</button><button class="bt mini" data-a="restaurar">${ico('subir')}Restaurar</button></div><button class="lk" style="color:var(--durazno2);margin-top:8px" data-a="borrarTodo">${ico('basura')}Borrar todo</button><small style="display:block;margin-top:6px">Nutrii2, versión del 29 de diciembre, 15:06</small></section>
+  <section class="carta"><details><summary>Cómo se calcula tu plan</summary><div class="pila" style="font-size:15px;padding-top:4px"><p><b>Gasto en reposo.</b> Mifflin-St Jeor con peso, estatura, edad y sexo. Si pones tu porcentaje de grasa, Katch-McArdle, que usa la masa magra. Cualquier fórmula puede fallar cerca de 10 %: por eso manda la tendencia de tu peso.</p><p><b>Ajuste por objetivo.</b> Menos 15 % o 10 % para perder grasa, más 10 % para ganar músculo. Nunca por debajo de tu gasto en reposo.</p><p><b>Proteína.</b> 1,6 g por kilo, o 1,8 al perder grasa. Está dentro del rango de 1,4 a 2,0 g de la Sociedad Internacional de Nutrición Deportiva.</p><p><b>Movimiento.</b> Se suman solo las calorías extra del ejercicio, sin las que gastarías en reposo.</p><p><b>Alimentos.</b> Arroz, arepas, pandebono, almojábana, papa criolla, yuca, plátano, ahuyama y aguacate vienen de la Tabla de Composición de Alimentos Colombianos del ICBF. Los del supermercado, del USDA FoodData Central, tomados de “Food nutrition data from TempoLife (tempolife.app)”, CC-BY-4.0. Unos pocos son aproximados de etiqueta. Una porción servida en casa puede variar bastante.${IA.PROPIA ? ' Los productos de marca salen de Open Food Facts (licencia ODbL).' : ''}</p><p><b>Precios.</b> Son de ${PAIS[pais()].n}, de fin de 2026, y solo de los ingredientes que usas. ${PAIS[pais()].cubre} % del costo de los platos sale de precios reales; el resto es estimado y sale con ≈. Para cambiar de país o de moneda, y ver cada fuente con su fecha y su margen, toca la bandera de arriba. Cada plato tiene un nivel según lo que cuesta: Arroyo, Río ($) o Mar ($$). Por fuera se compara con algo del mismo nivel y la misma cantidad. ${PAIS[pais()].menu} Los demás son estimados. Nunca se cuenta menos del doble de los ingredientes, porque un restaurante también cobra cocina, servicio y local.</p><p><b>En familia.</b> Todos comen el mismo plato y cada quien su porción, según la energía diaria de referencia: 2.000 kcal una mujer adulta, 2.600 un hombre adulto, 2.400 de 14 a 17 años, 1.900 de 9 a 13 y 1.500 de 4 a 8. Tu porción sí sale de tus datos. A niñas y niños no se les recortan calorías.</p><p><b>Límites.</b> Nutrii2 orienta a personas adultas sanas. No reemplaza una consulta con nutrición ni con medicina.</p></div></details></section></div></div>`;
 }
 
 /* ==================== BIENVENIDA ==================== */
@@ -5715,10 +5785,10 @@ const medidor = new ResizeObserver(() => graficas());
 function graficas() { const k = $('#gk'), p = $('#gp'); if (k?.clientWidth) grafBarras(k, serie(V.rango)); if (p?.clientWidth) grafPeso(p, pesos(90)); }
 function pintar() {
   const v = $('#vista'), pf = perfil();
-  const lema = pf && grupo(pf).per > 1 ? 'Nutri y tu familia, nutridos' : 'Nutri y tú, nutridos'; $('.marca .mano').textContent = lema; $('.marca').setAttribute('aria-label', 'Nutrii2, ' + lema);
+  const lema = pf && grupo(pf).per > 1 ? 'Nutri y tu familia, nutridos' : 'Nutri y tú, nutridos'; $('.marca .mano').innerHTML = lema.replace(', nutridos', '<span>, nutridos</span>'); $('.marca').classList.toggle('fam', lema.includes('familia')); $('.marca').setAttribute('aria-label', 'Nutrii2, ' + lema);
   if (pf && V.ruta === 'hoy') asegurarPlan(V.hoy);
   document.querySelectorAll('[data-a=ir]').forEach(b => { b.dataset.r === V.ruta && pf ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
-  $('.pie').classList.toggle('oculto', !pf); $('.tapa nav').classList.toggle('oculto', !pf); $('.tapa .solo-ancho').classList.toggle('oculto', !pf); $('.tapa .redondo').classList.toggle('oculto', !pf);
+  $('.pie').classList.toggle('oculto', !pf); $('.tapa nav').classList.toggle('oculto', !pf); $('.tapa .solo-ancho').classList.toggle('oculto', !pf); $('.tapa .redondo').classList.toggle('oculto', !pf); botonPais(pf);
   const foco = document.activeElement?.id, sel = document.activeElement?.selectionStart;
   v.innerHTML = !pf ? verBienvenida() : (pf.ejemplo ? `<div class="aviso entre envuelve" style="margin-bottom:16px"><span>Estás viendo un perfil de ejemplo.</span><button class="bt mini t" data-a="misDatos">Poner mis datos</button></div>` : '') + VISTAS[V.ruta]();
   if (foco && v.contains($('#' + CSS.escape(foco)))) { const e = $('#' + CSS.escape(foco)); e.focus({ preventScroll: true }); try { if (sel != null) e.setSelectionRange(sel, sel); } catch {} }
@@ -5761,15 +5831,17 @@ function informeDe(f) {
     { q: 'agua', n: 'Agua', v: d.agua ? `${N(d.agua)} de ${N(m.agua)} ml` : 'sin anotar', r: d.agua / m.agua, e: d.agua ? nivel(d.agua / m.agua) : null },
     { q: 'mov', n: 'Movimiento', v: min ? `${N(min)} min` : 'sin anotar', e: min ? 2 : null },
     { q: 'sueno', n: 'Sueño', v: d.sueno == null ? 'sin anotar' : `${N(d.sueno, 1)} h`, e: d.sueno == null ? null : d.sueno >= 7 ? 2 : d.sueno >= 6 ? 1 : 0 },
+    ...(copasDe(d).length ? [{ q: 'copas', n: 'Copas', v: `${copasTxt(d)}, ${N(totCopas(d).k)} kcal`, e: null }] : []),
     ...(hs.length && hh ? [{ q: 'hab', n: 'Hábitos', v: `${hh} de ${hs.length}`, e: hh / hs.length >= .6 ? 2 : 1 }] : []),
   ];
   const de = q => filas.find(x => x.q === q), con = filas.filter(x => x.e !== null), ok = con.filter(x => x.e === 2);
-  const BIEN = { p: `llegaste a tu proteína (${N(t.p)} g)`, fv: `comiste ${N(t.fv)} g de fruta y verdura`, k: 'comiste lo que tu cuerpo necesitaba', f: `sumaste ${N(t.f)} g de fibra`, agua: 'tomaste tu agua completa', mov: `te moviste ${N(min)} minutos`, sueno: `dormiste ${N(d.sueno, 1)} horas`, hab: `cumpliste ${hh} de tus hábitos` };
+  const BIEN = { p: `llegaste a tu proteína (${N(t.p)} g)`, fv: `comiste ${N(t.fv)} g de fruta y verdura`, k: numCopas(d) ? 'tu energía quedó cerca de tu meta' : 'comiste lo que tu cuerpo necesitaba', f: `sumaste ${N(t.f)} g de fibra`, agua: 'tomaste tu agua completa', mov: `te moviste ${N(min)} minutos`, sueno: `dormiste ${N(d.sueno, 1)} horas`, hab: `cumpliste ${hh} de tus hábitos` };
   const buenas = ['p', 'fv', 'k', 'f', 'mov', 'agua', 'sueno', 'hab'].filter(q => de(q)?.e === 2).slice(0, 2).map(q => BIEN[q]);
   const lista = buenas.join(' y '), bien = lista ? lista[0].toUpperCase() + lista.slice(1) + '.' : va ? 'Ya empezaste a anotar, y eso ayuda a conocerte.' : 'Anotaste lo que comiste, y eso ya ayuda a conocerte.';
   /* Una sola idea: primero la energía si faltó mucha; si no, lo que quedó más corto. */
   let idea, plato = null; const falta = ['p', 'fv', 'f'].map(de).filter(x => x.e !== null && x.e < 2).sort((a, b) => a.r - b.r)[0];
   if (va) idea = `Si sigues tu plan, cierras en ${N(fin.k)} kcal, con ${N(fin.p)} g de proteína y ${N(fin.fv)} g de fruta y verdura.`;
+  else if (numCopas(d) >= 3) idea = 'Arranca con agua y un desayuno completo. No te saltes comidas para compensar.';
   else if (rk < .7) idea = 'Anotaste bastante menos de tu meta. Si comiste algo más, agrégalo. Si no, no te saltes comidas: tu cuerpo necesita esa energía.';
   else if (rk > 1.25) idea = 'Un día no cambia la semana. Sigue tu plan normal, sin saltarte nada para compensar.';
   else if (falta) {
@@ -5783,7 +5855,7 @@ function informeDe(f) {
   let casa = 0, fuera = 0; for (const c of d.comidas) { const p = c.d && !c.ing && buscarPlato(c.d); if (!p || paraPedir(p)) continue; casa += costoDe(p.i, c.x || 1).t; fuera += fueraDe(p, c.m, c.x || 1); }
   const r = con.length ? ok.length / con.length : 0;
   return { d, t, va, filas, bien, idea, plato, casa, ahorro: fuera - casa, animo: d.sueno && d.sueno < 6 ? 'sueno' : r >= .5 || va ? 'feliz' : 'bien',
-    titulo: va ? 'Vas bien, todavía queda día' : rk > 1.25 ? 'Un día más cargado, y no pasa nada' : r >= .7 ? 'Un día bien nutrido' : r >= .4 ? 'Un buen día, con algo por sumar' : 'Un día tranquilo, seguimos sumando' };
+    titulo: va ? 'Vas bien, todavía queda día' : rk > 1.25 ? numCopas(d) >= 3 ? 'Un día más cargado' : 'Un día más cargado, y no pasa nada' : r >= .7 ? 'Un día bien nutrido' : r >= .4 ? 'Un buen día, con algo por sumar' : 'Un día tranquilo, seguimos sumando' };
 }
 const fechaDe = f => fechaTxt(f, { weekday: 'long', day: 'numeric', month: 'long' });
 /* x = {f} */
@@ -5793,13 +5865,118 @@ function hojaInforme(x) {
     <div class="inf nt">${q.filas.map(z => `<div class="e${z.e ?? 'x'}"><i aria-hidden="true">${z.e === 2 ? ico('ok') : ''}</i><span><b>${z.n}</b><small>${z.v}</small></span><em>${z.e === null ? (q.va && z.r > 0 ? 'En camino' : '') : z.q === 'k' && z.r > 1.1 ? (z.e ? 'Un poco más' : 'De más') : dice[z.e]}</em></div>`).join('')}</div>
     <div class="infc"><h3>Lo mejor</h3><p>${esc(q.bien)}</p></div>
     <div class="infc b"><h3>${q.va ? 'Lo que queda' : x.f === V.hoy ? 'Para mañana' : 'Para la próxima'}</h3><p>${esc(q.idea)}</p>${q.plato ? `<button class="bt mini" data-a="plato" data-id="${esc(q.plato.id)}">Ver el plato</button>` : ''}</div>
-    ${q.ahorro > 0 ? `<p class="gris nt">Tus platos en casa costaron cerca de ${pesos$(q.casa)}. Por fuera serían unos ${pesos$(q.casa + q.ahorro)}.</p>` : ''}`,
+    ${q.ahorro > 0 ? `<p class="gris nt">Tus platos en casa costaron cerca de ${dinero(q.casa)}. Por fuera serían unos ${dinero(q.casa + q.ahorro)}.</p>` : ''}`,
     p: `<button class="bt" data-a="infDia">${ico('lapiz')}Lo que comí</button><button class="bt t" data-a="infCompartir">${ico('subir')}Compartir</button>` };
 }
 function textoInforme(f) {
   const q = informeDe(f), v = k => q.filas.find(z => z.q === k).v;
   return `🦦 ${q.va ? 'Así va mi día' : 'Mi día'} con Nutri, ${fechaDe(f)}\n\nCalorías: ${v('k')}\nProteína: ${v('p')}\nFruta y verdura: ${v('fv')}\n${q.d.agua ? `Agua: ${v('agua')}\n` : ''}\nLo mejor: ${q.bien}\n${q.va ? '' : `Para mañana: ${q.idea}\n`}\nNutrii2 · Nutri y tú, nutridos`;
 }
+
+/* ==========================================================================
+   6c · COPAS
+   Cerveza, vino, cócteles y tragos. Se tocan como los vasos de agua, suman su
+   energía al día y no se califican: anotar es para conocerse, no para regañarse.
+   Calorías por copa: MedlinePlus (tabla de bebidas alcohólicas) y la tabla de
+   alimentos de la app. Las que llevan ≈ son estimadas por sus ingredientes.
+   ========================================================================== */
+const GRUPOS_COPA = { cer: 'Cervezas', vin: 'Vinos', coc: 'Cócteles', tra: 'Tragos' };
+/* id: [nombre, grupo, ml, dibujo, kcal, proteína, carbos, grasa, ≈, sin alcohol] */
+const COPAS = {
+  cerveza: ['Cerveza', 'cer', 330, 'jarra F2B844', 142, 1.6, 11.9, 0],
+  ligera: ['Cerveza ligera', 'cer', 330, 'jarra F8DC84', 96, .7, 5.3, 0],
+  michelada: ['Michelada', 'cer', 330, 'jarra D9764A sal limon', 165, 1.8, 15, 0, 1],
+  refajo: ['Refajo', 'cer', 330, 'jarra E88A3C', 141, .8, 24, 0, 1],
+  sinalcohol: ['Cerveza sin alcohol', 'cer', 330, 'jarra F6CF7A', 80, .7, 17, 0, 1, 1],
+  tinto: ['Vino tinto', 'vin', 150, 'copa 9C3B52', 128, .1, 3.9, 0],
+  blanco: ['Vino blanco', 'vin', 150, 'copa F3E3A0', 123, .1, 3.9, 0],
+  espumoso: ['Vino espumoso', 'vin', 120, 'flauta F6DE96 burbujas', 90, .1, 2, 0, 1],
+  sangria: ['Sangría', 'vin', 180, 'copa C4495A naranja', 160, .3, 16, 0, 1],
+  mojito: ['Mojito', 'coc', 180, 'alto DDEBC0 menta limon', 143, 0, 11, 0],
+  margarita: ['Margarita', 'coc', 120, 'marga DCE7A4 sal limon', 168, 0, 17, 0],
+  pinacolada: ['Piña colada', 'coc', 210, 'huracan FFF3CF pina', 380, 1, 58, 4.5],
+  gintonic: ['Gin tonic', 'coc', 210, 'balon E3F0F0 limon burbujas', 189, 0, 19, 0],
+  cubalibre: ['Cuba libre', 'coc', 240, 'alto 8A5238 limon', 185, 0, 21, 0],
+  daiquiri: ['Daiquirí', 'coc', 80, 'martini F5B7A8 limon', 137, 0, 9, 0],
+  cosmo: ['Cosmopolitan', 'coc', 80, 'martini EE8C98 naranja', 146, 0, 12, 0],
+  spritz: ['Spritz de naranja', 'coc', 180, 'balon F49A52 naranja', 150, 0, 14, 0, 1],
+  sunrise: ['Tequila sunrise', 'coc', 210, 'alto F5A348 cereza', 232, .5, 33, 0],
+  sour: ['Whisky sour', 'coc', 90, 'corto EDC06A cereza', 125, 0, 7, 0],
+  canelazo: ['Canelazo', 'coc', 200, 'pocillo C98B4E', 150, 0, 19, 0, 1],
+  otro: ['Otro cóctel', 'coc', 200, 'martini B9D8D6 cereza', 190, 0, 20, 0, 1],
+  aguardiente: ['Aguardiente', 'tra', 45, 'shot E8F1EF', 75, 0, .5, 0, 1],
+  ron: ['Ron', 'tra', 45, 'shot D08A4A', 104, 0, 0, 0],
+  whisky: ['Whisky', 'tra', 45, 'corto DE9F4E', 104, 0, 0, 0],
+  tequila: ['Tequila', 'tra', 45, 'shot F3E0A2 limon', 104, 0, 0, 0],
+  vodka: ['Vodka o ginebra', 'tra', 45, 'shot EAF1F4', 104, 0, 0, 0],
+};
+/* Cada vaso: [contorno, líquido, pie, y del borde, x del borde derecho] */
+const VASO_COPA = {
+  jarra: ['M8 11h19v27q-9.500 2-19 0Z', 'M9.500 15h16v22q-8 1.600-16 0Z', 'M27 17h4q3 0 3 3v9q0 3-3 3h-4', 11, 25],
+  copa: ['M11 6h18q2.500 16-9 17.500Q8.500 22 11 6Z', 'M10.900 13h18.200q-.6 8.600-9.100 9.400-8.500-.8-9.100-9.400Z', 'M20 23.500V37M13 38h14', 6, 28],
+  flauta: ['M15 4h10q1.500 19-5 21-6.500-2-5-21Z', 'M15.400 9h9.200q.3 14-4.600 15.100Q15.100 23 15.400 9Z', 'M20 25v12M14 38h12', 4, 25],
+  alto: ['M11 8h18l-2 30q-7 2-14 0Z', 'M12 13h16l-1.700 24q-6.300 1.700-12.600 0Z', 'M23 26 28 2', 8, 28],
+  marga: ['M6 10h28q-1.500 7.500-8.500 8.500-1 6-5.500 6t-5.500-6Q7.500 17.500 6 10Z', 'M7.600 12.800h24.800q-2 4.300-7.900 4.900-.6 5.800-4.500 5.800t-4.500-5.800q-5.900-.6-7.900-4.900Z', 'M20 24.500V37M13 38h14', 10, 32],
+  huracan: ['M12.500 7h15q-1.500 7 .5 12.500 2 9.500-8 10.500-10-1-8-10.500 2-5.500.5-12.500Z', 'M13.300 11h13.400q-.6 5 .6 9 1.500 8-7.300 9-8.800-1-7.300-9 1.200-4 .6-9Z', 'M20 30v7M13 38h14M22 20 26 2', 7, 27],
+  balon: ['M10 8h20q4 16.500-10 18Q6 24.500 10 8Z', 'M9.200 14h21.600q.6 10-10.800 11Q8.600 24 9.200 14Z', 'M20 26v11M13 38h14', 8, 30],
+  martini: ['M6 9h28L20 25Z', 'M9.200 12.500h21.600L20 24.200Z', 'M20 25v12M13 38h14', 9, 31],
+  corto: ['M9 16h22l-2 21q-9 2-18 0Z', 'M10.200 23h19.600l-1.300 13.200q-8.500 1.600-17 0Z', '', 16, 29],
+  shot: ['M12.500 17h15l-2 20q-5.500 1.500-11 0Z', 'M13.400 21.500h13.200l-1.500 14.600q-5.100 1.200-10.200 0Z', '', 17, 26],
+  pocillo: ['M6 16h22q0 19-7 20h-8q-7-1-7-20Z', 'M7.200 19.500h19.600q-1 15-6.300 15.500h-7q-5.300-.5-6.300-15.500Z', 'M28 19q7-1 6.500 5-.5 5.500-8 5.500M6 39h22', 16, 26],
+};
+const _cop = new Map();
+function dibCopa(id, lleno = true) {
+  const k = id + lleno; if (_cop.has(k)) return _cop.get(k);
+  const [f, col, ...ad] = COPAS[id][3].split(' '), [c, l, pie, y, x] = VASO_COPA[f], tr = `fill="none" stroke="#2E3A59" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" ${lleno ? '' : 'stroke-opacity=".45"'}`, si = q => ad.includes(q);
+  const rueda = (a, b) => `<circle cx="${x}" cy="${y + 1}" r="5.200" fill="${a}" stroke="#2E3A59" stroke-width="1.300"/><circle cx="${x}" cy="${y + 1}" r="3.300" fill="${b}"/><path d="M${x} ${y - 2.200}v6.400M${x - 3} ${y - .600}l6 3.200M${x + 3} ${y - .600}l-6 3.200" stroke="#FFFDF6" stroke-width=".9"/>`;
+  let ex = '';
+  if (lleno) {
+    if (f === 'jarra') ex += '<path d="M7.500 14q-2-4 2-5 1-4 5-2.500 3-3.500 6.500-.3 4.500-1 5 3 3 2.500 0 5.300-3 1.600-4.500-.5-2 3-5 .8-2 2.400-4.500.2-2.500 1.500-4.500-1Z" fill="#FFFDF6" stroke="#2E3A59" stroke-width="1.500" stroke-linejoin="round"/><path d="M13 21v10M18 21v11" stroke="#FFFDF6" stroke-opacity=".6" stroke-width="1.500" stroke-linecap="round"/>';
+    if (['alto', 'corto', 'balon'].includes(f)) ex += `<path d="M${f === 'corto' ? '13.500 24' : f === 'alto' ? '14.500 15.500' : '13.500 15.500'}l5.500-1 1 5.500-5.500 1ZM${f === 'corto' ? '21 27' : f === 'alto' ? '18.500 24' : '21 17.500'}l5-.6.6 5-5 .7Z" fill="#fff" fill-opacity=".62"/>`;
+    if (si('burbujas')) ex += '<g fill="#fff" fill-opacity=".9"><circle cx="18" cy="18" r="1"/><circle cx="21.500" cy="14.500" r="1"/><circle cx="20.500" cy="21" r=".9"/></g>';
+    if (si('menta')) ex += `<path d="M13 9q-6-1-6-6 5-1 7 4 0-6 4-7 3 4-2 9Z" fill="#8FBF7A" stroke="#2E3A59" stroke-width="1.200" stroke-linejoin="round"/>`;
+    if (si('limon')) ex += rueda('#A9CB6B', '#E4F0B4'); if (si('naranja')) ex += rueda('#F2994A', '#FBD08F');
+    if (si('pina')) ex += '<path d="M24 9l9-5 2 7-7 3Z" fill="#F8D768" stroke="#2E3A59" stroke-width="1.300" stroke-linejoin="round"/><path d="M33 4q0-4 3-3M33 4q3-2 5 0" fill="none" stroke="#5F9A58" stroke-width="1.700" stroke-linecap="round"/>';
+    if (si('cereza')) ex += `<path d="M${x - 4} ${y - 1}q1-5 5-6" fill="none" stroke="#5F9A58" stroke-width="1.400" stroke-linecap="round"/><circle cx="${x - 4.500}" cy="${y + 1.500}" r="3.100" fill="#D9485A" stroke="#2E3A59" stroke-width="1.200"/>`;
+    if (f === 'pocillo') ex += '<path d="M12.500 12q-2.500-2.500 0-5.500M20 12q-2.500-2.500 0-5.500" fill="none" stroke="#B9A08C" stroke-width="1.500" stroke-linecap="round"/>';
+  }
+  const sal = lleno && si('sal') ? `<path d="M${f === 'marga' ? '6.500 10h27' : '8.500 10.500h18'}" stroke="#fff" stroke-width="3" stroke-dasharray=".5 3" stroke-linecap="round"/>` : '';
+  const s = `<svg viewBox="0 0 40 42" aria-hidden="true">${pie ? `<path d="${pie}" ${tr}/>` : ''}<path d="${c}" fill="#fff"/>${lleno ? `<path d="${l}" fill="#${col}"/>` : ''}<path d="${c}" ${tr}/>${ex}${sal}</svg>`;
+  _cop.set(k, s); return s;
+}
+
+const mayor = () => !(num(perfil()?.edad) > 0 && num(perfil().edad) < 18);
+/* [[id, cuántas]] en el orden de la carta, y sus totales. */
+const copasDe = d => Object.keys(COPAS).filter(i => num(d.copas?.[i]) > 0).map(i => [i, num(d.copas[i])]);
+const totCopa = (i, n = 1) => { const [, , , , k, p, c, g] = COPAS[i]; return { k: k * n, p: p * n, c: c * n, g: g * n, f: 0, fv: 0 }; };
+const totCopas = d => sumaTotales(copasDe(d).map(([i, n]) => totCopa(i, n)));
+const numCopas = d => copasDe(d).reduce((s, [i, n]) => s + (COPAS[i][9] ? 0 : n), 0);
+const totalDia = d => sumaTotales([...d.comidas, totCopas(d)]);
+const copasTxt = d => { const n = numCopas(d), l = copasDe(d); return !l.length ? '' : n ? plural(n, 'copa', 'copas') : 'sin alcohol'; };
+
+function bloqueCopas(f, d) {
+  if (!mayor()) return ''; const l = copasDe(d), n = numCopas(d);
+  return `<hr style="margin:12px 0"><div class="entre" style="margin-bottom:4px"><h2>Copas</h2><span class="nt gris">${l.length ? `${copasTxt(d)} · ${N(totCopas(d).k)} kcal` : 'sin anotar'}</span></div>
+    <div class="vasos tazas copas">${l.flatMap(([i, q]) => [...Array(q)].map(() => `<button data-a="copaQuita" data-id="${i}" aria-pressed="true" aria-label="${COPAS[i][0]}, quitar una">${dibCopa(i)}</button>`)).join('')}<button data-a="copaPon" data-id="cerveza" aria-pressed="false" aria-label="Anotar una cerveza">${dibCopa('cerveza', false)}</button><button data-a="copaPon" data-id="tinto" aria-pressed="false" aria-label="Anotar una copa de vino">${dibCopa('tinto', false)}</button><button data-a="copas" data-f="${f}" data-g="coc" aria-label="Elegir un cóctel">${dibCopa('margarita', false)}</button><button data-a="copas" data-f="${f}" aria-label="Ver todas las bebidas">${ico('mas')}</button></div>
+    ${l.length ? '' : '<p class="gris" style="font-size:15px;margin-top:4px">Toca la cerveza o el vino para anotar. En el más están los cócteles y los tragos.</p>'}
+    ${f === V.hoy && n >= 4 ? `<p class="aviso" style="margin-top:10px">${ico('alerta')}<span>Ya van varias. Come algo, toma agua y, si sales, que maneje alguien que no haya tomado.</span></p>` : ''}
+    ${n && perfil().especial ? avisoCopas() : ''}`;
+}
+const avisoCopas = () => `<p class="aviso" style="margin-top:10px">${ico('alerta')}<span>En el embarazo lo más seguro es no tomar alcohol. Si estás en lactancia, tienes una condición médica o tomas medicinas, pregúntale a tu profesional de salud.</span></p>`;
+
+/* La carta de bebidas. x = {f, g} */
+function hojaCopas(x) {
+  const d = dia(x.f), l = copasDe(d), sem = [...Array(7)].reduce((s, _, i) => s + numCopas(dia(masDias(V.hoy, -i))), 0), cg = g => l.reduce((s, [i, n]) => s + (COPAS[i][1] === g ? n : 0), 0);
+  return { t: x.f === V.hoy ? '¿Qué te tomaste?' : `Copas del ${fechaTxt(x.f, { day: 'numeric', month: 'long' })}`, c: `${perfil().especial ? avisoCopas().replace('margin-top:10px', '') : ''}
+    <div class="tipos" role="group" aria-label="Tipo de bebida">${Object.entries(GRUPOS_COPA).map(([g, n]) => `<button type="button" class="chip" data-a="copaGrupo" data-g="${g}" aria-pressed="${g === x.g}">${n}${cg(g) ? `<b class="nt">${cg(g)}</b>` : ''}</button>`).join('')}</div>
+    <div class="lista carta-copas">${Object.entries(COPAS).filter(([, v]) => v[1] === x.g).map(([i, [n, , ml, , k, , , , ap]]) => { const q = num(d.copas[i]); return `<div>${dibCopa(i)}<span><b>${n}</b><small class="nt">${ml} ml · ${ap ? '≈ ' : ''}${N(k)} kcal</small></span><div class="fila" style="gap:0"><button class="icb" data-a="copaMenos" data-id="${i}" aria-label="Quitar: ${n}" ${q ? '' : 'disabled style="opacity:.3"'}>${ico('menos')}</button><b class="nt cuantas" aria-live="polite">${q}</b><button class="icb" data-a="copaMas" data-id="${i}" aria-label="Agregar: ${n}" ${q >= 20 ? 'disabled style="opacity:.3"' : ''}>${ico('mas')}</button></div></div>`; }).join('')}</div>
+    <p class="nt"><b>${l.length ? `${x.f === V.hoy ? 'Hoy' : 'Ese día'}: ${copasTxt(d)}, ${N(totCopas(d).k)} kcal.` : 'Nada anotado.'}</b>${sem ? ` En los últimos 7 días: ${plural(sem, 'copa', 'copas')}.${sem >= 8 ? ' Si quieres bajarle, escoge un par de días sin alcohol.' : ''}` : ''}</p>
+    <p class="gris" style="font-size:15px">Las calorías cambian con la receta y el tamaño del vaso. Para la salud, entre menos alcohol, mejor. Si tomas, come algo, alterna con agua y no manejes.</p>`, p: '<button class="bt t" data-a="volverHoja">Listo</button>' };
+}
+/* Suma o quita n copas de un tipo en el día f. */
+function moverCopa(f, id, n) { editarDia(f, q => { const v = lim(num(q.copas[id]) + n, 0, 20); if (v) q.copas[id] = v; else delete q.copas[id]; }); }
+/* En el detalle del día, cada bebida con lo que aporta. */
+const filaCopa = (q, u, col, tot) => ([i, n]) => { const v = totCopa(i, n)[q], pct = tot ? Math.round(v / tot * 100) : 0; return `<article class="comio copa"><button class="arte" data-a="copas" data-g="${COPAS[i][1]}" tabindex="-1" aria-hidden="true">${dibCopa(i)}</button><button class="txt" data-a="copas" data-g="${COPAS[i][1]}"><span class="mano">copas</span><h3>${COPAS[i][0]}</h3><small class="nt">${plural(n, ...{ cer: ['vaso', 'vasos'], tra: ['trago', 'tragos'] }[COPAS[i][1]] || ['copa', 'copas'])} de ${COPAS[i][2]} ml</small></button><button class="icb" data-a="copas" data-g="${COPAS[i][1]}" aria-label="Editar ${COPAS[i][0]}">${ico('lapiz')}</button><div class="parte nt"><b>${N(v)} ${u}</b>${barra(v, tot, `var(${col})`, COPAS[i][0])}<span>${pct} %</span></div></article>`; };
 
 /* ==========================================================================
    7 · HOJAS  (paneles que suben desde abajo)
@@ -5848,10 +6025,10 @@ function tresOpciones(p, x) {
 /* Cuánto cuesta hacerlo en casa y cuánto lo mismo por fuera. */
 function bloqueCosto(p, x, g = SOLO) {
   const c = costos(), n = nivelDe(p), k = TIPO_MOMENTO[x.m], m = p.m.split(' ').includes(k) ? k : momentoDe(p), f = fueraGrupo(p, m, x.x, g, c), xx = x.x * g.eq;
-  if (paraPedir(p)) return `<section class="costo"><p><b>Por fuera cuesta cerca de ${pesos$(f)}.</b> Es la referencia con la que comparamos los almuerzos de nivel Río.</p><button class="lk" data-a="precios">Cambiar por lo que pagas tú</button></section>`;
+  if (paraPedir(p)) return `<section class="costo"><p><b>Por fuera cuesta cerca de ${dinero(f)}.</b> Es la referencia con la que comparamos los almuerzos de nivel Río.</p><button class="lk" data-a="precios">Cambiar por lo que pagas tú</button></section>`;
   const { t, sin } = costoDe(p.i, xx, c); if (!t) return '';
-  return `<section class="costo"><p class="nt"><b>${f - t > 500 ? `Hacerlo en casa ${g.per > 1 ? 'les' : 'te'} ahorra cerca de ${pesos$(f - t)}.` : 'Con lo que pagas por fuera, sale parecido. Mira la opción de un nivel más abajo.'}</b></p>${barras$(t, f, 'En casa', `${AFUERA[m][n]}${g.per > 1 ? `, para ${g.per}` : x.x > 1 ? `, ${porTxt(x.x)}` : ''}`)}
-    <details><summary>Ver de dónde sale</summary><div class="lista precios">${p.i.map(([r, gr]) => { const q = alimento(r), v = costoIng(r, gr * xx, c); return q ? `<button ${q.id ? `data-a="precio" data-id="${q.id}"` : 'disabled'}>${arteAlimento(q.id || 'x')}<span><b>${esc(q.n)}</b><small>${N(gr * xx)} g${q.id && precioDe(q.id, c) ? ` · ${pesos$(precioDe(q.id, c))} por ${unidadPrecio(q)}` : ''}</small></span><span class="num nt">${v === null ? 'sin precio' : pesos$(v)}</span></button>` : ''; }).join('')}</div><p><small>Toca un ingrediente para poner lo que pagas tú. ${sin ? 'Falta el precio de alguno. ' : ''}Solo ingredientes, por lo que usas. Sin gas ni condimentos.</small></p></details></section>`;
+  return `<section class="costo"><p class="nt"><b>${f - t > PAIS[c.pa].chico ? `Hacerlo en casa ${g.per > 1 ? 'les' : 'te'} ahorra cerca de ${dinero(f - t)}.` : 'Con lo que pagas por fuera, sale parecido. Mira la opción de un nivel más abajo.'}</b></p>${barras$(t, f, 'En casa', `${PAIS[c.pa].afuera[m][n]}${g.per > 1 ? `, para ${g.per}` : x.x > 1 ? `, ${porTxt(x.x)}` : ''}`)}
+    <details><summary>Ver de dónde sale</summary><div class="lista precios">${p.i.map(([r, gr]) => { const q = alimento(r), v = costoIng(r, gr * xx, c); return q ? `<button ${q.id ? `data-a="precio" data-id="${q.id}"` : 'disabled'}>${arteAlimento(q.id || 'x')}<span><b>${esc(q.n)}</b><small>${N(gr * xx)} g${q.id && precioDe(q.id, c) ? ` · ${esFirme(q.id, c) ? '' : '≈ '}${dinero(precioDe(q.id, c), c)} por ${unidadPrecio(q)}` : ''}</small></span><span class="num nt">${v === null ? 'sin precio' : dinero(v)}</span></button>` : ''; }).join('')}</div><p><small>Toca un ingrediente para poner lo que pagas tú. ${sin ? 'Falta el precio de alguno. ' : ''}${(z => z === null ? '' : z > .995 ? 'Todo sale de precios reales. ' : `${N(z * 100)} % de este costo sale de precios reales; los que llevan ≈ son estimados. `)(parteReal([[p.i, 1]], c))}Solo ingredientes, por lo que usas. Sin gas ni condimentos.</small></p></details></section>`;
 }
 /* Quién más come en casa. */
 function hojaFamilia() {
@@ -5863,18 +6040,39 @@ function hojaFamilia() {
 }
 /* Cuántas comidas al día. */
 const hojaComidasDia = () => ({ t: 'Comidas al día', c: `<div class="opciones">${[[3, 'Desayuno, almuerzo y cena'], [4, 'Las tres, más una media tarde'], [5, 'Las tres, más media mañana y media tarde']].map(([n, t]) => `<button data-a="ponComidas" data-n="${n}" aria-pressed="${(perfil().comidas || 4) === n}"><b class="nt">${n}</b><span>${t}</span></button>`).join('')}</div><p class="gris">Las calorías del día son las mismas: solo cambia en cuántos momentos se reparten. Lo que ya registraste hoy se queda.</p>` });
+/* De dónde sale el precio de un alimento, en una frase. */
+function origenPrecio(id, c) {
+  const d = PAIS[c.pa], q = datoDe(id, c.pa), F = d.fuentes, van = q.lo === q.hi ? `a ${dinero(q.lo, c)}` : `entre ${dinero(q.lo, c)} y ${dinero(q.hi, c)}`;
+  if (q.t === 'o') return `Es el promedio oficial de ${F.o[0]}: ${F.o[1]}.${q.n && q.lo ? ` En ${F.t[0]} lo vi ${van}.` : ''}`;
+  if (q.t === 't') return q.n > 1 ? `Es la mediana de ${q.n} precios en ${F.t[0]}, ${F.t[1]}. Los vi ${van}.` : `Es un solo precio, en ${F.t[0]}, ${F.t[1]}.`;
+  if (q.t === 'p') return `${F.p[0]}, ${F.p[1]}.`;
+  return `No lo encontré en ${d.n}: lo calculo con lo que cuesta en los otros países. Así suele fallar cerca de ${d.err} %.`;
+}
+const lineaFuentes = (pct, txt) => `<div class="firme"><p class="nt"><b>${N(pct)} %</b> ${txt}.</p>${barra(pct, 100, 'var(--turq2)', 'Costo con precio real')}<button type="button" class="lk" data-a="fuentes">Ver las fuentes y la precisión</button></div>`;
+/* Fuentes, precisión y método, en un solo lugar. */
+function hojaFuentes() {
+  const c = costos(), d = PAIS[c.pa], T = Object.values(PRE_PAIS[c.pa]), cu = t => T.filter(q => q.t === t).length, mios$ = Object.keys(c.pre).length;
+  const fila = (n, det, k, url) => `<div class="fuente"><span><b>${url ? `<a href="${url}" target="_blank" rel="noopener">${n}</a>` : n}</b><small>${det}</small></span><span class="nt"><b>${N(k)}</b><small>${k === 1 ? 'alimento' : 'alimentos'}</small></span></div>`;
+  return { t: 'De dónde salen los precios', c: `<div class="fila">${bandera(d.n, 'g')}<b>${d.n}</b></div><div class="firme"><p class="nt"><b>${d.cubre} %</b> del costo de los ${N(PLATOS.length)} platos sale de precios reales. El resto es estimado y sale con ≈.</p>${barra(d.cubre, 100, 'var(--turq2)', 'Costo con precio real')}</div>
+    <div><h3>Fuentes</h3>${['o', 't', 'p'].filter(t => d.fuentes[t]).map(t => fila(d.fuentes[t][0], (t === 'o' ? 'Promedio oficial. ' : '') + d.fuentes[t][1][0].toUpperCase() + d.fuentes[t][1].slice(1) + (z => t === 't' && z ? `. ${z} con un solo precio` : '')(T.filter(q => q.t === 't' && q.n < 2).length), cu(t), d.fuentes[t][2])).join('')}${mios$ ? fila('Tus precios y tus facturas', 'Lo que pagas tú manda sobre los demás', mios$) : ''}${fila('Estimados ≈', `Son el ${100 - d.cubre} % del costo de los platos`, cu('e'))}</div>
+    <div><h3>Qué tan precisos son</h3><ul class="dicta"><li>${d.contraste ? `Comparé ${d.contraste[1]} alimentos de supermercado con la cifra ${d.contraste[0]}: la diferencia típica es de ${d.contraste[2]} %.` : `Todavía no tengo una cifra oficial por kilo al consumidor de ${d.n} para comparar.`}</li><li>Un alimento con ≈ suele fallar cerca de ${d.err} %, y en 8 de cada 10 casos menos de ${d.err8} %. Lo medí escondiendo cada precio real y calculándolo.</li></ul></div>
+    <div><h3>Cómo se calculan</h3><ul class="dicta"><li>Paso varias marcas del mismo alimento a precio por kilo, litro o unidad y uso la mediana, la del medio. Así una marca muy cara o una promoción no lo mueve.${d.extra ? ` ${d.extra}` : ''}</li><li>Lo que falta lo calculo con el método país-producto, el que usa el Banco Mundial para comparar precios entre países.</li><li>${d.plazaDe} Domicilio es un supuesto: 25 % más.</li><li>Por fuera: ${d.menu[0].toLowerCase() + d.menu.slice(1)} Desayuno, media tarde y cena son estimados.</li></ul></div>
+    <div class="aviso">${ico('hoja')}<span>No mide la diferencia entre ciudades ni lo que cambie después de esas fechas. Con tus facturas, la app usa lo que pagas tú.</span></div>`.replace(/ ([%≈])/g, '\u00a0$1'), p: '<button class="bt t" data-a="volverHoja">Listo</button>' };
+}
 /* Precio de un ingrediente. x = {id} */
 function hojaPrecio(x) {
-  const a = alimento(x.id), c = costos(), u = unidadPrecio(a), base = PRECIOS[x.id];
-  return { t: a.n, c: `<form id="fprecio" data-s="precio" class="pila"><label class="campo">Lo que pagas por ${u}, en pesos<input class="en" id="pr-v" type="number" inputmode="numeric" min="1" max="2000000" value="${Math.round(precioDe(x.id, c) || 0) || ''}" required></label></form><p class="gris nt">${base ? `Referencia: ${pesos$(base)} por ${u}${a.compra === 'u' ? ` de unos ${N(a.med[0])} g` : ''}.` : ''} Si te sale por libra, multiplícalo por 2.</p>${c.pre[x.id] ? '<button class="lk" data-a="precioBase">Volver al precio de referencia</button>' : ''}`, p: `<button class="bt t" form="fprecio">${ico('ok')}Guardar precio</button>` };
+  const a = alimento(x.id), c = costos(), u = unidadPrecio(a), base = precioBase(x.id, c.pa), d = PAIS[c.pa];
+  return { t: a.n, c: `<form id="fprecio" data-s="precio" class="pila"><label class="campo">Lo que pagas por ${u}, en ${monedaTxt(c)}<input class="en" id="pr-v" type="number" ${teclado(c)} max="2000000" value="${enCampo(precioDe(x.id, c), c)}" required></label></form><p class="gris nt">${base ? `${esReal(x.id, c.pa) ? 'Referencia' : 'Estimado'}: ${dinero(base)} por ${u}${a.compra === 'u' ? ` de unos ${N(a.med[0])} g` : ''}. ${origenPrecio(x.id, c)}` : ''}${d.libra && u === 'kilo' ? ` Si te sale por libra, multiplícalo por ${N(d.libra, 1)}.` : ''}</p>${c.pre[x.id] ? '<button class="lk" data-a="precioBase">Volver al precio de referencia</button>' : ''}`, p: `<button class="bt t" form="fprecio">${ico('ok')}Guardar precio</button>` };
 }
 /* Dónde mercas, lo que pagas por fuera y los precios cambiados. */
 function hojaPrecios() {
-  const c = costos(), k = Object.keys(c.pre).filter(i => alimento(i));
-  return { t: 'Tus precios', c: `<div class="campo">Dónde sueles mercar<div class="chips sueltos" role="group">${Object.entries(MERCAS).map(([i, [n]]) => `<button type="button" class="chip" data-a="donde" data-m="${i}" aria-pressed="${c.donde === i}">${n}</button>`).join('')}</div></div>
-    <form id="ffuera" data-s="fuera" class="pila"><h3>Lo que pagas cuando comes por fuera</h3><p class="gris">Pon lo normal para ti, el nivel Río. Arroyo y Mar se ajustan en proporción.</p><div class="dosc">${[['des', 'Desayuno'], ['med', 'Onces'], ['alm', 'Almuerzo'], ['cen', 'Cena']].map(([i, n]) => `<label class="campo">${n}<input class="en" id="fu-${i}" type="number" inputmode="numeric" min="0" max="500000" value="${c.mia[i] || FUERA[i][1]}" required></label>`).join('')}</div></form>
-    ${k.length ? `<div><h3 style="margin-bottom:4px">Precios que cambiaste</h3><div class="lista">${k.map(i => { const a = alimento(i); return `<button data-a="precio" data-id="${i}">${arteAlimento(i)}<span><b>${esc(a.n)}</b><small>por ${unidadPrecio(a)}</small></span><span class="num nt">${pesos$(c.pre[i])}</span></button>`; }).join('')}</div></div>` : '<p class="gris">Para cambiar un ingrediente, abre un plato y toca “Ver de dónde sale”.</p>'}
-    <small>Referencia de diciembre de 2026 en Colombia. El almuerzo es el promedio nacional del corrientazo; lo demás por fuera es estimado.</small>`, p: `<button class="bt t" form="ffuera">${ico('ok')}Guardar</button>` };
+  const c = costos(), d = PAIS[c.pa], k = Object.keys(c.pre).filter(i => alimento(i));
+  return { t: 'País y moneda', c: `<div class="campo">Los precios son de<div class="paises" role="group" aria-label="País de los precios">${Object.entries(PAIS).map(([i, q]) => `<button type="button" data-a="ponPais" data-p="${i}" aria-pressed="${i === c.pa}">${bandera(q.n, 'g')}<span><b>${q.n}</b><small>${q.mon}</small></span></button>`).join('')}</div></div>
+    ${c.pa === 'ec' ? '' : `<div class="campo">Moneda<div class="chips sueltos" role="group">${[['', d.mon[0].toUpperCase() + d.mon.slice(1)], ['1', 'Dólares']].map(([v, n]) => `<button type="button" class="chip" data-a="moneda" data-v="${v}" aria-pressed="${c.usd === !!v}">${n}</button>`).join('')}</div></div>`}
+    <div class="campo">Dónde sueles mercar<div class="chips sueltos" role="group">${Object.entries(MERCAS).map(([i, [n]]) => `<button type="button" class="chip" data-a="donde" data-m="${i}" aria-pressed="${c.donde === i}">${i === 'descuento' ? d.lugar : n}</button>`).join('')}</div></div>
+    <form id="ffuera" data-s="fuera" class="pila"><h3>Lo que pagas cuando comes por fuera</h3><p class="gris">Pon lo normal para ti, en ${monedaTxt(c)}: es el nivel Río. Arroyo y Mar se ajustan en proporción.</p><div class="dosc">${[['des', 'Desayuno'], ['med', c.pa === 'co' ? 'Onces' : 'Media tarde'], ['alm', 'Almuerzo'], ['cen', 'Cena']].map(([i, n]) => `<label class="campo">${n}<input class="en" id="fu-${i}" type="number" ${teclado(c)} max="500000" value="${enCampo(c.mia[i] || d.fuera[i][1], c)}" required></label>`).join('')}</div>${c.usd ? `<label class="campo">Cuántos ${d.mon} vale un dólar<input class="en" id="fu-tasa" type="number" inputmode="decimal" min=".1" max="1000000" step="any" value="${c.tasa}" required></label>` : ``}</form>
+    ${k.length ? `<div><h3 style="margin-bottom:4px">Precios que cambiaste</h3><div class="lista">${k.map(i => { const a = alimento(i); return `<button data-a="precio" data-id="${i}">${arteAlimento(i)}<span><b>${esc(a.n)}</b><small>por ${unidadPrecio(a)}</small></span><span class="num nt">${dinero(c.pre[i])}</span></button>`; }).join('')}</div></div>` : '<p class="gris">Para cambiar un ingrediente, abre un plato y toca “Ver de dónde sale”.</p>'}
+    ${lineaFuentes(PAIS[c.pa].cubre, 'del costo de los platos sale de precios reales')}<small>${c.pa === 'ec' ? '' : `Dólar a ${N(d.tasa, 2)} ${d.mon}, el del 29 de diciembre de 2026.`}</small>`, p: `<button class="bt t" form="ffuera">${ico('ok')}Guardar</button>` };
 }
 
 /* Escoger países. x = {para: 'bib' | 'plan', s: Set}. En la biblioteca filtra; en el plan, Nutri arma la semana con esas cocinas. */
@@ -5908,7 +6106,7 @@ function resReg(x) {
   if (q) { const a = platos().filter(p => coincide(p, q)).slice(0, 12), b = buscarAlimentos(q, 12); return (a.length + b.length ? `<div class="lista">${b.map(filaAlimento).join('')}${a.map(fp).join('')}</div>` : `<p class="gris">No está en la biblioteca. Usa “Armar plato”${V.sample ? ', “Describirla”' : ''} o “Solo calorías”.</p>`) + botonMarcas(x.q.trim()); }
   const n = {}, ult = {}; for (let i = 0; i < 45; i++) for (const c of dia(masDias(V.hoy, -i)).comidas) if (c.d && buscarPlato(c.d)) { n[c.d] = (n[c.d] || 0) + 1; ult[c.d] ??= i; }
   const fr = Object.keys(n).sort((a, b) => n[b] - n[a] || ult[a] - ult[b]).slice(0, 6), pend = proyeccion(V.dia).pend.map(([, e]) => buscarPlato(e.d)).filter(p => p && !fr.includes(p.id));
-  return (pend.length ? `<h3 style="margin:4px 0">De tu plan</h3><div class="lista">${pend.map(fp).join('')}</div>` : '') + (fr.length ? `<h3 style="margin:14px 0 4px">Lo que más comes</h3><div class="lista">${fr.map(i => fp(buscarPlato(i))).join('')}</div>` : '') + `<h3 style="margin:14px 0 4px">De la calle</h3><div class="lista">${['empanada', 'pandebono', 'cerveza', 'pizza', 'hamburguesa'].map(filaAlimento).join('')}</div>`;
+  return (pend.length ? `<h3 style="margin:4px 0">De tu plan</h3><div class="lista">${pend.map(fp).join('')}</div>` : '') + (fr.length ? `<h3 style="margin:14px 0 4px">Lo que más comes</h3><div class="lista">${fr.map(i => fp(buscarPlato(i))).join('')}</div>` : '') + `<h3 style="margin:14px 0 4px">De la calle</h3><div class="lista">${['empanada', 'pandebono', 'pizza', 'hamburguesa'].map(filaAlimento).join('')}${mayor() ? `<button data-a="copas">${dibCopa('cerveza')}<span><b>Cerveza, vino o cóctel</b><small>Se anota por copas</small></span><span class="num">${ico('der')}</span></button>` : ''}</div>`;
 }
 
 /* Editor de ingredientes. x = {n, ing, m, reg, foto, vista, guardar, aviso, o, q, plato} */
@@ -5927,12 +6125,13 @@ const MIRA = { k: ['Calorías', 'kcal', '--turq'], p: ['Proteína', 'g', '--cP']
 const ingDe = c => c.ing || (c.d && buscarPlato(c.d) ? buscarPlato(c.d).i.map(([r, g]) => [r, g * (c.x || 1)]) : null);
 function hojaDia(x) {
   const { f, q } = x, d = dia(f), m = metas(f), { t, pend, fin } = proyeccion(f), [n, u, col] = MIRA[q], meta = q === 'fv' ? 400 : m[q], hoy = f === V.hoy, ord = Object.keys(MOMENTOS);
-  const l = [...d.comidas].sort((a, b) => ord.indexOf(a.m) - ord.indexOf(b.m) || String(a.h || '').localeCompare(String(b.h || ''))), dif = Math.round(meta - t[q]);
+  const l = [...d.comidas].sort((a, b) => ord.indexOf(a.m) - ord.indexOf(b.m) || String(a.h || '').localeCompare(String(b.h || ''))), dif = Math.round(meta - t[q]), lc = copasDe(d);
   const fila = c => { const ing = ingDe(c), v = num(c[q]), pct = t[q] ? Math.round(v / t[q] * 100) : 0; return `<article class="comio"><button class="arte" data-a="verReg" data-id="${esc(c.id)}" tabindex="-1" aria-hidden="true">${arteDe(c)}${c.foto ? `<span class="confoto">${ico('camara')}</span>` : ''}</button><button class="txt" data-a="verReg" data-id="${esc(c.id)}"><span class="mano">${MOMENTOS[c.m].toLowerCase()}${c.h ? ' · ' + esc(c.h) : ''}</span><h3>${esc(c.n)}</h3>${ing ? `<small>${ing.slice(0, 4).map(([r, g]) => { const a = alimento(r); return a ? `${esc(a.n)} ${N(g)} g` : ''; }).filter(Boolean).join(', ')}${ing.length > 4 ? ` y ${ing.length - 4} más` : ''}</small>` : ''}</button><button class="icb" data-a="editarReg" data-id="${esc(c.id)}" aria-label="Editar ${esc(c.n)}">${ico('lapiz')}</button><div class="parte nt"><b>${N(v)} ${u}</b>${barra(v, t[q], `var(${col})`, c.n)}<span>${pct} %</span></div></article>`; };
   return { t: hoy ? 'Lo que comiste hoy' : f === masDias(V.hoy, -1) ? 'Lo que comiste ayer' : `Lo que comiste el ${fechaTxt(f, { day: 'numeric', month: 'long' })}`,
     c: `<div class="chips" role="group" aria-label="Qué mirar">${Object.entries(MIRA).map(([k, [nn]]) => `<button type="button" class="chip" data-a="mirar" data-q="${k}" aria-pressed="${k === q}">${nn}</button>`).join('')}</div>
     <div class="nt"><div class="entre" style="align-items:baseline"><span><b class="grande">${N(t[q])}</b> de ${N(meta)} ${u}</span><span class="gris">${dif > 0 ? `faltan ${N(dif)}` : dif < 0 ? `${N(-dif)} de más` : 'justo en la meta'}</span></div>${barra(t[q], meta, `var(${col})`, n)}</div>
-    ${l.length ? `<div>${l.map(fila).join('')}</div>` : `<div class="vacio">${nutriaCara('bien')}<h3>Todavía no hay comidas</h3><p class="gris">Agrega lo que ${hoy ? 'has comido hoy' : 'comiste ese día'} y aquí ves el detalle.</p></div>`}
+    ${l.length ? `<div>${l.map(fila).join('')}</div>` : lc.length ? '' : `<div class="vacio">${nutriaCara('bien')}<h3>Todavía no hay comidas</h3><p class="gris">Agrega lo que ${hoy ? 'has comido hoy' : 'comiste ese día'} y aquí ves el detalle.</p></div>`}
+    ${lc.length ? `<div>${lc.map(filaCopa(q, u, col, t[q])).join('')}</div>` : ''}
     ${d.entrenos.length ? `<div class="entre nt"><span>${ico('mas')} Movimiento: ${esc(d.entrenos.map(e => e.n).join(', '))}</span><b>+${N(m.ent)} kcal</b></div>` : ''}
     ${hoy && pend.length && l.length ? `<p class="gris nt">Si comes lo que falta de tu plan, cierras el día en ${N(fin[q])} ${u}${q === 'k' ? '' : ' de ' + n.toLowerCase()}.</p>` : ''}`,
     p: `<button class="bt t" data-a="agregarDia">${ico('mas')}Agregar comida</button>` };
@@ -5965,8 +6164,8 @@ function hojaMercado(x) {
   const fs = [...Array(7)].map((_, i) => masDias(V.planDesde < V.hoy ? V.hoy : V.planDesde, i)); asegurarPlan(fs[0]);
   const m = doc('mercado')?.desde === fs[0] ? doc('mercado') : { desde: fs[0], ok: {} }, g = grupo(); x.fs = fs; x.m = m;
   const l = listaMercado(fs.flatMap(f => Object.values(planDe(f) || {})), buscarPlato, g.eq), n = Object.values(l).flat().length, h = Object.values(l).flat().filter(a => m.ok[a.id]).length; x.l = l;
-  return { t: 'Lista de mercado', c: `<p class="gris">Para 7 días, del ${fechaTxt(fs[0], { day: 'numeric', month: 'long' })} al ${fechaTxt(fs[6], { day: 'numeric', month: 'long' })}. Cantidades en crudo.</p><div class="entre nt"><b>Mercado aproximado</b><b style="font:690 22px/1.1 var(--tit)">${pesos$(Object.values(l).flat().reduce((s, a) => s + (costoIng(a.id, a.gr) || 0), 0))}</b></div><div class="entre"><span>${g.per > 1 ? `Para una familia de ${g.per}` : 'Para una persona'}</span><button class="lk" data-a="familia">Cambiar</button></div>
-    ${Object.entries(GRUPOS).filter(([g]) => l[g]).map(([g, t]) => `<div><h3 style="margin-bottom:2px">${t}</h3>${l[g].map(a => `<div class="habito"><button class="marca2" data-a="mercOk" data-id="${a.id}" aria-pressed="${!!m.ok[a.id]}"><span class="caja">${ico('ok')}</span><span class="crece" style="${m.ok[a.id] ? 'text-decoration:line-through;color:var(--gris)' : ''}">${esc(a.n)}</span><span class="nt" style="text-align:right"><b>${a.q}</b>${costoIng(a.id, a.gr) ? `<br><small>${pesos$(Math.max(100, costoIng(a.id, a.gr)))}</small>` : ''}</span></button></div>`).join('')}</div>`).join('')}<small>El valor es por lo que vas a usar: en la caja puede subir, porque algunos productos vienen en paquetes más grandes y te quedan para la otra semana. Suma lo básico de tu cocina: sal, ajo, limón, cilantro, comino y especias.</small>`, p: `<button class="bt" data-a="factura">${ico('camara')}Factura</button><button class="bt t" data-a="copiarMerc">${ico('copiar')}Copiar lista${h ? ` (faltan ${n - h})` : ''}</button>` };
+  return { t: 'Lista de mercado', c: `<p class="gris">Para 7 días, del ${fechaTxt(fs[0], { day: 'numeric', month: 'long' })} al ${fechaTxt(fs[6], { day: 'numeric', month: 'long' })}. Cantidades en crudo.</p><div class="entre nt"><b>Mercado aproximado</b><b style="font:690 22px/1.1 var(--tit)">${dinero(Object.values(l).flat().reduce((s, a) => s + (costoIng(a.id, a.gr) || 0), 0))}</b></div><div class="entre"><span>${g.per > 1 ? `Para una familia de ${g.per}` : 'Para una persona'}</span><button class="lk" data-a="familia">Cambiar</button></div>
+    ${Object.entries(GRUPOS).filter(([g]) => l[g]).map(([g, t]) => `<div><h3 style="margin-bottom:2px">${t}</h3>${l[g].map(a => `<div class="habito"><button class="marca2" data-a="mercOk" data-id="${a.id}" aria-pressed="${!!m.ok[a.id]}"><span class="caja">${ico('ok')}</span><span class="crece" style="${m.ok[a.id] ? 'text-decoration:line-through;color:var(--gris)' : ''}">${esc(a.n)}</span><span class="nt" style="text-align:right"><b>${a.q}</b>${costoIng(a.id, a.gr) ? `<br><small>${dinero(costoIng(a.id, a.gr))}</small>` : ''}</span></button></div>`).join('')}</div>`).join('')}<small>El valor es por lo que vas a usar: en la caja puede subir, porque algunos productos vienen en paquetes más grandes y te quedan para la otra semana. Suma lo básico de tu cocina: sal, ajo, limón, cilantro, comino y especias.</small>`, p: `<button class="bt" data-a="factura">${ico('camara')}Factura</button><button class="bt t" data-a="copiarMerc">${ico('copiar')}Copiar lista${h ? ` (faltan ${n - h})` : ''}</button>` };
 }
 
 const hojaPeso = x => { const p = perfil(); return { t: 'Anotar medición', c: `<form id="fpeso" data-s="peso" class="pila"><label class="campo">Fecha<input class="en" id="ps-f" type="date" max="${V.hoy}" value="${V.hoy}" required></label><div class="tres"><label class="campo">Peso (kg)<input class="en" id="ps-p" type="number" inputmode="decimal" step=".1" min="30" max="250" value="${esc(p.peso)}" required></label><label class="campo">Grasa (%)<input class="en" id="ps-g" type="number" inputmode="decimal" step=".1" min="4" max="60" placeholder="opcional"></label><label class="campo">Músculo (kg)<input class="en" id="ps-m" type="number" inputmode="decimal" step=".1" min="10" max="120" placeholder="opcional"></label></div></form><p class="gris">El peso sube y baja 1 o 2 kg por agua, sal y sueño. Mira la tendencia, no el día.</p>`, p: `<button class="bt t" form="fpeso">Guardar</button>` }; };
@@ -6057,12 +6256,13 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { Re
    7c · FACTURAS  (pantallas)
    Foto → leer → revisar → guardar. La foto no se guarda: solo los renglones.
    ========================================================================== */
-const plata = v => '$' + N(Math.round(v)); // aquí va el valor exacto, sin redondear a cientos
 const sinCocer = n => n.replace(/ (cocid[oa]s?|hidratada|escurrido)$/, '');
-const facturas = () => doc('facturas')?.l || [];
+/* Cada factura es del país en que se leyó; solo se suman las del país que se está viendo. */
+const esDeAqui = z => (z.pa || 'co') === pais();
+const facturas = () => (doc('facturas')?.l || []).filter(esDeAqui);
 /* pend = factura leída y todavía sin guardar: queda como borrador, por si se cierra la app antes. */
-const borradorFac = () => doc('facturas')?.pend || null;
-const ponerFacturas = (l, pend = borradorFac()) => guardarDoc('facturas', { l, ...(pend ? { pend } : {}) });
+const borradorFac = () => { const z = doc('facturas')?.pend; return z && esDeAqui(z) ? z : null; };
+const ponerFacturas = (l, pend = doc('facturas')?.pend || null) => guardarDoc('facturas', { l: [...l, ...(doc('facturas')?.l || []).filter(z => !esDeAqui(z))], ...(pend ? { pend } : {}) });
 const mesFacturas = () => { const m = V.hoy.slice(0, 7), l = facturas(); return !l.length || l.some(z => z.f.startsWith(m)) ? m : l.map(z => z.f).sort().at(-1).slice(0, 7); };
 const nivelTxt = n => n === null || n === undefined ? '' : `<span class="nivf">${olas(n)}${NIVELES[n].n}${NIVELES[n].s ? ` <b class="signo">${NIVELES[n].s}</b>` : ''}</span>`;
 const cantidadTxt = r => { const a = r.id && alimento(r.id), g = r.g ? (r.g >= 1000 ? N(r.g / 1000, 2) + ' ' : N(r.g) + ' ') + (a && (a.grupo === 'beb' || /^(leche|kefir|kumis|soyaleche|aceite)/.test(a.id)) ? (r.g >= 1000 ? 'l' : 'ml') : r.g >= 1000 ? 'kg' : 'g') : ''; return [r.u > 1 ? `${N(r.u)} und.` : '', g && (r.est ? 'cerca de ' : '') + g].filter(Boolean).join(', '); };
@@ -6070,7 +6270,7 @@ const cantidadTxt = r => { const a = r.id && alimento(r.id), g = r.g ? (r.g >= 1
 function cambiosFactura(d, vieja) {
   const c = costos(), ant = facturas().filter(z => z.id !== d.id && z.f <= d.f).sort((a, b) => b.f.localeCompare(a.f)).map(z => ({ f: z.f, p: preciosDeFactura(z.r).ok }));
   return Object.entries(preciosDeFactura(d.r).ok).map(([id, p]) => { const u = ant.find(z => z.p[id]); if (!u && vieja) return null; const de = u ? u.p[id] : precioDe(id, c) || 0; return de ? { id, p, de, f: u?.f, x: p / de - 1 } : null; })
-    .filter(q => q && Math.abs(q.p - q.de) >= Math.max(10, q.p * .02)).sort((a, b) => b.x - a.x);
+    .filter(q => q && Math.abs(q.p - q.de) >= Math.max(PAIS[pais()].chico / 50, q.p * .02)).sort((a, b) => b.x - a.x);
 }
 const punta = sube => `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="${sube ? 'M6 10.500V2M2.200 5.600 6 1.800l3.800 3.800' : 'M6 1.500V10M2.200 6.400 6 10.200l3.800-3.800'}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const flecha = q => `<span class="fle ${q.x > 0 ? 'sube' : 'baja'}">${punta(q.x > 0)}<span class="oc">${q.f ? (q.x > 0 ? 'Subió' : 'Bajó') : q.x > 0 ? 'Más caro' : 'Más barato'} </span>${N(Math.max(1, Math.abs(q.x) * 100))} %</span>`;
@@ -6078,18 +6278,18 @@ function listaCambios(l, titulo) {
   if (!l.length) return ''; const s = l.filter(q => q.x > 0).length, b = l.length - s, nuevos = l.filter(q => !q.f).length;
   const ref = nuevos === l.length, va = (n, sube, uno, varios) => n ? `<span><i class="fle ${sube ? 'sube' : 'baja'}">${punta(sube)}</i><span><b>${n}</b> ${n === 1 ? uno : varios}</span></span>` : '';
   return `<div class="cuenta">${va(s, true, ref ? 'más caro' : 'subió', ref ? 'más caros' : 'subieron')}${va(b, false, ref ? 'más barato' : 'bajó', ref ? 'más baratos' : 'bajaron')}</div>
-    <details ${titulo ? 'open' : ''}><summary>${titulo || 'Ver los cambios'}</summary><ul class="cambios nt">${l.map(q => { const a = alimento(q.id); return `<li><span>${esc(sinCocer(a.n))}<small>por ${unidadPrecio(a)}${q.f ? `, desde el ${fechaTxt(q.f, { day: 'numeric', month: 'short' }).replace('.', '')}` : ''}</small></span><span class="der"><span>${plata(q.de)} → <b>${plata(q.p)}</b></span>${flecha(q)}</span></li>`; }).join('')}</ul></details>${nuevos ? `<small style="display:block;margin-top:8px">${nuevos === l.length ? 'Comparo con los precios que ya tenía la app. Desde tu próxima factura, comparo con lo que pagaste tú.' : 'Los que no tienen fecha se comparan con el precio que tenía la app.'}</small>` : ''}`;
+    <details ${titulo ? 'open' : ''}><summary>${titulo || 'Ver los cambios'}</summary><ul class="cambios nt">${l.map(q => { const a = alimento(q.id); return `<li><span>${esc(sinCocer(a.n))}<small>por ${unidadPrecio(a)}${q.f ? `, desde el ${fechaTxt(q.f, { day: 'numeric', month: 'short' }).replace('.', '')}` : ''}</small></span><span class="der"><span>${exacto(q.de)} → <b>${exacto(q.p)}</b></span>${flecha(q)}</span></li>`; }).join('')}</ul></details>${nuevos ? `<small style="display:block;margin-top:8px">${nuevos === l.length ? 'Comparo con los precios que ya tenía la app. Desde tu próxima factura, comparo con lo que pagaste tú.' : 'Los que no tienen fecha se comparan con el precio que tenía la app.'}</small>` : ''}`;
 }
 /* Un color fijo por tipo de alimento, y siempre en este orden: así los vecinos se distinguen también con daltonismo. */
 const TIPOS = { pro: ['Proteína', '#00879F'], ver: ['Fruta y verdura', '#7FA82E'], otr: ['Dulces, bebidas y otros', '#8C3F63'], gra: ['Aceites y nueces', '#C9A227'], lac: ['Lácteos', '#7B6CC4'], car: ['Carbohidratos', '#D8653A'] };
 const tipoDe = c => TIPOS[c] ? c : 'otr';
 const colorDe = c => c === 'no' ? '#9AA0AE' : TIPOS[tipoDe(c)][1];
 /* Un renglón. En una factura (r.z no existe) se toca para corregirlo; en el mes, abre su factura. */
-const filaRenglon = (r, i, punto) => `<button ${r.z ? `data-a="facVer" data-id="${r.z.id}" data-c="${r.c}"` : `data-a="facRen" data-n="${i}"`}>${r.id ? arteAlimento(r.id) : '<span class="bolsa">' + ico('canasta') + '</span>'}<span><b>${punto ? `<i class="punto" style="background:${colorDe(r.c)}"></i>` : ''}${esc(r.n)}</b><small>${esc(cantidadTxt(r))}${punto ? '' : nivelTxt(nivelPagado(r))}${r.z?.varias ? `<span>${esc(r.z.tienda)}, ${fechaTxt(r.z.f, { day: 'numeric', month: 'short' }).replace('.', '')}</span>` : ''}</small></span><span class="num nt">${plata(r.v)}</span></button>`;
+const filaRenglon = (r, i, punto) => `<button ${r.z ? `data-a="facVer" data-id="${r.z.id}" data-c="${r.c}"` : `data-a="facRen" data-n="${i}"`}>${r.id ? arteAlimento(r.id) : '<span class="bolsa">' + ico('canasta') + '</span>'}<span><b>${punto ? `<i class="punto" style="background:${colorDe(r.c)}"></i>` : ''}${esc(r.n)}</b><small>${esc(cantidadTxt(r))}${punto ? '' : nivelTxt(nivelPagado(r))}${r.z?.varias ? `<span>${esc(r.z.tienda)}, ${fechaTxt(r.z.f, { day: 'numeric', month: 'short' }).replace('.', '')}</span>` : ''}</small></span><span class="num nt">${exacto(r.v)}</span></button>`;
 /* Las clases con su barra; al tocar una se ven sus renglones. */
 function clasesFactura(rs, q, abierta) {
   const tot = q.suma || 1;
-  return Object.entries(CLASES).filter(([k]) => q.cl[k]).sort(([a], [b]) => (a === 'no') - (b === 'no') || q.cl[b].v - q.cl[a].v).map(([k, [n, art]]) => { const z = q.cl[k], pct = Math.round(z.v / tot * 100); return `<details class="clase" ${abierta === k ? 'open' : ''} data-k="${k}"><summary>${art ? arteAlimento(art) : '<span class="bolsa">' + ico('canasta') + '</span>'}<span><b>${n}</b><small>${plural(z.n, 'producto', 'productos')}${nivelTxt(z.niv)}</small></span><span class="nt"><b>${plata(z.v)}</b><small>${pct} %</small></span>${barra(z.v, tot, colorDe(k), n)}</summary><div class="lista">${rs.map((r, i) => [r, i]).filter(([r]) => r.c === k).sort(([a], [b]) => b.v - a.v).map(([r, i]) => filaRenglon(r, i)).join('')}</div></details>`; }).join('');
+  return Object.entries(CLASES).filter(([k]) => q.cl[k]).sort(([a], [b]) => (a === 'no') - (b === 'no') || q.cl[b].v - q.cl[a].v).map(([k, [n, art]]) => { const z = q.cl[k], pct = Math.round(z.v / tot * 100); return `<details class="clase" ${abierta === k ? 'open' : ''} data-k="${k}"><summary>${art ? arteAlimento(art) : '<span class="bolsa">' + ico('canasta') + '</span>'}<span><b>${n}</b><small>${plural(z.n, 'producto', 'productos')}${nivelTxt(z.niv)}</small></span><span class="nt"><b>${exacto(z.v)}</b><small>${pct} %</small></span>${barra(z.v, tot, colorDe(k), n)}</summary><div class="lista">${rs.map((r, i) => [r, i]).filter(([r]) => r.c === k).sort(([a], [b]) => b.v - a.v).map(([r, i]) => filaRenglon(r, i)).join('')}</div></details>`; }).join('');
 }
 /* Tres barras, una por nivel; cada tramo es un tipo de alimento. El largo compara lo gastado entre niveles. */
 function nivelesFactura(rs) {
@@ -6097,15 +6297,15 @@ function nivelesFactura(rs) {
   rs.forEach((r, i) => { if (r.c === 'no') return; const n = nivelPagado(r); if (n === null) { sin += r.v; nsin++; return; } const t = tipoDe(r.c); nv[n].v += r.v; nv[n].por[t] = (nv[n].por[t] || 0) + r.v; nv[n].l.push([r, i]); });
   const tot = nv.reduce((s, z) => s + z.v, 0), mx = Math.max(...nv.map(z => z.v)); if (!tot) return '';
   const ord = Object.keys(TIPOS), hay = ord.filter(t => nv.some(z => z.por[t]));
-  return `<div class="porniv"><h3>Por nivel y tipo</h3>${nv.map((z, n) => { const cab = `<span class="nvn">${olas(n)}<b>${NIVELES[n].n}${NIVELES[n].s ? ` <i class="signo">${NIVELES[n].s}</i>` : ''}</b></span><span class="nt"><b>${plata(z.v)}</b> <small>${Math.round(z.v / tot * 100)} %</small></span><span class="tramos" role="img" aria-label="${ord.filter(t => z.por[t]).map(t => `${TIPOS[t][0]} ${plata(z.por[t])}`).join(', ') || 'Nada en este nivel'}"><span style="width:${(z.v / mx * 100).toFixed(1)}%">${ord.filter(t => z.por[t]).map(t => `<i style="flex-grow:${Math.round(z.por[t])};background:${TIPOS[t][1]}"></i>`).join('')}</span></span>`;
+  return `<div class="porniv"><h3>Por nivel y tipo</h3>${nv.map((z, n) => { const cab = `<span class="nvn">${olas(n)}<b>${NIVELES[n].n}${NIVELES[n].s ? ` <i class="signo">${NIVELES[n].s}</i>` : ''}</b></span><span class="nt"><b>${exacto(z.v)}</b> <small>${Math.round(z.v / tot * 100)} %</small></span><span class="tramos" role="img" aria-label="${ord.filter(t => z.por[t]).map(t => `${TIPOS[t][0]} ${exacto(z.por[t])}`).join(', ') || 'Nada en este nivel'}"><span style="width:${(z.v / mx * 100).toFixed(1)}%">${ord.filter(t => z.por[t]).map(t => `<i style="flex-grow:${Math.round(z.por[t])};background:${TIPOS[t][1]}"></i>`).join('')}</span></span>`;
     return z.v ? `<details class="nv" data-k="nv${n}"><summary>${cab}</summary><div class="lista">${z.l.sort(([a], [b]) => ord.indexOf(tipoDe(a.c)) - ord.indexOf(tipoDe(b.c)) || b.v - a.v).map(([r, i]) => filaRenglon(r, i, true)).join('')}</div></details>` : `<div class="nv"><div class="nvc">${cab}</div></div>`; }).join('')}
-    <div class="leyenda">${hay.map(t => `<span><i class="punto" style="background:${TIPOS[t][1]}"></i>${TIPOS[t][0]}</span>`).join('')}</div>${sin ? `<small>Falta contar ${plata(sin)} de ${plural(nsin, 'producto', 'productos')} sin nivel, porque no ${nsin === 1 ? 'lo tengo' : 'los tengo'} en la tabla o no se sabe cuánto ${nsin === 1 ? 'pesa' : 'pesan'}.</small>` : ''}</div>`;
+    <div class="leyenda">${hay.map(t => `<span><i class="punto" style="background:${TIPOS[t][1]}"></i>${TIPOS[t][0]}</span>`).join('')}</div>${sin ? `<small>Falta contar ${exacto(sin)} de ${plural(nsin, 'producto', 'productos')} sin nivel, porque no ${nsin === 1 ? 'lo tengo' : 'los tengo'} en la tabla o no se sabe cuánto ${nsin === 1 ? 'pesa' : 'pesan'}.</small>` : ''}</div>`;
 }
 function cuentaFactura(q) {
   const g = grupo(), v = k => Math.round((q.cl[k]?.v || 0) / (q.comida || 1) * 100), l = [];
-  if (q.comida) l.push(`De cada $100 en comida, $${v('pro')} fueron en proteína, $${v('car')} en carbohidratos y $${v('ver')} en fruta y verdura.`);
+  if (q.comida) l.push(`De cada ${signo()}100 en comida, ${signo()}${v('pro')} fueron en proteína, ${signo()}${v('car')} en carbohidratos y ${signo()}${v('ver')} en fruta y verdura.`);
   const dias = q.t.p / (calcularMetas(perfil()).p * g.eq); if (dias >= 1) l.push(`Trae unos ${N(q.t.p)} g de proteína: alcanza para cerca de ${plural(Math.round(dias), 'día', 'días')}${g.per > 1 ? ` de tu familia de ${g.per}` : ''}.`);
-  if (q.mejor) l.push(`Lo que más rindió en proteína: ${sinCocer(alimento(q.mejor.r.id).n).toLowerCase()}, a ${pesos$(q.mejor.c20)} por cada 20 g.`);
+  if (q.mejor) l.push(`Lo que más rindió en proteína: ${sinCocer(alimento(q.mejor.r.id).n).toLowerCase()}, a ${dinero(q.mejor.c20)} por cada 20 g.`);
   return `<div class="infc"><h3>Nutri dice</h3><ul class="dicta">${l.map(z => `<li>${esc(z)}</li>`).join('')}</ul></div>`;
 }
 /* x = {fotos, ocupado, err, d, usar, vieja, abierta} */
@@ -6114,8 +6314,8 @@ function hojaFactura(x) {
     ${x.ocupado ? `<p class="mano">Leyendo tu factura…</p><p class="gris">Voy renglón por renglón. Si es larga puede tardar un poco.</p>` : V.conFotos ? `<div class="aviso">${ico('alerta')}<span>Si salen tu nombre, tu cédula o tu tarjeta, tápalos antes de tomar la foto. Se envía a ${IA.nombre()} para leerla y la app no la guarda.</span></div>${x.fotos.length < 4 ? `<button class="lk" data-a="factura">${ico('mas')}Es larga: agregar otra foto</button>` : ''}${cambiarIA()}` : `<p>${IA.PROPIA ? 'Para leer facturas, conecta una IA en tu perfil. Gemini se puede usar gratis.</p><button class="lk" data-a="irIA">Conectar la IA</button>' : 'Aquí la app no puede leer fotos.</p>'}`}${x.err ? `<p role="alert" style="color:var(--durazno2);font-weight:620">${esc(x.err)}</p>` : ''}`,
     p: x.ocupado ? '<button class="bt" data-a="parar">Detener</button>' : V.conFotos ? `<button class="bt t" data-a="facLeer">${ico('brillo')}Leer factura</button>` : '<button class="bt t" data-a="cerrar">Listo</button>' };
   const d = x.d, q = resumenFactura(d.r), pr = preciosDeFactura(d.r), cam = cambiosFactura(d, x.vieja), dif = d.total - q.suma, doble = !x.vieja && facturas().some(z => z.f === d.f && z.total === d.total);
-  return { t: d.tienda, c: `<div class="facab"><div><span class="mano">${fechaTxt(d.f, { weekday: 'long', day: 'numeric', month: 'long' })}</span><b class="grande nt">${plata(q.suma)}</b>${q.no ? `<small class="nt">${plata(q.comida)} en comida</small>` : ''}</div>${q.niv === null ? '' : `<div class="nadaste">${olas(q.niv)}<small>nadaste en</small><b>${NIVELES[q.niv].n} ${NIVELES[q.niv].s}</b></div>`}</div>
-    ${doble ? `<div class="aviso">${ico('alerta')}<span>Ya tienes guardada una factura de esa fecha por el mismo valor.</span></div>` : ''}${Math.abs(dif) > Math.max(200, d.total * .015) ? `<div class="aviso">${ico('alerta')}<span>La factura dice ${plata(d.total)} y los renglones suman ${plata(q.suma)}. Revisa si ${dif > 0 ? 'faltó alguno' : 'alguno quedó con el precio mal'}.</span></div>` : ''}
+  return { t: d.tienda, c: `<div class="facab"><div><span class="mano">${fechaTxt(d.f, { weekday: 'long', day: 'numeric', month: 'long' })}</span><b class="grande nt">${exacto(q.suma)}</b>${q.no ? `<small class="nt">${exacto(q.comida)} en comida</small>` : ''}</div>${q.niv === null ? '' : `<div class="nadaste">${olas(q.niv)}<small>nadaste en</small><b>${NIVELES[q.niv].n} ${NIVELES[q.niv].s}</b></div>`}</div>
+    ${doble ? `<div class="aviso">${ico('alerta')}<span>Ya tienes guardada una factura de esa fecha por el mismo valor.</span></div>` : ''}${Math.abs(dif) > Math.max(PAIS[pais()].chico * .4, d.total * .015) ? `<div class="aviso">${ico('alerta')}<span>La factura dice ${exacto(d.total)} y los renglones suman ${exacto(q.suma)}. Revisa si ${dif > 0 ? 'faltó alguno' : 'alguno quedó con el precio mal'}.</span></div>` : ''}
     ${cuentaFactura(q)}
     ${nivelesFactura(d.r)}<div><h3 style="margin-bottom:2px">En qué se fue</h3>${clasesFactura(d.r, q, x.abierta)}</div><small>Toca un nivel o una clase para ver sus productos, y un producto para corregirlo. El nivel compara lo que pagaste con otros alimentos de la misma clase.${q.sin ? ` ${plural(q.sin, 'producto no entra', 'productos no entran')} en la cuenta de proteína, porque no ${q.sin === 1 ? 'lo tengo' : 'los tengo'} en la tabla.` : ''}</small>
     ${!x.vieja && Object.keys(pr.ok).length ? `<div class="infc b"><label class="fila" style="align-items:flex-start"><input type="checkbox" id="facUsar" data-c="facUsar" ${x.usar ? 'checked' : ''}><span><b>Usar estos precios en mi app</b><br><small>${cam.length ? `Cambian ${plural(cam.length, 'precio', 'precios')}. El plan, los platos y el mercado se calculan con lo que pagas tú.` : 'Son casi iguales a los que ya tienes.'}</small></span></label>${listaCambios(cam)}${pr.raro.length ? `<small style="display:block;margin-top:8px">No uso ${pr.raro.map(id => alimento(id).n.toLowerCase()).join(', ')}: el precio da muy distinto y puede ser un peso mal leído.</small>` : ''}</div>` : ''}${x.vieja && cam.length ? `<div class="infc b">${listaCambios(cam, 'Qué subió y qué bajó')}</div>` : ''}`,
@@ -6124,13 +6324,13 @@ function hojaFactura(x) {
 /* Corregir un renglón. x = {fac, i, id, q} */
 function hojaRenglon(x) {
   const r = x.fac.d.r[x.i], a = x.id && alimento(x.id);
-  return { t: 'Corregir producto', c: `<form id="fren" data-s="renglon" class="pila"><label class="campo">Producto<input class="en" id="rn-n" value="${esc(x.n ?? r.n)}" maxlength="60" required></label><label class="campo">Lo que pagaste, en pesos<input class="en" id="rn-v" type="number" inputmode="numeric" min="1" max="20000000" value="${x.v ?? r.v}" required></label>
+  return { t: 'Corregir producto', c: `<form id="fren" data-s="renglon" class="pila"><label class="campo">Producto<input class="en" id="rn-n" value="${esc(x.n ?? r.n)}" maxlength="60" required></label><label class="campo">Lo que pagaste, en ${monedaTxt()}<input class="en" id="rn-v" type="number" ${teclado()} max="20000000" value="${x.v ?? enCampo(r.v)}" required></label>
     <div class="dosc"><label class="campo">Unidades<input class="en" id="rn-u" type="number" inputmode="decimal" min="0" max="500" step="any" value="${x.u ?? r.u ?? ''}"></label><label class="campo">Gramos o ml, en total<input class="en" id="rn-g" type="number" inputmode="decimal" min="0" max="100000" step="any" value="${x.g ?? r.g ?? ''}"></label></div>
     ${a ? '' : `<label class="campo">Clase<select class="en" id="rn-c">${Object.entries(CLASES).map(([k, [n]]) => `<option value="${k}" ${k === (x.c ?? r.c) ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`}</form>
     <div class="campo">Alimento en la app${a ? `<div class="lista"><div>${arteAlimento(a.id)}<span><b>${esc(a.n)}</b><small>${CLASES[claseDe(a.id)][0]}</small></span><button type="button" class="icb" data-a="renAlim" data-id="" aria-label="Quitar">${ico('x')}</button></div></div>` : ''}<input class="en" id="rnq" type="search" data-i="renBuscar" placeholder="${a ? 'Cambiar por otro' : 'Busca a cuál se parece'}" autocomplete="off"><div id="rns"></div></div>`,
     p: `<button class="bt" data-a="renQuitar">${ico('basura')}Quitar</button><button class="bt t" form="fren">${ico('ok')}Guardar</button>` };
 }
-const filaBorrador = z => `<div class="borr"><span class="bolsa">${ico('factura')}</span><span><b>${esc(z.tienda)}</b><small>${fechaTxt(z.f, { day: 'numeric', month: 'long' })}, ${plata(resumenFactura(z.r).suma)}. Sin guardar</small></span><button class="bt mini" data-a="facSeguir">Revisar</button></div>`;
+const filaBorrador = z => `<div class="borr"><span class="bolsa">${ico('factura')}</span><span><b>${esc(z.tienda)}</b><small>${fechaTxt(z.f, { day: 'numeric', month: 'long' })}, ${exacto(resumenFactura(z.r).suma)}. Sin guardar</small></span><button class="bt mini" data-a="facSeguir">Revisar</button></div>`;
 /* Todas las facturas, por mes. x = {mes} */
 const nombreMes = m => { const s = fechaTxt(m + '-15', { month: 'long', year: 'numeric' }); return s[0].toUpperCase() + s.slice(1); };
 const otroMes = (m, n) => { const [a, b] = m.split('-').map(Number), d = new Date(a, b - 1 + n, 15); return `${d.getFullYear()}-${dos(d.getMonth() + 1)}`; };
@@ -6138,9 +6338,9 @@ function hojaFacturas(x) {
   const l = facturas().filter(z => z.f.startsWith(x.mes)).sort((a, b) => b.f.localeCompare(a.f)), rs = l.flatMap(z => z.r.map(r => ({ ...r, z: { id: z.id, tienda: z.tienda, f: z.f, varias: l.length > 1 } }))), q = resumenFactura(rs), ant = resumenFactura(facturas().filter(z => z.f.startsWith(otroMes(x.mes, -1))).flatMap(z => z.r));
   const pend = borradorFac(), otras = facturas().length;
   return { t: 'Tus facturas', c: `${pend ? filaBorrador(pend) : ''}<div class="dianav" style="margin:0 0 0 -12px"><button class="icb" data-a="facMes" data-n="-1" aria-label="Mes anterior">${ico('izq')}</button><span class="mano">${nombreMes(x.mes)}</span><button class="icb" data-a="facMes" data-n="1" aria-label="Mes siguiente" ${x.mes >= V.hoy.slice(0, 7) ? 'disabled style="opacity:.3"' : ''}>${ico('der')}</button></div>
-    ${l.length ? `<div class="facab"><div><small>En comida</small><b class="grande nt">${plata(q.comida)}</b>${ant.comida ? `<small class="nt">El mes anterior: ${plata(ant.comida)}</small>` : q.no ? `<small class="nt">Y ${plata(q.no)} en otras cosas</small>` : ''}</div>${q.niv === null ? '' : `<div class="nadaste">${olas(q.niv)}<small>nadaste en</small><b>${NIVELES[q.niv].n} ${NIVELES[q.niv].s}</b></div>`}</div>
+    ${l.length ? `<div class="facab"><div><small>En comida</small><b class="grande nt">${exacto(q.comida)}</b>${ant.comida ? `<small class="nt">El mes anterior: ${exacto(ant.comida)}</small>` : q.no ? `<small class="nt">Y ${exacto(q.no)} en otras cosas</small>` : ''}</div>${q.niv === null ? '' : `<div class="nadaste">${olas(q.niv)}<small>nadaste en</small><b>${NIVELES[q.niv].n} ${NIVELES[q.niv].s}</b></div>`}</div>
     ${cuentaFactura(q)}${nivelesFactura(rs)}<div><h3 style="margin-bottom:2px">En qué se fue</h3>${clasesFactura(rs, q)}</div><small>Toca un nivel o una clase para ver sus productos.</small>
-    <div><h3 style="margin-bottom:2px">${plural(l.length, 'factura', 'facturas')}</h3><div class="lista">${l.map(z => { const w = resumenFactura(z.r); return `<button data-a="facVer" data-id="${z.id}"><span class="bolsa">${ico('factura')}</span><span><b>${esc(z.tienda)}</b><small>${fechaTxt(z.f, { weekday: 'long', day: 'numeric' })}${nivelTxt(w.niv)}</small></span><span class="num nt">${plata(w.suma)}</span></button>`; }).join('')}</div></div>`
+    <div><h3 style="margin-bottom:2px">${plural(l.length, 'factura', 'facturas')}</h3><div class="lista">${l.map(z => { const w = resumenFactura(z.r); return `<button data-a="facVer" data-id="${z.id}"><span class="bolsa">${ico('factura')}</span><span><b>${esc(z.tienda)}</b><small>${fechaTxt(z.f, { weekday: 'long', day: 'numeric' })}${nivelTxt(w.niv)}</small></span><span class="num nt">${exacto(w.suma)}</span></button>`; }).join('')}</div></div>`
     : `<div class="vacio">${nutriaCara('bien')}<h3>Sin facturas en ${nombreMes(x.mes).split(' ')[0].toLowerCase()}</h3><p class="gris">${otras ? `Tienes ${plural(otras, 'guardada', 'guardadas')} en otros meses: usa las flechas de arriba.` : 'Tómale foto a la próxima y te digo en qué se fue: proteína, carbohidratos, fruta y verdura, y en qué nivel nadaste.'}</p></div>`}`, p: `<button class="bt t" data-a="factura">${ico('camara')}Leer una factura</button>` };
 }
 /* Tacha de la lista de mercado de esta semana lo que ya vino en la factura. */
@@ -6151,8 +6351,8 @@ function tacharMercado(ids) {
 }
 async function leerFacturaIA(x) {
   if (!V.sample) return; const ctl = x.ctl = new AbortController(); x.ocupado = true; x.err = ''; pintarHoja();
-  try { const j = await V.sample.json(pideFactura(), { images: x.fotos.map(f => f.blob), signal: ctl.signal, cache: false, ...(IA.PROPIA ? { calma: true } : {}) }); const d = leerFactura(j, V.hoy); if (d.otra) throw { code: 'moneda' }; x.d = d; x.usar = true; ponerFacturas(facturas(), d); x.fotos.forEach(f => URL.revokeObjectURL(f.vista)); x.fotos = []; }
-  catch (e) { const c = e?.code; x.err = c === 'cancelled' ? '' : c === 'nofac' ? 'No alcancé a leer una factura ahí. Prueba con más luz, sin sombras y con la factura estirada.' : c === 'moneda' ? 'Por ahora solo leo facturas en pesos colombianos.' : IA.PROPIA && IA.dice(c) ? IA.dice(c) : c === 'rate_limited' ? 'Llegaste al límite de uso de Claude por ahora. Intenta más tarde.' : 'No pude leerla. Intenta otra vez, o toma la factura en dos fotos.'; }
+  try { const j = await V.sample.json(pideFactura(), { images: x.fotos.map(f => f.blob), signal: ctl.signal, cache: false, ...(IA.PROPIA ? { calma: true } : {}) }); const d = leerFactura(j, V.hoy); if (d.otra) throw { code: 'moneda', pa: d.otra }; delete d.otra; x.d = d; x.usar = true; ponerFacturas(facturas(), d); x.fotos.forEach(f => URL.revokeObjectURL(f.vista)); x.fotos = []; }
+  catch (e) { const c = e?.code; x.err = c === 'cancelled' ? '' : c === 'nofac' ? 'No alcancé a leer una factura ahí. Prueba con más luz, sin sombras y con la factura estirada.' : c === 'moneda' ? PAIS[e.pa] ? `Esa factura está en ${PAIS[e.pa].mon} de ${PAIS[e.pa].n}. Cambia el país con la bandera de arriba y vuelve a leerla.` : `Esa factura no está en ${PAIS[pais()].mon} de ${PAIS[pais()].n}.` : IA.PROPIA && IA.dice(c) ? IA.dice(c) : c === 'rate_limited' ? 'Llegaste al límite de uso de Claude por ahora. Intenta más tarde.' : 'No pude leerla. Intenta otra vez, o toma la factura en dos fotos.'; }
   x.ocupado = false; if (tope() === x) pintarHoja(true);
 }
 
@@ -6160,7 +6360,9 @@ async function leerFacturaIA(x) {
    8 · ACCIONES
    Un solo escucha por tipo de evento; data-a dice qué hacer.
    ========================================================================== */
-const editarCostos = fn => editarMios(m => { m.costos = { pre: {}, ...(m.costos || {}) }; fn(m.costos); });
+const editarCostos = fn => { const pa = pais(); editarMios(m => { m.costos = { pre: {}, ...(m.costos || {}) }; if (pa === 'co') fn(m.costos); else { m.costos.otros = { ...(m.costos.otros || {}) }; fn(m.costos.otros[pa] = { pre: {}, ...(m.costos.otros[pa] || {}) }); } }); };
+/* País y moneda de los precios. Cambiar de país no borra lo que la persona había puesto en el otro. */
+const guardarPais = (pa, usd = !!mios().costos?.usd) => editarMios(m => { m.costos = { pre: {}, ...(m.costos || {}), pais: PAIS[pa] ? pa : 'co', usd }; });
 const editarMios = fn => { const m = JSON.parse(JSON.stringify(mios())); fn(m); guardarDoc('mios', m); };
 const ponerPlan = (f, m, d, x) => { const P = { ...(doc('plan')?.d || {}) }; P[f] = { ...P[f], [m]: { d, x } }; guardarDoc('plan', { d: P }); };
 const tomarCafe = fn => { const antes = dia(V.dia).cafe; editarDia(V.dia, q => { q.cafe = fn(q.cafe); }); if (dia(V.dia).cafe > antes && V.dia === V.hoy && ahora() >= (perfil().corte || 11)) avisar('Anotado. Ya pasó tu corte de café.'); };
@@ -6186,6 +6388,11 @@ const A = {
   agua: d => editarDia(V.dia, q => { const n = +d.n * 250; q.agua = q.agua === n ? n - 250 : n; }), aguaMas: () => editarDia(V.dia, q => { q.agua += 250; }),
   /* Como los vasos: tocar un pocillo llena hasta ahí; tocar el último lleno lo vacía. */
   cafe: d => tomarCafe(ml => ml === +d.n * 200 ? ml - 200 : +d.n * 200), cafeMas: () => tomarCafe(ml => ml + 200),
+  /* Copas: tocar una vacía la anota, tocar una llena la quita. */
+  copas: d => abrir(hojaCopas, { f: d.f || tope()?.f || diaReg(), g: d.g || copasDe(dia(d.f || tope()?.f || diaReg())).map(([i]) => COPAS[i][1])[0] || 'cer' }), copaGrupo: d => { tope().g = d.g; pintarHoja(true); },
+  copaPon: d => { const f = V.dia; moverCopa(f, d.id, 1); const n = numCopas(dia(f)); if (f === V.hoy && n && n % 2 === 0) avisar('Anotada. Un vaso de agua entre copa y copa cae muy bien.'); },
+  copaQuita: d => { const f = V.dia; moverCopa(f, d.id, -1); avisar(`${COPAS[d.id][0]}: quité una`, () => moverCopa(f, d.id, 1)); },
+  copaMas: d => { moverCopa(tope().f, d.id, 1); pintarHoja(); }, copaMenos: d => { moverCopa(tope().f, d.id, -1); pintarHoja(); },
   energia: d => editarDia(V.dia, q => { q.energia = +d.n; }), habito: d => editarDia(V.dia, q => { q.habitos[d.id] = !q.habitos[d.id]; }),
   quitarHab: d => { const antes = habitos(); guardarDoc('perfil', { ...perfil(), habitos: antes.filter(h => h.id !== d.id) }); pintar(); avisar('Hábito quitado', () => { guardarDoc('perfil', { ...perfil(), habitos: antes }); pintar(); }); },
   entreno: () => { cerrar(); abrir(hojaEntreno, { tipo: 'Caminata', min: 30 }); }, quitarEnt: d => { const f = V.dia, e = dia(f).entrenos.find(q => q.id === d.id); editarDia(f, q => { q.entrenos = q.entrenos.filter(z => z.id !== d.id); }); avisar('Quitado', () => editarDia(f, q => q.entrenos.push(e))); },
@@ -6261,7 +6468,7 @@ const A = {
   // Avance y perfil
   rango: d => { V.rango = +d.n; pintar(); }, peso: () => abrir(hojaPeso), garmin: () => $('#inGarmin').click(),
   ajustar: d => { const aj = +d.n ? lim(num(perfil().ajuste) + +d.n, -300, 300) : 0; guardarPerfil({ ...perfil(), ajuste: aj }); avisar('Meta y plan actualizados'); },
-  ejemplo: () => { guardarPerfil({ sexo: 'F', edad: 31, altura: 163, peso: 64, objetivo: 'suave', actividad: 1.35, comidas: 4, dieta: 'todo', evita: [], variedad: 'practica', ejemplo: true }); ir('hoy'); }, misDatos: () => { V.borrador = null; Memoria.borrarTodo().then(() => { pintar(); scrollTo(0, 0); }); },
+  ejemplo: () => { guardarPais(paisDelReloj()); guardarPerfil({ sexo: 'F', edad: 31, altura: 163, peso: 64, objetivo: 'suave', actividad: 1.35, comidas: 4, dieta: 'todo', evita: [], variedad: 'practica', ejemplo: true }); ir('hoy'); }, misDatos: () => { V.borrador = null; Memoria.borrarTodo().then(() => { pintar(); scrollTo(0, 0); }); },
   traerVieja: () => { try { restaurar(JSON.parse(localStorage.getItem('nutria_watercolor_flow4_v1'))); } catch { avisar('No pude leer esos datos.'); } },
   respaldo: async () => { const txt = JSON.stringify({ nutria: 3, fecha: V.hoy, docs: Memoria.docs }, null, 1), nom = `nutrii2-respaldo-${V.hoy}.json`; if (V.descargas) { try { await V.descargas.save({ filename: nom, data: txt }); } catch {} return; }
     if (INSTALADA) { const f = new File([txt], nom, { type: 'application/json' }); if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); avisar('Respaldo listo'); } catch (e) { if (e.name !== 'AbortError') avisar('No pude abrir el menú para guardar. Intenta otra vez.'); } return; } }
@@ -6269,8 +6476,10 @@ const A = {
   restaurar: () => $('#inRespaldo').click(),
   borrarTodo: () => preguntar('¿Borrar todo?', 'Se eliminan tu perfil, el plan, tus platos y todo el historial, aquí y en tu cuenta. No se puede deshacer.', 'Sí, borrar todo', async () => { cerrar(); V.borrador = null; await Memoria.borrarTodo(); if (IA.PROPIA) { IA.quitar(); conectarIA(); } ir('hoy'); avisar('Todo borrado'); }),
   si: () => tope().fn(),
-  precios: () => abrir(hojaPrecios, {}), precio: d => abrir(hojaPrecio, { id: d.id }),
+  precios: () => abrir(hojaPrecios, {}), fuentes: () => abrir(hojaFuentes, {}), precio: d => abrir(hojaPrecio, { id: d.id }),
   precioBase: () => { const { id } = tope(); editarCostos(c => { delete c.pre[id]; }); Hojas.pop(); pintarHoja(); pintar(); avisar('Volviste al precio de referencia'); },
+  ponPais: d => { if (d.p === pais() || !PAIS[d.p]) return; guardarPais(d.p); pintar(); pintarHoja(true); $(`#hoja [data-p="${d.p}"]`)?.focus({ preventScroll: true }); avisar(`Precios de ${PAIS[d.p].n}, en ${monedaTxt()}`); }, // la semana se queda con los mismos platos
+  moneda: d => { guardarPais(pais(), !!d.v); pintar(); pintarHoja(true); $(`#hoja [data-a=moneda][data-v="${d.v}"]`)?.focus({ preventScroll: true }); },
   donde: d => { editarCostos(c => { c.donde = d.m; }); pintarHoja(); pintar(); },
   familia: () => abrir(hojaFamilia), fam: d => { const pf = perfil(), f = { ...(pf.familia || {}) }; f[d.k] = lim((f[d.k] || 0) + +d.n, 0, 9); guardarDoc('perfil', { ...pf, familia: f }); pintarHoja(); pintar(); }, volverHoja: () => volver(),
   comidasDia: () => abrir(hojaComidasDia), ponComidas: d => { const n = +d.n; cerrar(); if (n !== perfil().comidas) { guardarPerfil({ ...perfil(), comidas: n }); avisar(`Tu plan quedó con ${n} comidas al día`); } },
@@ -6289,8 +6498,8 @@ const A = {
 function conChips(fn) { const l = () => [...document.querySelectorAll('#vista .chips')], s = l().map(q => q.scrollLeft); fn(); l().forEach((q, i) => { if (s[i]) q.scrollLeft = s[i]; }); }
 
 /* Guardar el perfil rearma los días que aún no se han comido. */
-function guardarPerfil(p) {
-  const antes = perfil(), clave = q => JSON.stringify([calcularMetas(q).k, q.comidas, q.dieta, q.evita, q.variedad, q.nivel, q.cocinas || []]), cambia = !antes || clave(antes) !== clave(p);
+function guardarPerfil(p, rearmar = false) {
+  const antes = perfil(), clave = q => JSON.stringify([calcularMetas(q).k, q.comidas, q.dieta, q.evita, q.variedad, q.nivel, q.cocinas || []]), cambia = rearmar || !antes || clave(antes) !== clave(p);
   guardarDoc('perfil', p); if (cambia) {
     const fs = [...Array(7)].map((_, i) => masDias(V.hoy, i)), viejo = doc('plan')?.d || {}; asegurarPlan(V.hoy, fs);
     const P = { ...(doc('plan')?.d || {}) }; let toca = false; // lo que ya se comió no se mueve; el resto del día sí se rearma
@@ -6366,9 +6575,12 @@ const C = {
   corte: e => { guardarDoc('perfil', { ...perfil(), corte: +e.value }); pintar(); }, sueno: e => editarDia(V.dia, q => { q.sueno = +e.value; }), edGuardar: e => { tope().guardar = e.checked; pintarHoja(); },
 };
 const F = {
-  precio: () => { const { id } = tope(), v = Math.round(num($('#pr-v').value)); if (v <= 0) return; editarCostos(c => { c.pre[id] = v; }); Hojas.pop(); pintarHoja(); pintar(); avisar('Precio guardado'); },
-  fuera: () => { const f = {}; for (const i of ['des', 'med', 'alm', 'cen']) { const v = lim(Math.round(num($('#fu-' + i).value)), 0, 500000); if (v && v !== FUERA[i][1]) f[i] = v; } editarCostos(c => { c.fuera = f; }); cerrar(); pintar(); avisar('Precios guardados'); },
-  renglon: () => { const x = tope(), r = x.fac.d.r[x.i], u = num($('#rn-u').value), g = num($('#rn-g').value), v = Math.round(num($('#rn-v').value)); if (v <= 0) return; const nuevo = { n: $('#rn-n').value.trim() || r.n, id: x.id || null, c: x.id ? claseDe(x.id) : $('#rn-c')?.value || r.c, u: u || null, g: g || null, v }; if (r.est && g === num(r.g)) nuevo.est = true; x.fac.d.r[x.i] = nuevo; x.fac.abierta = nuevo.c; Hojas.pop(); guardarVieja(x.fac); pintarHoja(); },
+  precio: () => { const { id } = tope(), k = costos(), e = num($('#pr-v').value), v = aGuardar(e, k); if (!(v > 0)) return; if (e !== num(enCampo(precioDe(id, k), k))) editarCostos(c => { c.pre[id] = v; }); Hojas.pop(); pintarHoja(); pintar(); avisar('Precio guardado'); },
+  fuera: () => {
+    const f = {}, k = costos(), d = PAIS[k.pa], t = num($('#fu-tasa')?.value); // lo que no se tocó se queda como estaba
+    for (const i of ['des', 'med', 'alm', 'cen']) { const e = num($('#fu-' + i).value), v = e === num(enCampo(k.mia[i] || d.fuera[i][1], k)) ? k.mia[i] : lim(aGuardar(e, k), 0, 500000); if (v && v !== d.fuera[i][1]) f[i] = v; }
+    editarCostos(c => { c.fuera = f; if (t > 0) { if (t === d.tasa) delete c.tasa; else c.tasa = t; } }); cerrar(); pintar(); avisar('Precios guardados'); },
+  renglon: () => { const x = tope(), r = x.fac.d.r[x.i], u = num($('#rn-u').value), g = num($('#rn-g').value), e = num($('#rn-v').value), v = e === num(enCampo(r.v)) ? r.v : aGuardar(e); if (!(v > 0)) return; const nuevo = { n: $('#rn-n').value.trim() || r.n, id: x.id || null, c: x.id ? claseDe(x.id) : $('#rn-c')?.value || r.c, u: u || null, g: g || null, v }; if (r.est && g === num(r.g)) nuevo.est = true; x.fac.d.r[x.i] = nuevo; x.fac.abierta = nuevo.c; Hojas.pop(); guardarVieja(x.fac); pintarHoja(); },
   marcas: () => { const x = tope(), q = $('#mqq').value.trim(); if (!q) return; x.q = q; irMarcas(x); },
   ia: async fr => {
     const v = $('#iaClave').value.trim(), k = IA.deQuien(v) || fr.dataset.k, er = $('#iaErr'), b = $('button', fr), t = $('span', b); if (!v || b.disabled) return;
@@ -6376,7 +6588,7 @@ const F = {
     try { await IA.probar(k, v); } catch (e) { if (e?.code !== 'mucho') { b.disabled = false; t.textContent = 'Conectar'; er.textContent = IA.dice(e?.code, k) || 'No pude conectar con esa clave. Intenta otra vez.'; er.hidden = false; return; } } // si solo está al límite, la clave sirve
     const ok = IA.conectar(k, v); V.iaVer = k; conectarIA(); pintar(); avisar(ok ? `${IA.nombre()} lista para usar` : 'Conectado, pero este navegador no guarda la clave');
   },
-  perfil: fr => { const p = leerForm(fr), er = falta(p); if (er) { $('#pferr').textContent = er; return; } const nuevo = !perfil(), prev = perfil() || {}; V.borrador = null; const cambia = guardarPerfil({ ...prev, ...p, ejemplo: false }); if (nuevo) { ir('plan'); if (new FormData(fr).get('quien') === 'familia') abrir(hojaFamilia); else avisar('Tu plan está listo'); } else { scrollTo(0, 0); avisar(cambia ? 'Perfil guardado y plan actualizado' : 'Perfil guardado'); } },
+  perfil: fr => { const p = leerForm(fr), er = falta(p); if (er) { $('#pferr').textContent = er; return; } const nuevo = !perfil(), prev = perfil() || {}, fd = new FormData(fr), pa = fd.get('pais') || pais(), otro = pa !== pais(); V.borrador = null; if (otro || !!fd.get('usd') !== !!mios().costos?.usd) guardarPais(pa, !!fd.get('usd')); const cambia = guardarPerfil({ ...prev, ...p, ejemplo: false }, otro); if (nuevo) { ir('plan'); if (new FormData(fr).get('quien') === 'familia') abrir(hojaFamilia); else avisar('Tu plan está listo'); } else { scrollTo(0, 0); avisar(cambia ? 'Perfil guardado y plan actualizado' : 'Perfil guardado'); } },
   habito: fr => { const i = $('#nuevoHab', fr), v = i.value.trim(); if (!v) return; guardarDoc('perfil', { ...perfil(), habitos: [...habitos(), { id: 'h' + Date.now().toString(36), n: v }] }); i.value = ''; pintar(); },
   mano: () => { const x = tope(), v = i => num($('#mn-' + i).value), f = x.reg ? x.reg.f : diaReg(), n = $('#mn-n').value.trim(); const c = { ...registroDe({ n, i: [] }, 1, x.m, { o: 'mano' }), k: Math.round(v('k')), p: Math.round(v('p')), c: Math.round(v('c')), g: Math.round(v('g')) }; terminar(); editarDia(f, q => { if (x.reg) { const i = q.comidas.findIndex(z => z.id === x.reg.id); q.comidas[i] = { ...c, id: x.reg.id, h: q.comidas[i].h }; } else q.comidas.push(c); }); avisar(`${n}: registrado`); },
   peso: () => { const f = $('#ps-f').value, p = num($('#ps-p').value), g = num($('#ps-g').value), m = num($('#ps-m').value); if (!f || f > V.hoy || p < 30 || p > 250) { avisar('Revisa la fecha y el peso.'); return; } const ult = !pesos(400).some(q => q.f > f); cerrar(); editarDia(f, q => { q.peso = p; if (g) q.grasa = g; if (m) q.musculo = m; }); if (ult) guardarPerfil({ ...perfil(), peso: p, ...(g ? { grasa: g } : {}), ...(m ? { musculo: m } : {}) }); avisar('Medición guardada'); },
@@ -6384,7 +6596,7 @@ const F = {
 };
 
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) { A[b.dataset.a]?.(b.dataset, b); return; } if (e.target === $('#hoja')) cerrar(); });
-document.addEventListener('input', e => { const t = e.target; I[t.dataset?.i]?.(t); if (t.dataset?.i === 'suenoV') $('#suenoV').textContent = N(t.value, 1) + ' h'; const p = t.closest?.('#fperfil'); if (p) { const v = leerForm(p); if (!perfil()) V.borrador = { ...v, quien: new FormData(p).get('quien') }; $('#pfmeta').innerHTML = metaViva({ ...(perfil() || {}), ...v }); $('#pferr').textContent = ''; } if (t.closest?.('#fent')) { const d = new FormData($('#fent')); $('#enk').textContent = N(kcalEntreno(d.get('tipo'), num($('#en-min').value), d.get('int'), perfil().peso)); } });
+document.addEventListener('input', e => { const t = e.target; I[t.dataset?.i]?.(t); if (t.dataset?.i === 'suenoV') $('#suenoV').textContent = N(t.value, 1) + ' h'; const p = t.closest?.('#fperfil'); if (p) { const v = leerForm(p); if (!perfil()) V.borrador = { ...v, quien: new FormData(p).get('quien'), pais: new FormData(p).get('pais'), usd: !!new FormData(p).get('usd') }; $('#pfmeta').innerHTML = metaViva({ ...(perfil() || {}), ...v }); $('#pferr').textContent = ''; } if (t.closest?.('#fent')) { const d = new FormData($('#fent')); $('#enk').textContent = N(kcalEntreno(d.get('tipo'), num($('#en-min').value), d.get('int'), perfil().peso)); } });
 document.addEventListener('change', e => C[e.target.dataset?.c]?.(e.target));
 document.addEventListener('submit', e => { e.preventDefault(); F[e.target.dataset.s]?.(e.target); });
 /* Canvas corre la app en un marco que puede bloquear los formularios: ahí el botón hace el envío. */

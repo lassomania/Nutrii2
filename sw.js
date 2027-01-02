@@ -1,6 +1,6 @@
 /* Nutrii2 sin internet: guarda la app en el celular la primera vez y la abre desde ahí.
    VERSION cambia sola en cada armado; así entra la versión nueva y se borra la anterior. */
-const VERSION = 'nutrii2-c3f4fd83f0';
+const VERSION = 'nutrii2-7cc3174e78';
 const ARCHIVOS = ['./', 'icono.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('nutrii2-') && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())));
